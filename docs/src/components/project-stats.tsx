@@ -21,7 +21,7 @@ function StatValue({ value, delay }: { value: number; delay: number }) {
   const started = useRef(false);
   const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
   const rounded = display === null ? 0 : Math.round(display);
-  const isVisible = rounded > 0;
+  const isVisible = display !== null;
 
   useEffect(() => {
     return () => controlsRef.current?.stop();

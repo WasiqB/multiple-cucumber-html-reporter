@@ -146,7 +146,10 @@ export function SponsorsList({ sponsors }: { sponsors: GitHubSponsor[] }) {
       sponsors: sponsors.filter((sponsor) => sponsorGroup(sponsor.monthlyPrice) === group),
     }))
     .filter((group) => group.sponsors.length > 0);
-  const current = priced ? [] : sponsors;
+  const current = sponsors.filter((sponsor) => sponsorGroup(sponsor.monthlyPrice) === 'current');
+  const sections = priced
+    ? [...groups, ...(current.length > 0 ? [{ group: 'current' as const, sponsors: current }] : [])]
+    : [{ group: 'current' as const, sponsors }];
 
   return (
     <section className='container mx-auto px-3 sm:px-6 max-w-4xl py-8 sm:py-12'>
@@ -160,26 +163,17 @@ export function SponsorsList({ sponsors }: { sponsors: GitHubSponsor[] }) {
               The organizations and individuals keeping the project alive.
             </p>
           </div>
-          {priced ? (
-            groups.map(({ group, sponsors: groupSponsors }, index) => (
-              <div
-                key={group}
-                className={index > 0 ? 'border-t border-zinc-200 dark:border-zinc-800 pt-6 sm:pt-8' : undefined}
-              >
-                <h3 className='text-xs font-bold text-zinc-400 tracking-widest uppercase mb-4 sm:mb-6'>
-                  {GROUP_COPY[group].title}
-                </h3>
-                <SponsorGroupList sponsors={groupSponsors} size={GROUP_COPY[group].size} />
-              </div>
-            ))
-          ) : (
-            <div>
+          {sections.map(({ group, sponsors: groupSponsors }, index) => (
+            <div
+              key={group}
+              className={index > 0 ? 'border-t border-zinc-200 dark:border-zinc-800 pt-6 sm:pt-8' : undefined}
+            >
               <h3 className='text-xs font-bold text-zinc-400 tracking-widest uppercase mb-4 sm:mb-6'>
-                {GROUP_COPY.current.title}
+                {GROUP_COPY[group].title}
               </h3>
-              <SponsorGroupList sponsors={current} size='md' />
+              <SponsorGroupList sponsors={groupSponsors} size={GROUP_COPY[group].size} />
             </div>
-          )}
+          ))}
         </div>
       )}
     </section>
