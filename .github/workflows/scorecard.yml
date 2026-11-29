@@ -14,6 +14,8 @@ on:
     - cron: "15 14 * * 0"
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -27,7 +29,6 @@ jobs:
   analysis:
     name: "Scorecard analysis"
     runs-on: ubuntu-latest
-    if: ${{ github.event.repository.default_branch == github.ref_name }}
     permissions:
       security-events: write
       id-token: write
