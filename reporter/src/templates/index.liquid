@@ -57,6 +57,14 @@
       <div id="status-trend-chart" class="h-80 w-full"></div>
     </div>
 
+    <!-- Error Buckets (rendered when options.errorBuckets is configured) -->
+    <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+      <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+        {{ data.locale.dashboard.errorBuckets | default: 'Error Buckets' }}
+      </h3>
+      <div id="error-buckets-chart" class="h-64"></div>
+    </div>
+
     <!-- Features Overview Table -->
     {% render 'includes/features_table.liquid', data: data %}
   </div>
@@ -80,7 +88,8 @@
     const chartData = {
         summary: {{ data.summary | json }},
         scenarios: {{ data.scenarios | json }},
-        features: {{ data.features | json }}
+        features: {{ data.features | json }},
+        errorBuckets: {{ data.errorBuckets | json }}
     };
   </script>
 {% endblock %}
