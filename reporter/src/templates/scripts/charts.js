@@ -357,6 +357,35 @@ window.ReportCharts = {
         tooltip: { theme },
       }).render();
     }
+
+    // 8. Error Buckets
+    clear('#error-buckets-chart');
+    const bucketCounts = data.errorBuckets?.counts || {};
+    const bucketLabels = Object.keys(bucketCounts);
+    const hasErrorBuckets = bucketLabels.length > 0 && (data.errorBuckets?.total || 0) > 0;
+    toggleChart('#error-buckets-chart', hasErrorBuckets);
+    if (hasErrorBuckets) {
+      new ApexCharts(document.querySelector('#error-buckets-chart'), {
+        series: bucketLabels.map((k) => bucketCounts[k]),
+        labels: bucketLabels,
+        chart: { type: 'donut', height: 250, animations: { enabled: false }, toolbar: { show: false } },
+        colors: ['#ef4444', '#f97316', '#f59e0b', '#6366f1', '#ec4899', '#64748b'],
+        ...donutOpts,
+        plotOptions: {
+          pie: {
+            donut: {
+              size: '66%',
+              labels: {
+                show: true,
+                total: { show: true, label: _loc('dashboard.errors', 'Errors'), color: textColor, fontSize: '12px' },
+                value: { show: true, color: textColor, fontSize: '20px', fontWeight: 'bold' },
+              },
+            },
+          },
+        },
+        stroke: { width: 0 },
+      }).render();
+    }
   },
 
   initFeature: (feature) => {
