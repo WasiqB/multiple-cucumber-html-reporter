@@ -3,6 +3,28 @@
 > [!NOTE]
 > Find all the changes on the [releases page.](https://github.com/WasiqB/multiple-cucumber-html-reporter/releases)
 
+## 4.7.1 (2026-12-05)
+
+#### :rocket: New Feature
+
+- [#667](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/667) feat: :sparkles: updated docs to auto update stats and sponsors ([@WasiqB](https://github.com/WasiqB))
+
+#### :nail_care: Polish
+
+- [#669](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/669) chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in the npm_and_yarn group across 1 directory ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#668](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/668) chore(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 in the dependencies group ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#666](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/666) chore(deps): bump the dependencies group with 4 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#665](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/665) chore(deps): bump org.seleniumhq.selenium:selenium-java from 4.52.0 to 4.54.0 in /examples/selenium in the dependencies group ([@dependabot[bot]](https://github.com/apps/dependabot))
+
+#### :house: Internal
+
+- [#670](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/670) chore(deps): bump the dependencies group with 13 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+
+#### Committers: 1
+
+- Wasiq Bhamla ([@WasiqB](https://github.com/WasiqB))
+
+
 ## 4.7.0 (2026-11-22)
 
 #### :rocket: New Feature
