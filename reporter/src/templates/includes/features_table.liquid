@@ -76,7 +76,7 @@
           {% if data.report.displayDuration %}
             <th class="px-4 md:px-6 py-3 text-right cursor-pointer hover:text-foreground transition-colors group">
               <div class="flex items-center justify-end gap-1.5">
-                {{ data.report.durationColumnTitle | default: data.locale.dashboard.durationCol | default: 'Duration' }}
+                {{ data.report.durationColumnTitle | default: data.locale.dashboard.durationCol | default: 'Duration' | escape }}
                 <i class="fa-solid fa-sort opacity-30 group-hover:opacity-100 text-[10px]"></i>
               </div>
             </th>
@@ -88,13 +88,13 @@
         {% for feature in data.features limit: 10 %}
           <tr class="hover:bg-muted/50 transition-colors">
             <td class="px-4 md:px-6 py-4 whitespace-nowrap md:whitespace-normal min-w-50">
-              <a href="features/{{ feature.id }}.html" class="font-medium text-primary hover:underline">
-                {{ feature.name }}
+              <a href="features/{{ feature.id | escape }}.html" class="font-medium text-primary hover:underline">
+                {{ feature.name | escape }}
               </a>
               <div class="flex flex-wrap gap-1 mt-1">
                 {% for tag in feature.tags %}
                   <span class="inline-flex items-center rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-secondary-foreground">
-                    {{ tag.name }}
+                    {{ tag.name | escape }}
                   </span>
                 {% endfor %}
               </div>
@@ -107,14 +107,14 @@
 
               <div class="flex items-center gap-2.5 text-muted-foreground">
                 {% comment %} Device icon {% endcomment %}
-                <span title="{{ feature.device | default: data.locale.runInfo.desktop | default: 'Desktop' }}">
+                <span title="{{ feature.device | default: data.locale.runInfo.desktop | default: 'Desktop' | escape }}">
                   <i
                     class="{% if device contains 'iphone' or device contains 'android' or device contains 'mobile' %}fa-solid fa-mobile-screen-button{% elsif device contains 'tablet' or device contains 'ipad' %}fa-solid fa-tablet-screen-button{% else %}fa-solid fa-desktop{% endif %} text-base"
                   ></i>
                 </span>
                 {% comment %} OS icon {% endcomment %}
                 {% if os != '' %}
-                  <span title="{{ feature.os | default: feature.metadata.platform.name }}">
+                  <span title="{{ feature.os | default: feature.metadata.platform.name | escape }}">
                     <i
                       class="{% if os contains 'windows' %}fa-brands fa-windows{% elsif os contains 'osx' or os contains 'darwin' or os contains 'ios' or os contains 'macos' or os contains 'mac' %}fa-brands fa-apple{% elsif os contains 'android' %}fa-brands fa-android{% elsif os contains 'linux' or os contains 'ubuntu' %}fa-brands fa-linux{% else %}fa-solid fa-laptop-code{% endif %} text-base"
                     ></i>
@@ -122,7 +122,7 @@
                 {% endif %}
                 {% comment %} Browser icon {% endcomment %}
                 {% if browser != '' %}
-                  <span title="{{ feature.browser | default: feature.metadata.browser.name }}">
+                  <span title="{{ feature.browser | default: feature.metadata.browser.name | escape }}">
                     <i
                       class="{% if browser contains 'chrome' %}fa-brands fa-chrome{% elsif browser contains 'firefox' %}fa-brands fa-firefox{% elsif browser contains 'safari' %}fa-brands fa-safari{% elsif browser contains 'edge' %}fa-brands fa-edge{% elsif browser contains 'api' %}fa-solid fa-plug{% else %}fa-solid fa-globe{% endif %} text-base"
                     ></i>
@@ -250,12 +250,12 @@
               <td class="px-6 py-4 text-right whitespace-nowrap">
                 {% if feature.startTime and feature.endTime %}
                   <div class="text-[11px] font-mono text-muted-foreground/80 mb-0.5">
-                    {{ feature.startTime }} - {{ feature.endTime }}
+                    {{ feature.startTime | escape }} - {{ feature.endTime | escape }}
                   </div>
                 {% endif %}
                 <span class="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground">
                   <i class="fa-regular fa-clock"></i>
-                  {{ feature.time | default: '—' }}
+                  {{ feature.time | default: '—' | escape }}
                 </span>
               </td>
             {% endif %}

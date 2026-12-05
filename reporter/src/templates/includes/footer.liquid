@@ -1,6 +1,7 @@
 <footer class="border-t bg-background px-6 py-4 mt-8">
   <div class="mx-auto max-w-7xl text-center">
     {% if data.report.pageFooter %}
+      {% comment %} pageFooter is documented as an HTML string and is inserted as markup. {% endcomment %}
       {{ data.report.pageFooter }}
     {% else %}
       <p class="text-xs text-muted-foreground">

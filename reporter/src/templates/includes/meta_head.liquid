@@ -1,12 +1,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ report.pageTitle | default: 'Cucumber Test Report' }}</title>
+<title>{{ report.pageTitle | default: 'Cucumber Test Report' | escape }}</title>
 <link
   rel="icon"
   type="image/x-icon"
-  href="{{ base_url | default: "." }}/assets/{% if report.logo %}{{ report.logo }}{% else %}images/logo.png{% endif %}"
+  href="{{ base_url | default: "." }}/assets/{% if report.logo %}{{ report.logo | escape }}{% else %}images/logo.png{% endif %}"
 >
-<link rel="stylesheet" href="{{ base_url | default: "." }}/{{ report.style | default: 'styles.min.css' }}">
+<link rel="stylesheet" href="{{ base_url | default: "." }}/{{ report.style | default: 'styles.min.css' | escape }}">
 {% if report.useCDN %}
   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
@@ -21,6 +21,6 @@
 </style>
 {% if report.customStyle != blank %}
   <style id="custom-style">
-    {{ report.customStyle }}
+    {{ report.customStyle | safeCss }}
   </style>
 {% endif %}

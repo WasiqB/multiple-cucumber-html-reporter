@@ -4,6 +4,18 @@
 
 // Locale helper — reads from window.ReportLocale (set in the page's inline
 // <script>) and falls back to the English string when the key is absent.
+function _esc(value) {
+  return window.ReportUtils.escape(value == null ? '' : String(value));
+}
+
+// Category labels are also written into tooltip HTML. Escaping here keeps the
+// tooltip from executing markup while SVG axis text still receives the raw value.
+function _tooltip(theme, extra) {
+  return Object.assign({ theme }, extra || {}, {
+    x: { formatter: (val) => _esc(val) },
+  });
+}
+
 function _loc(path, fallback) {
   try {
     const locale = window.ReportLocale || {};
@@ -54,7 +66,7 @@ window.ReportCharts = {
       return {
         dataLabels: { enabled: false },
         legend: { position: 'bottom', labels: { colors: textColor } },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       };
     }
 
@@ -74,8 +86,7 @@ window.ReportCharts = {
           return count === undefined ? name : `${name}: ${count}`;
         },
       },
-      tooltip: {
-        theme,
+      tooltip: _tooltip(theme, {
         y: {
           formatter: (val, opts) => {
             const total = opts.w.globals.series.reduce((a, b) => a + b, 0);
@@ -83,7 +94,7 @@ window.ReportCharts = {
             return `${val} (${pct}%)`;
           },
         },
-      },
+      }),
     };
   },
 
@@ -208,7 +219,7 @@ window.ReportCharts = {
         plotOptions: { bar: { borderRadius: 4, horizontal: true } },
         grid: { borderColor: gridColor, padding: { left: 20 } },
         legend: { labels: { colors: textColor } },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       }).render();
     }
 
@@ -245,7 +256,7 @@ window.ReportCharts = {
         plotOptions: { bar: { borderRadius: 4, horizontal: true } },
         grid: { borderColor: gridColor, padding: { left: 20 } },
         legend: { labels: { colors: textColor } },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       }).render();
     }
 
@@ -327,7 +338,7 @@ window.ReportCharts = {
         colors: colors,
         grid: { borderColor: gridColor, padding: { bottom: 40 } },
         legend: { position: 'top', horizontalAlign: 'right', labels: { colors: textColor } },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       }).render();
     }
 
@@ -354,7 +365,7 @@ window.ReportCharts = {
         colors: ['#6366f1'],
         plotOptions: { bar: { borderRadius: 4, horizontal: true } },
         grid: { borderColor: gridColor },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       }).render();
     }
   },
@@ -479,12 +490,11 @@ window.ReportCharts = {
         ],
         grid: { borderColor: gridColor },
         legend: { show: false },
-        tooltip: {
-          theme,
+        tooltip: _tooltip(theme, {
           shared: true,
           intersect: false,
           y: { formatter: (v) => v.toFixed(3) + 's' },
-        },
+        }),
       }).render();
     }
 
@@ -567,14 +577,13 @@ window.ReportCharts = {
         ],
         grid: { borderColor: gridColor },
         legend: { show: false },
-        tooltip: {
-          theme,
+        tooltip: _tooltip(theme, {
           shared: true,
           intersect: false,
           y: {
             formatter: (v) => v.toFixed(3) + 's',
           },
-        },
+        }),
       }).render();
     }
 
@@ -643,7 +652,7 @@ window.ReportCharts = {
         colors: ['#f59e0b'],
         plotOptions: { bar: { borderRadius: 4 } },
         grid: { borderColor: gridColor },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       }).render();
     }
 
@@ -675,7 +684,7 @@ window.ReportCharts = {
         colors: ['#6366f1'],
         plotOptions: { bar: { borderRadius: 4, horizontal: true } },
         grid: { borderColor: gridColor },
-        tooltip: { theme },
+        tooltip: _tooltip(theme),
       }).render();
     }
   },

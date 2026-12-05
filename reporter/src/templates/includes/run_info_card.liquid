@@ -12,9 +12,9 @@
               {{ data.locale.runInfo.projectAndRelease | default: 'Project &amp; Release' }}
             </p>
             <p class="text-sm font-bold text-foreground truncate">
-              {{ data.report.projectName }}
+              {{ data.report.projectName | escape }}
               {% if data.report.release -%}
-                <span class="text-xs font-medium text-muted-foreground ml-1">v{{ data.report.release }}</span>
+                <span class="text-xs font-medium text-muted-foreground ml-1">v{{ data.report.release | escape }}</span>
               {%- endif %}
             </p>
           </div>
@@ -28,7 +28,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.release | default: 'Release' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">v{{ data.report.release }}</p>
+            <p class="text-sm font-bold text-foreground truncate">v{{ data.report.release | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -42,7 +42,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.testCycle | default: 'Test Cycle' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.testCycle }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.testCycle | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -56,7 +56,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.build | default: 'Build' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.buildNumber }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.buildNumber | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -70,7 +70,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.environment | default: 'Environment' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.environment }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.environment | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -84,7 +84,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.ciPipeline | default: 'CI Pipeline' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.ciPipeline }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.ciPipeline | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -99,11 +99,11 @@
             {{ data.locale.runInfo.executionPeriod | default: 'Execution Period' }}
           </p>
           <div class="font-medium text-foreground flex items-center gap-2">
-            <span>{{ data.report.executionPeriod }}</span>
+            <span>{{ data.report.executionPeriod | escape }}</span>
             <span class="opacity-40 italic font-normal ml-2">
               {{- data.locale.runInfo.duration | default: 'Duration:' -}}
             </span>
-            <span>{{ data.report.executionEndTime }}</span>
+            <span>{{ data.report.executionEndTime | escape }}</span>
           </div>
         </div>
       </div>
@@ -119,7 +119,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.username | default: 'Username' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.username }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.username | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -133,7 +133,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.nodeVersion | default: 'Node Version' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.nodeVersion }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.nodeVersion | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -147,7 +147,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.reportVersion | default: 'Report Version' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.reportVersion }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.reportVersion | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -161,7 +161,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.hostname | default: 'Hostname' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.hostname }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.hostname | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -175,7 +175,7 @@
             <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
               {{ data.locale.runInfo.machineArch | default: 'Machine Arch' }}
             </p>
-            <p class="text-sm font-bold text-foreground truncate">{{ data.report.architecture }}</p>
+            <p class="text-sm font-bold text-foreground truncate">{{ data.report.architecture | escape }}</p>
           </div>
         </div>
       {% endif %}
@@ -189,9 +189,9 @@
               </div>
               <div class="truncate">
                 <p class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-0.5">
-                  {{ item.name | default: item.label }}
+                  {{ item.name | default: item.label | escape }}
                 </p>
-                <p class="text-sm font-bold text-foreground truncate">{{ item.value }}</p>
+                <p class="text-sm font-bold text-foreground truncate">{{ item.value | escape }}</p>
               </div>
             </div>
           {% endif %}

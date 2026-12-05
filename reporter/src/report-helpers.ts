@@ -202,6 +202,19 @@ export function escapeHtml(string: any): string {
 }
 
 /**
+ * Escape the five HTML-special characters. Newlines are left intact so callers
+ * can turn them into <br /> afterwards. Matches liquidjs `escape` entities.
+ */
+export function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&#34;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
  * Strips leading indentation common to all non-empty lines in an error message.
  *
  * @param error Error message or stack trace

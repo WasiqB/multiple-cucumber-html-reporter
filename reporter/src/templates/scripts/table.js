@@ -63,6 +63,8 @@ window.ReportTable = {
       renderTable();
     };
 
+    const esc = (value) => window.ReportUtils.escape(value == null ? '' : String(value));
+
     const iconForDevice = (value = '') =>
       /iPhone|Android|Mobile/i.test(value)
         ? 'fa-solid fa-mobile-screen-button'
@@ -101,7 +103,7 @@ window.ReportTable = {
       if (platform === 'testmu') {
         return '<span title="TestMu AI"><i class="fa-solid fa-cloud text-base"></i></span>';
       }
-      return `<span title="${_loc('runInfo.localMachine', 'Local machine')}"><i class="fa-solid fa-computer text-base"></i></span>`;
+      return `<span title="${esc(_loc('runInfo.localMachine', 'Local machine'))}"><i class="fa-solid fa-computer text-base"></i></span>`;
     };
 
     const renderTable = () => {
@@ -124,15 +126,15 @@ window.ReportTable = {
           return `
             <tr class="hover:bg-muted/50 transition-colors">
               <td class="px-4 md:px-6 py-4 whitespace-nowrap md:whitespace-normal min-w-50">
-                <a href="features/${feature.id}.html" class="font-medium text-primary hover:underline">
-                  ${feature.name}
+                <a href="features/${esc(feature.id)}.html" class="font-medium text-primary hover:underline">
+                  ${esc(feature.name)}
                 </a>
                 <div class="flex flex-wrap gap-1 mt-1">
                   ${(feature.tags || [])
                     .map(
                       (tag) => `
                     <span class="inline-flex items-center rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-secondary-foreground">
-                      ${tag.name}
+                      ${esc(tag.name)}
                     </span>
                   `,
                     )
@@ -141,9 +143,9 @@ window.ReportTable = {
               </td>
               <td class="px-4 md:px-6 py-4 whitespace-nowrap">
                 <div class="flex items-center gap-2.5 text-muted-foreground">
-                  <span title="${device}"><i class="${deviceIcon} text-base"></i></span>
-                  ${osIcon ? `<span title="${os}"><i class="${osIcon} text-base"></i></span>` : ''}
-                  ${browserIcon ? `<span title="${browser}"><i class="${browserIcon} text-base"></i></span>` : ''}
+                  <span title="${esc(device)}"><i class="${deviceIcon} text-base"></i></span>
+                  ${osIcon ? `<span title="${esc(os)}"><i class="${osIcon} text-base"></i></span>` : ''}
+                  ${browserIcon ? `<span title="${esc(browser)}"><i class="${browserIcon} text-base"></i></span>` : ''}
                   ${platformIcon(feature.executionPlatform)}
                 </div>
               </td>
@@ -157,12 +159,12 @@ window.ReportTable = {
                   ${feature.skipped > 0 ? `<div class="h-full bg-status-skipped" style="width: ${(feature.skipped / total) * 100}%"></div>` : ''}
                 </div>
                 <div class="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] font-medium uppercase">
-                  <span class="text-status-passed">${feature.passed} ${_loc('status.passed', 'Passed')}</span>
-                  <span class="text-status-failed">${feature.failed} ${_loc('status.failed', 'Failed')}</span>
-                  ${feature.ambiguous > 0 ? `<span class="text-status-ambiguous">${feature.ambiguous} ${_loc('status.ambiguous', 'Ambiguous')}</span>` : ''}
-                  ${feature.notDefined > 0 ? `<span class="text-status-undefined">${feature.notDefined} ${_loc('status.notDefined', 'Not Defined')}</span>` : ''}
-                  ${feature.pending > 0 ? `<span class="text-status-pending">${feature.pending} ${_loc('status.pending', 'Pending')}</span>` : ''}
-                  <span class="text-status-skipped">${feature.skipped} ${_loc('status.skipped', 'Skipped')}</span>
+                  <span class="text-status-passed">${feature.passed} ${esc(_loc('status.passed', 'Passed'))}</span>
+                  <span class="text-status-failed">${feature.failed} ${esc(_loc('status.failed', 'Failed'))}</span>
+                  ${feature.ambiguous > 0 ? `<span class="text-status-ambiguous">${feature.ambiguous} ${esc(_loc('status.ambiguous', 'Ambiguous'))}</span>` : ''}
+                  ${feature.notDefined > 0 ? `<span class="text-status-undefined">${feature.notDefined} ${esc(_loc('status.notDefined', 'Not Defined'))}</span>` : ''}
+                  ${feature.pending > 0 ? `<span class="text-status-pending">${feature.pending} ${esc(_loc('status.pending', 'Pending'))}</span>` : ''}
+                  <span class="text-status-skipped">${feature.skipped} ${esc(_loc('status.skipped', 'Skipped'))}</span>
                 </div>
               </td>
               <td class="px-4 md:px-6 py-4 text-right whitespace-nowrap">
@@ -183,11 +185,11 @@ window.ReportTable = {
               <td class="px-6 py-4 text-right whitespace-nowrap">
                 ${feature.startTime && feature.endTime ? `
                   <div class="text-[11px] font-mono text-muted-foreground/80 mb-0.5">
-                    ${feature.startTime} - ${feature.endTime}
+                    ${esc(feature.startTime)} - ${esc(feature.endTime)}
                   </div>` : ''}
                 <span class="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground">
                   <i class="fa-regular fa-clock"></i>
-                  ${feature.time || '\u2014'}
+                  ${esc(feature.time || '\u2014')}
                 </span>
               </td>` : ''}
             </tr>

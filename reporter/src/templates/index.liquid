@@ -63,24 +63,24 @@
 
   <script>
     // Embedded locale for UI components
-    window.ReportLocale = {{ data.locale | json }};
+    window.ReportLocale = {{ data.locale | safeJson }};
 
     // Report-wide UI config (opt-in features toggled from the reporter options)
     window.ReportConfig = Object.assign({}, window.ReportConfig, {
-        displayChartPercentages: {{ data.report.displayChartPercentages | json }},
-        displayDuration: {{ data.report.displayDuration | json }},
-        durationColumnTitle: {{ data.report.durationColumnTitle | default: data.locale.dashboard.durationCol | default: 'Duration' | json }},
-        modalBackdrop: {{ data.report.modalBackdrop | json }},
-        modalDraggable: {{ data.report.modalDraggable | json }},
-        modalResizable: {{ data.report.modalResizable | json }},
-        modalShowContext: {{ data.report.modalShowContext | json }}
+        displayChartPercentages: {{ data.report.displayChartPercentages | safeJson }},
+        displayDuration: {{ data.report.displayDuration | safeJson }},
+        durationColumnTitle: {{ data.report.durationColumnTitle | default: data.locale.dashboard.durationCol | default: 'Duration' | safeJson }},
+        modalBackdrop: {{ data.report.modalBackdrop | safeJson }},
+        modalDraggable: {{ data.report.modalDraggable | safeJson }},
+        modalResizable: {{ data.report.modalResizable | safeJson }},
+        modalShowContext: {{ data.report.modalShowContext | safeJson }}
     });
 
     // Embedded data for charts
     const chartData = {
-        summary: {{ data.summary | json }},
-        scenarios: {{ data.scenarios | json }},
-        features: {{ data.features | json }}
+        summary: {{ data.summary | safeJson }},
+        scenarios: {{ data.scenarios | safeJson }},
+        features: {{ data.features | safeJson }}
     };
   </script>
 {% endblock %}

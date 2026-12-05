@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ data.locale.htmlLang | default: 'en' }}" dir="{{ data.locale.direction | default: 'ltr' }}">
+<html lang="{{ data.locale.htmlLang | default: 'en' | escape }}" dir="{{ data.locale.direction | default: 'ltr' | escape }}">
   <head>
     {% render 'includes/meta_head.liquid', base_url: base_url, report: data.report %}
     <script>

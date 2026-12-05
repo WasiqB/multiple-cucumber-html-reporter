@@ -19,19 +19,27 @@
       <div class="p-4 md:p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
         <div class="space-y-4 flex-1">
           <div class="space-y-2">
-            <h2 class="text-xl md:text-2xl font-bold text-foreground leading-tight">{{ data.feature.name }}</h2>
+            <h2 class="text-xl md:text-2xl font-bold text-foreground leading-tight">{{ data.feature.name | escape }}</h2>
             {% if data.feature.tags.size > 0 %}
               <div class="flex flex-wrap gap-1.5">
                 {% for tag in data.feature.tags %}
                   <span class="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
-                    {{ tag.name }}
+                    {{ tag.name | escape }}
                   </span>
                 {% endfor %}
               </div>
             {% endif %}
             {% if data.feature.description and data.feature.description != '' %}
               <div class="mt-4 text-sm text-muted-foreground whitespace-pre-line bg-muted/20 p-3 rounded-lg border border-border/50">
-                {{ data.feature.description | escape | strip }}
+                {% comment %}
+                  plainDescription is the documented option that keeps formatting
+                  tags in the description. Otherwise the text is escaped.
+                {% endcomment %}
+                {% if data.report.plainDescription %}
+                  {{ data.feature.description | strip }}
+                {% else %}
+                  {{ data.feature.description | escape | strip }}
+                {% endif %}
               </div>
             {% endif %}
           </div>
@@ -247,19 +255,19 @@
 
   <script>
     // Embedded locale for UI components
-    window.ReportLocale = {{ data.locale | json }};
+    window.ReportLocale = {{ data.locale | safeJson }};
 
     // Report-wide UI config (opt-in features toggled from the reporter options)
     window.ReportConfig = Object.assign({}, window.ReportConfig, {
-        displayChartPercentages: {{ data.report.displayChartPercentages | json }},
-        modalBackdrop: {{ data.report.modalBackdrop | json }},
-        modalDraggable: {{ data.report.modalDraggable | json }},
-        modalResizable: {{ data.report.modalResizable | json }},
-        modalShowContext: {{ data.report.modalShowContext | json }}
+        displayChartPercentages: {{ data.report.displayChartPercentages | safeJson }},
+        modalBackdrop: {{ data.report.modalBackdrop | safeJson }},
+        modalDraggable: {{ data.report.modalDraggable | safeJson }},
+        modalResizable: {{ data.report.modalResizable | safeJson }},
+        modalShowContext: {{ data.report.modalShowContext | safeJson }}
     });
 
     // Embedded data for charts (status/duration/tags only — never embeddings,
     // which would make this inline blob scale with attachment size)
-    const featureData = {{ data.featureSummary | json }};
+    const featureData = {{ data.featureSummary | safeJson }};
   </script>
 {% endblock %}

@@ -156,16 +156,17 @@ window.ReportModal = {
     title.textContent = name;
     let html = '';
 
+    const esc = window.ReportUtils.escape;
     if (type === 'screenshot' || type?.includes('image')) {
       html = `
         <div class="flex flex-col h-full overflow-hidden">
           ${
             stepContext
-              ? `<div class="shrink-0 px-4 py-2 bg-slate-800 border-b border-slate-700 text-slate-400 text-xs whitespace-pre-wrap wrap-break-word">${window.ReportUtils.escape(stepContext)}</div>`
+              ? `<div class="shrink-0 px-4 py-2 bg-slate-800 border-b border-slate-700 text-slate-400 text-xs whitespace-pre-wrap wrap-break-word">${esc(stepContext)}</div>`
               : ''
           }
           <div class="flex-1 min-h-0 flex items-center justify-center bg-slate-900 rounded p-2 overflow-auto">
-            <img src="${content}" alt="${name}" class="max-w-full h-auto rounded shadow-2xl transition-transform duration-300 hover:scale-[1.02]">
+            <img src="${esc(content)}" alt="${esc(name)}" class="max-w-full h-auto rounded shadow-2xl transition-transform duration-300 hover:scale-[1.02]">
           </div>
         </div>`;
     } else if (type === 'video' || type?.includes('video')) {
@@ -173,13 +174,13 @@ window.ReportModal = {
         <div class="flex flex-col h-full overflow-hidden">
           ${
             stepContext
-              ? `<div class="shrink-0 px-4 py-2 bg-slate-800 border-b border-slate-700 text-slate-400 text-xs whitespace-pre-wrap wrap-break-word">${window.ReportUtils.escape(stepContext)}</div>`
+              ? `<div class="shrink-0 px-4 py-2 bg-slate-800 border-b border-slate-700 text-slate-400 text-xs whitespace-pre-wrap wrap-break-word">${esc(stepContext)}</div>`
               : ''
           }
           <div class="flex-1 min-h-0 flex items-center justify-center bg-slate-900 rounded p-2">
             <video controls class="max-w-full max-h-full rounded shadow-2xl" autoplay>
-              <source src="${content}" type="${type}">
-              ${window.ReportUtils.escape(_locModal('modal.videoNotSupported', 'Your browser does not support the video tag.'))}
+              <source src="${esc(content)}" type="${esc(type)}">
+              ${esc(_locModal('modal.videoNotSupported', 'Your browser does not support the video tag.'))}
             </video>
           </div>
         </div>`;

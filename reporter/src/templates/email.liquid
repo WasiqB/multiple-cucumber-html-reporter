@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="{{ data.locale.htmlLang | default: 'en' }}" dir="{{ data.locale.direction | default: 'ltr' }}">
+<html lang="{{ data.locale.htmlLang | default: 'en' | escape }}" dir="{{ data.locale.direction | default: 'ltr' | escape }}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-      {{ data.report.reportName | default: 'Multiple Cucumber HTML Reporter' }}
+      {{ data.report.reportName | default: 'Multiple Cucumber HTML Reporter' | escape }}
       -
-      {{ data.locale.email.executiveSummary | default: 'Executive Summary' }}
+      {{ data.locale.email.executiveSummary | default: 'Executive Summary' | escape }}
     </title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"
     >
     <style>
-      {{ data.inlineCss }}
+      {{ data.inlineCss | safeCss }}
     </style>
     <style>
       /* ── Email Report: Force Light Mode ── */
@@ -339,7 +339,7 @@
           <div class="email-header-icon">
             {% if data.report.logo %}
               <img
-                src="{{ base_url | default: '.' }}/assets/{{ data.report.logo }}"
+                src="{{ base_url | default: '.' }}/assets/{{ data.report.logo | escape }}"
                 alt="{{ data.locale.header.reportName | default: 'Report logo' }}"
               >
             {% else %}
@@ -348,12 +348,12 @@
           </div>
           <div>
             <h1 class="email-header-title">
-              {{ data.report.reportName | default: 'Multiple Cucumber HTML Reporter' }}
+              {{ data.report.reportName | default: 'Multiple Cucumber HTML Reporter' | escape }}
             </h1>
             <p class="email-header-subtitle">
-              {{ data.report.pageTitle | default: 'Automated Execution Insights' }}
+              {{ data.report.pageTitle | default: 'Automated Execution Insights' | escape }}
               {% if data.report.reportDate %}
-                &bull; {{ data.report.reportDate }}
+                &bull; {{ data.report.reportDate | escape }}
               {% endif %}
             </p>
           </div>
@@ -375,10 +375,10 @@
           <div class="meta-item">
             <span class="meta-label">{{ data.locale.runInfo.project | default: 'Project' }}</span>
             <span class="meta-value">
-              {{- data.report.projectName -}}
+              {{- data.report.projectName | escape -}}
               {%- if data.report.release %}
                 <span style="color: var(--muted-foreground,#64748b);font-size:11px;font-weight:400;"
-                  >v{{ data.report.release -}}
+                  >v{{ data.report.release | escape -}}
                 </span>
               {%- endif -%}
             </span>
@@ -386,43 +386,43 @@
         {% elsif data.report.release %}
           <div class="meta-item">
             <span class="meta-label">{{ data.locale.runInfo.release | default: 'Release' }}</span>
-            <span class="meta-value">v{{ data.report.release }}</span>
+            <span class="meta-value">v{{ data.report.release | escape }}</span>
           </div>
         {% endif %}
         {% if data.report.environment %}
           <div class="meta-item">
             <span class="meta-label">{{ data.locale.runInfo.environment | default: 'Environment' }}</span>
-            <span class="meta-value">{{ data.report.environment }}</span>
+            <span class="meta-value">{{ data.report.environment | escape }}</span>
           </div>
         {% endif %}
         {% if data.report.testCycle %}
           <div class="meta-item">
             <span class="meta-label">{{ data.locale.runInfo.testCycle | default: 'Test Cycle' }}</span>
-            <span class="meta-value">{{ data.report.testCycle }}</span>
+            <span class="meta-value">{{ data.report.testCycle | escape }}</span>
           </div>
         {% endif %}
         {% if data.report.ciPipeline %}
           <div class="meta-item">
             <span class="meta-label">{{ data.locale.runInfo.ciPipeline | default: 'CI Pipeline' }}</span>
-            <span class="meta-value">{{ data.report.ciPipeline }}</span>
+            <span class="meta-value">{{ data.report.ciPipeline | escape }}</span>
           </div>
         {% endif %}
         {% if data.report.buildNumber %}
           <div class="meta-item">
             <span class="meta-label">{{ data.locale.runInfo.build | default: 'Build' }}</span>
-            <span class="meta-value">{{ data.report.buildNumber }}</span>
+            <span class="meta-value">{{ data.report.buildNumber | escape }}</span>
           </div>
         {% endif %}
         <div class="meta-item">
           <span class="meta-label">{{ data.locale.email.executionDate | default: 'Execution Date' }}</span>
           <span class="meta-value" style="font-family:ui-monospace,monospace;font-size:11px;">
-            {{- data.report.executionPeriod -}}
+            {{- data.report.executionPeriod | escape -}}
           </span>
         </div>
         <div class="meta-item">
           <span class="meta-label">{{ data.locale.email.totalDuration | default: 'Total Duration' }}</span>
           <span class="meta-value" style="font-family:ui-monospace,monospace;font-size:11px;">
-            {{- data.report.executionEndTime -}}
+            {{- data.report.executionEndTime | escape -}}
           </span>
         </div>
       </div>
@@ -556,7 +556,7 @@
                 <th style="text-align:center;">{{ data.locale.status.other | default: 'Other' }}</th>
                 <th style="min-width:150px;">{{ data.locale.email.progress | default: 'Progress' }}</th>
                 <th style="text-align:right;min-width:90px;">
-                  {{ data.report.durationColumnTitle | default: data.locale.email.duration | default: 'Duration' }}
+                  {{ data.report.durationColumnTitle | default: data.locale.email.duration | default: 'Duration' | escape }}
                 </th>
               </tr>
             </thead>
@@ -564,11 +564,11 @@
               {% for feature in data.features %}
                 <tr>
                   <td>
-                    <div style="font-weight:600;color:var(--foreground,#1e293b);">{{ feature.name }}</div>
+                    <div style="font-weight:600;color:var(--foreground,#1e293b);">{{ feature.name | escape }}</div>
                     {% if feature.tags.size > 0 %}
                       <div style="margin-top:4px;">
                         {% for tag in feature.tags limit: 3 -%}
-                          <span class="tag-chip">{{ tag.name }}</span>
+                          <span class="tag-chip">{{ tag.name | escape }}</span>
                         {%- endfor %}
                         {% if feature.tags.size > 3 -%}
                           <span class="tag-chip">+{{ feature.tags.size | minus: 3 }}</span>
@@ -590,20 +590,20 @@
                     %}
                     {% assign exec_platform = feature.executionPlatform | default: 'local' %}
                     <div class="env-icons">
-                      <span title="{{ feature.device | default: data.locale.runInfo.desktop | default: 'Desktop' }}">
+                      <span title="{{ feature.device | default: data.locale.runInfo.desktop | default: 'Desktop' | escape }}">
                         <i
                           class="{% if device contains 'iphone' or device contains 'android' or device contains 'mobile' %}fa-solid fa-mobile-screen-button{% elsif device contains 'tablet' or device contains 'ipad' %}fa-solid fa-tablet-screen-button{% else %}fa-solid fa-desktop{% endif %}"
                         ></i>
                       </span>
                       {% if os != '' %}
-                        <span title="{{ feature.os | default: feature.metadata.platform.name }}">
+                        <span title="{{ feature.os | default: feature.metadata.platform.name | escape }}">
                           <i
                             class="{% if os contains 'windows' %}fa-brands fa-windows{% elsif os contains 'osx' or os contains 'darwin' or os contains 'ios' or os contains 'macos' or os contains 'mac' %}fa-brands fa-apple{% elsif os contains 'android' %}fa-brands fa-android{% elsif os contains 'linux' or os contains 'ubuntu' %}fa-brands fa-linux{% else %}fa-solid fa-laptop-code{% endif %}"
                           ></i>
                         </span>
                       {% endif %}
                       {% if browser != '' %}
-                        <span title="{{ feature.browser | default: feature.metadata.browser.name }}">
+                        <span title="{{ feature.browser | default: feature.metadata.browser.name | escape }}">
                           <i
                             class="{% if browser contains 'chrome' %}fa-brands fa-chrome{% elsif browser contains 'firefox' %}fa-brands fa-firefox{% elsif browser contains 'safari' %}fa-brands fa-safari{% elsif browser contains 'edge' %}fa-brands fa-edge{% elsif browser contains 'api' %}fa-solid fa-plug{% else %}fa-solid fa-globe{% endif %}"
                           ></i>
@@ -679,10 +679,10 @@
                   <td style="text-align:right;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted-foreground,#64748b);white-space:nowrap;">
                     {% if feature.startTime and feature.endTime %}
                       <div style="font-size:10px;color:var(--muted-foreground,#94a3b8);margin-bottom:2px;">
-                        {{ feature.startTime }} - {{ feature.endTime }}
+                        {{ feature.startTime | escape }} - {{ feature.endTime | escape }}
                       </div>
                     {% endif %}
-                    {{ feature.time }}
+                    {{ feature.time | escape }}
                   </td>
                 </tr>
               {% endfor %}
@@ -718,9 +718,9 @@
                       {{ forloop.index }}
                     </td>
                     <td>
-                      <div style="font-weight:600;color:var(--foreground,#1e293b);">{{ scenario.name }}</div>
+                      <div style="font-weight:600;color:var(--foreground,#1e293b);">{{ scenario.name | escape }}</div>
                     </td>
-                    <td style="color:var(--muted-foreground,#64748b);font-size:12px;">{{ scenario.featureName }}</td>
+                    <td style="color:var(--muted-foreground,#64748b);font-size:12px;">{{ scenario.featureName | escape }}</td>
                     <td style="text-align:center;">
                       {% if scenario.status == 'passed' -%}
                         <span class="status-pill badge-passed"
@@ -751,7 +751,7 @@
                       {% endif %}
                     </td>
                     <td style="text-align:right;font-family:ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--foreground,#1e293b);white-space:nowrap;">
-                      {{ scenario.time }}
+                      {{ scenario.time | escape }}
                     </td>
                   </tr>
                 {% endfor %}
@@ -764,6 +764,7 @@
       <!-- Footer (mirrors main report footer) -->
       <div class="email-footer">
         {% if data.report.pageFooter %}
+          {% comment %} pageFooter is documented as an HTML string and is inserted as markup. {% endcomment %}
           {{ data.report.pageFooter }}
         {% else %}
           <p>

@@ -17,6 +17,7 @@ import {
   cleanErrorMessage,
   enrichStepEmbeddings,
   escapeHtml,
+  escapeHtmlText,
   type MediaFileWriter,
 } from './report-helpers.js';
 import {
@@ -45,6 +46,31 @@ const __dirname = dirname(__filename);
 const engine = new Liquid({
   root: join(__dirname, 'templates'),
   extname: '.liquid',
+});
+
+// JSON embedded in a <script> block. Unicode-escape HTML-special characters so
+// the payload cannot close the script element, while remaining valid JSON.
+engine.registerFilter('safeJson', (value: unknown, indent?: number | string) => {
+  let space: number | undefined;
+  if (typeof indent === 'number' && Number.isFinite(indent)) {
+    space = indent;
+  } else if (typeof indent === 'string' && indent.trim() !== '' && Number.isFinite(Number(indent))) {
+    space = Number(indent);
+  }
+  const json = JSON.stringify(value, null, space) ?? 'null';
+  return json
+    .replace(/&/g, '\\u0026')
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+});
+
+// User CSS is inserted into a <style> element. Escape "</" so a value cannot
+// close that element; CSS treats "\/" as "/" so the stylesheet is unchanged.
+engine.registerFilter('safeCss', (value: unknown) => {
+  if (value == null) return '';
+  return String(value).replace(/<\//g, '<\\/');
 });
 
 const INDEX_HTML = 'index.html';
@@ -612,8 +638,13 @@ async function generateReport(options: Options) {
 
       scenario.duration = toMillis(scenario.duration) / 1000;
 
-      if (Object.hasOwn(scenario, 'description') && scenario.description) {
-        scenario.description = scenario.description.replace(/\r?\n/g, '<br />');
+      if (typeof scenario.description === 'string' && scenario.description) {
+        // Escape before inserting <br /> so the breaks stay markup and the
+        // description text cannot. plainDescription is the documented opt-in
+        // that keeps formatting tags in the description.
+        const normalized = scenario.description.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const safeDescription = plainDescription ? normalized : escapeHtmlText(normalized);
+        scenario.description = safeDescription.replace(/\n/g, '<br />');
       }
 
       if (scenario.type === 'background') {

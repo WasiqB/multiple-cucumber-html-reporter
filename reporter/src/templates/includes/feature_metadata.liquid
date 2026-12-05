@@ -1,7 +1,7 @@
 <div class="flex flex-wrap items-center gap-3 md:gap-4 text-sm text-muted-foreground">
   {% if feature.device %}
     {% assign device = feature.device | downcase %}
-    <span class="flex items-center gap-1.5" title="{{ feature.device }}">
+    <span class="flex items-center gap-1.5" title="{{ feature.device | escape }}">
       <i
         class="{% if device contains 'iphone' or device contains 'android' or device contains 'mobile' %}fa-solid fa-mobile-screen-button{% elsif device contains 'tablet' or device contains 'ipad' %}fa-solid fa-tablet-screen-button{% else %}fa-solid fa-desktop{% endif %} text-primary text-base"
       ></i>
@@ -9,7 +9,7 @@
   {% endif %}
   {% if feature.os %}
     {% assign os = feature.os | downcase %}
-    <span class="flex items-center gap-1.5" title="{{ feature.os }}">
+    <span class="flex items-center gap-1.5" title="{{ feature.os | escape }}">
       <i
         class="{% if os contains 'windows' %}fa-brands fa-windows{% elsif os contains 'osx' or os contains 'darwin' or os contains 'ios' or os contains 'macos' or os contains 'mac' %}fa-brands fa-apple{% elsif os contains 'android' %}fa-brands fa-android{% elsif os contains 'linux' or os contains 'ubuntu' %}fa-brands fa-linux{% else %}fa-solid fa-laptop-code{% endif %} text-primary text-base"
       ></i>
@@ -17,40 +17,40 @@
   {% endif %}
   {% if feature.browser %}
     {% assign browser = feature.browser | downcase %}
-    <span class="flex items-center gap-1.5" title="{{ feature.browser }}">
+    <span class="flex items-center gap-1.5" title="{{ feature.browser | escape }}">
       <i
         class="{% if browser contains 'chrome' %}fa-brands fa-chrome{% elsif browser contains 'firefox' %}fa-brands fa-firefox{% elsif browser contains 'safari' %}fa-brands fa-safari{% elsif browser contains 'edge' %}fa-brands fa-edge{% elsif browser contains 'api' %}fa-solid fa-plug{% else %}fa-solid fa-globe{% endif %} text-primary text-base"
       ></i>
     </span>
   {% endif %}
   {% if feature.username %}
-    <span class="flex items-center gap-1.5" title="{{ feature.username }}">
+    <span class="flex items-center gap-1.5" title="{{ feature.username | escape }}">
       <i class="fa-solid fa-user text-primary text-base"></i>
-      <span class="text-xs text-foreground font-medium">{{ feature.username }}</span>
+      <span class="text-xs text-foreground font-medium">{{ feature.username | escape }}</span>
     </span>
   {% endif %}
   {% if feature.metadata.nodeVersion %}
     <span
       class="flex items-center gap-1.5"
-      title="{{ data.locale.runInfo.nodeVersion | default: 'Node Version' }} {{ feature.metadata.nodeVersion }}"
+      title="{{ data.locale.runInfo.nodeVersion | default: 'Node Version' }} {{ feature.metadata.nodeVersion | escape }}"
     >
       <i class="fa-brands fa-node-js text-primary text-base"></i>
-      <span class="text-xs text-foreground font-medium">{{ feature.metadata.nodeVersion }}</span>
+      <span class="text-xs text-foreground font-medium">{{ feature.metadata.nodeVersion | escape }}</span>
     </span>
   {% endif %}
   {% if feature.metadata.reportVersion %}
     <span
       class="flex items-center gap-1.5"
-      title="{{ data.locale.runInfo.reportVersion | default: 'Report Version' }} {{ feature.metadata.reportVersion }}"
+      title="{{ data.locale.runInfo.reportVersion | default: 'Report Version' }} {{ feature.metadata.reportVersion | escape }}"
     >
       <i class="fa-solid fa-code-branch text-primary text-base"></i>
-      <span class="text-xs text-foreground font-medium">{{ feature.metadata.reportVersion }}</span>
+      <span class="text-xs text-foreground font-medium">{{ feature.metadata.reportVersion | escape }}</span>
     </span>
   {% endif %}
   {% if feature.metadata.architecture %}
-    <span class="flex items-center gap-1.5" title="{{ feature.metadata.architecture }}">
+    <span class="flex items-center gap-1.5" title="{{ feature.metadata.architecture | escape }}">
       <i class="fa-solid fa-microchip text-primary text-base"></i>
-      <span class="text-xs text-foreground font-medium">{{ feature.metadata.architecture }}</span>
+      <span class="text-xs text-foreground font-medium">{{ feature.metadata.architecture | escape }}</span>
     </span>
   {% endif %}
 
@@ -79,31 +79,31 @@
     </span>
   {% endif %}
   {% if feature.app and feature.app != '' %}
-    <span class="flex items-center gap-1.5" title="{{ feature.app }}">
+    <span class="flex items-center gap-1.5" title="{{ feature.app | escape }}">
       <i class="fa-solid fa-cube text-primary text-base"></i>
     </span>
   {% endif %}
   {% if feature.startTime and feature.endTime %}
-    <span class="flex items-center gap-1.5" title="Execution Time: {{ feature.startTime }} - {{ feature.endTime }}">
+    <span class="flex items-center gap-1.5" title="Execution Time: {{ feature.startTime | escape }} - {{ feature.endTime | escape }}">
       <i class="fa-regular fa-clock text-primary text-base"></i>
-      <span class="text-xs font-mono text-foreground font-medium">{{ feature.startTime }} - {{ feature.endTime }}</span>
+      <span class="text-xs font-mono text-foreground font-medium">{{ feature.startTime | escape }} - {{ feature.endTime | escape }}</span>
     </span>
   {% endif %}
 
   <div class="w-full my-2"></div>
   {% if feature.uri and feature.uri != '' %}
-    <span class="flex items-center gap-1.5 min-w-0 max-w-full" title="{{ feature.uri }}">
+    <span class="flex items-center gap-1.5 min-w-0 max-w-full" title="{{ feature.uri | escape }}">
       <i class="fa-solid fa-file-code text-primary text-base shrink-0"></i>
-      <span class="text-xs font-mono text-muted-foreground truncate">{{ feature.uri }}</span>
+      <span class="text-xs font-mono text-muted-foreground truncate">{{ feature.uri | escape }}</span>
     </span>
   {% endif %}
   {% if feature.metadata %}
     {% for item in feature.metadata %}
       {% if item.value %}
-        <span class="flex items-center gap-1.5" title="{{ item.name | default: item.label }}: {{ item.value }}">
+        <span class="flex items-center gap-1.5" title="{{ item.name | default: item.label | escape }}: {{ item.value | escape }}">
           <i class="fa-solid fa-circle-info text-primary text-base shrink-0"></i>
-          <span class="text-xs text-muted-foreground font-medium">{{ item.name | default: item.label }}:</span>
-          <span class="text-xs text-foreground font-semibold">{{ item.value }}</span>
+          <span class="text-xs text-muted-foreground font-medium">{{ item.name | default: item.label | escape }}:</span>
+          <span class="text-xs text-foreground font-semibold">{{ item.value | escape }}</span>
         </span>
       {% endif %}
     {% endfor %}

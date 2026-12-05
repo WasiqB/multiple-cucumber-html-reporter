@@ -44,11 +44,11 @@
       {% endif %}
 
       <div class="truncate">
-        <h4 class="font-bold text-sm md:text-base truncate">{{ scenario.name }}</h4>
+        <h4 class="font-bold text-sm md:text-base truncate">{{ scenario.name | escape }}</h4>
         {% if scenario.tags.size > 0 %}
           <div class="flex flex-wrap gap-1 mt-0.5">
             {% for tag in scenario.tags %}
-              <span class="text-[9px] md:text-[10px] font-medium text-muted-foreground">{{ tag.name }}</span>
+              <span class="text-[9px] md:text-[10px] font-medium text-muted-foreground">{{ tag.name | escape }}</span>
             {% endfor %}
           </div>
         {% endif %}
@@ -61,10 +61,10 @@
       {% if scenario.startTime and scenario.endTime %}
         <span class="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] md:text-xs text-muted-foreground/80">
           <i class="fa-regular fa-clock text-[9px] md:text-[10px]"></i>
-          <span>{{ scenario.startTime }} - {{ scenario.endTime }}</span>
+          <span>{{ scenario.startTime | escape }} - {{ scenario.endTime | escape }}</span>
         </span>
       {% endif %}
-      <span class="font-mono text-[10px] md:text-xs text-muted-foreground">{{ scenario.time }}</span>
+      <span class="font-mono text-[10px] md:text-xs text-muted-foreground">{{ scenario.time | escape }}</span>
       <svg class="h-4 w-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
       </svg>
@@ -99,8 +99,8 @@
             {% endif %}
             <div class="w-full">
               <p class="text-sm">
-                <span class="font-bold text-foreground">{{ step.keyword }}</span>
-                <span>{{ step.name }}</span>
+                <span class="font-bold text-foreground">{{ step.keyword | escape }}</span>
+                <span>{{ step.name | escape }}</span>
                 {% if report.attachmentLayout == 'inline' %}
                   {% comment %}
                     Same best-effort video sniff as the modal layout - a
@@ -179,7 +179,7 @@
                   {% endfor %}
                 {% endif %}
               </p>
-              <p class="text-[10px] text-muted-foreground mt-1 font-mono">{{ step.time }}</p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">{{ step.time | escape }}</p>
 
               {% if report.attachmentLayout == 'inline' %}
                 {% comment %}
@@ -193,7 +193,7 @@
                     class="hidden mt-2 p-3 bg-muted/30 border border-border rounded-lg text-[11px] font-mono text-muted-foreground/80 whitespace-pre-wrap leading-relaxed"
                   >
                     {% for item in step.text -%}
-                      {{- item -}}
+                      {{- item | escape -}}
                       {%- unless forloop.last %}<br>{% endunless -%}
                     {%- endfor %}
                   </div>
@@ -204,7 +204,7 @@
                     class="hidden mt-2 p-3 bg-muted/30 border border-border rounded-lg text-[11px] font-mono text-muted-foreground/80 whitespace-pre-wrap leading-relaxed overflow-x-auto"
                   >
                     {% for item in step.json %}
-                      <pre>{{ item | json: 2 }}</pre>
+                      <pre>{{ item | json: 2 | escape }}</pre>
                     {% endfor %}
                   </div>
                 {% endif %}
@@ -216,7 +216,7 @@
                     {% if step_html_is_video %}
                       <p class="text-muted-foreground mb-2">
                         {{ locale.feature.recordingOf | default: 'Recording of:' }}
-                        {{ scenario.name }}
+                        {{ scenario.name | escape }}
                       </p>
                     {% endif %}
                     {% for item in step.html -%}
@@ -227,14 +227,14 @@
                 {% if step.image.size > 0 %}
                   <div id="sa-{{ scenario_index }}-{{ forloop.index0 }}-image" class="hidden mt-2">
                     {% for item in step.image -%}
-                      <img class="max-w-full rounded border border-border" src="{{ item }}" />
+                      <img class="max-w-full rounded border border-border" src="{{ item | escape }}" />
                     {%- endfor %}
                   </div>
                 {% endif %}
                 {% if step.video.size > 0 %}
                   <div id="sa-{{ scenario_index }}-{{ forloop.index0 }}-video" class="hidden mt-2">
                     {% for item in step.video -%}
-                      <video controls class="max-w-full rounded border border-border" src="{{ item }}"></video>
+                      <video controls class="max-w-full rounded border border-border" src="{{ item | escape }}"></video>
                     {%- endfor %}
                   </div>
                 {% endif %}
@@ -265,7 +265,7 @@
                         <thead>
                           <tr class="bg-muted/50 border-b border-border">
                             {% for cell in argument.rows[0].cells %}
-                              <th class="px-3 py-2 font-bold text-foreground whitespace-nowrap">{{ cell }}</th>
+                              <th class="px-3 py-2 font-bold text-foreground whitespace-nowrap">{{ cell | escape }}</th>
                             {% endfor %}
                           </tr>
                         </thead>
@@ -273,7 +273,7 @@
                           {% for row in argument.rows offset: 1 %}
                             <tr class="hover:bg-muted/30 transition-colors">
                               {% for cell in row.cells %}
-                                <td class="px-3 py-2 text-muted-foreground whitespace-nowrap">{{ cell }}</td>
+                                <td class="px-3 py-2 text-muted-foreground whitespace-nowrap">{{ cell | escape }}</td>
                               {% endfor %}
                             </tr>
                           {% endfor %}
@@ -334,7 +334,7 @@
                         class="flex items-center justify-between gap-2 bg-background p-2 rounded border border-muted/50 text-xs hover:border-primary/50 transition-colors cursor-pointer modal-trigger"
                         data-attachment-type="screenshot"
                         data-attachment-name="{% if att_name %}{{ att_name | escape }}{% else %}{{ locale.feature.screenshotName | default: 'Screenshot' }} - {{ forloop.index }}{% endif %}"
-                        data-attachment-content="{{ item }}"
+                        data-attachment-content="{{ item | escape }}"
                         {% if report.modalShowContext %}
                           data-step-context="{{ step.keyword | append: step.name | escape }}"
                         {% endif %}
@@ -464,7 +464,7 @@
                         class="flex items-center justify-between gap-2 bg-background p-2 rounded border border-muted/50 text-xs hover:border-primary/50 transition-colors cursor-pointer modal-trigger"
                         data-attachment-type="video"
                         data-attachment-name="{% if att_name %}{{ att_name | escape }}{% else %}{{ locale.feature.videoName | default: 'Video' }} - {{ forloop.index }}{% endif %}"
-                        data-attachment-content="{{ item }}"
+                        data-attachment-content="{{ item | escape }}"
                         {% if report.modalShowContext %}
                           data-step-context="{{ step.keyword | append: step.name | escape }}"
                         {% endif %}
@@ -518,9 +518,9 @@
                     {% for attachment in step.attachments %}
                       <div
                         class="flex items-center justify-between gap-2 bg-background p-2 rounded border border-muted/50 text-xs hover:border-primary/50 transition-colors cursor-pointer modal-trigger"
-                        data-attachment-type="{{ attachment.type }}"
+                        data-attachment-type="{{ attachment.type | escape }}"
                         data-attachment-name="{% if attachment.name %}{{ attachment.name | escape }}{% else %}{{ locale.feature.attachmentName | default: 'Attachment' }} - {{ forloop.index }}{% endif %}"
-                        data-attachment-content="{{ attachment.data }}"
+                        data-attachment-content="{{ attachment.data | escape }}"
                       >
                         <div class="flex items-center gap-2">
                           <svg class="h-4 w-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">

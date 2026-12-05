@@ -4,7 +4,7 @@
       <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 overflow-hidden">
         {% if data.report.logo %}
           <img
-            src="{{ base_url | default: "." }}/assets/{{ data.report.logo }}"
+            src="{{ base_url | default: "." }}/assets/{{ data.report.logo | escape }}"
             alt="Logo"
             class="h-full w-full object-cover"
           >
@@ -14,16 +14,17 @@
       </div>
       <div class="text-balance">
         <h1 class="text-lg md:text-2xl font-bold text-foreground text-balance tracking-tight">
-          {{ data.report.reportName | default: data.locale.header.reportName | default: 'Cucumber Report' }}
+          {{ data.report.reportName | default: data.locale.header.reportName | default: 'Cucumber Report' | escape }}
         </h1>
         <p class="mt-0.5 text-[10px] md:text-xs text-muted-foreground uppercase font-bold tracking-widest opacity-70">
           {{
             data.report.pageTitle
             | default: data.locale.header.insightsSubtitle
             | default: 'Automated Execution Insights'
+            | escape
           }}
           {% if data.report.reportDate %}
-            &bull; {{ data.report.reportDate }}
+            &bull; {{ data.report.reportDate | escape }}
           {% endif %}
         </p>
       </div>
