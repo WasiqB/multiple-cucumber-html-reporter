@@ -117,6 +117,15 @@ function cucumberPayload() {
 
 const TAG_BOUNDARY = new Set([' ', '\t', '\n', '\r', '\f', '/', '>']);
 
+/** Finds the next `</script` that is a real end tag (followed by a tag boundary), skipping prefixes like `</scriptx>`. */
+function findScriptEndTag(lower: string, from: number): number {
+  let index = lower.indexOf('</script', from);
+  while (index !== -1 && !TAG_BOUNDARY.has(lower[index + '</script'.length] ?? '')) {
+    index = lower.indexOf('</script', index + 1);
+  }
+  return index;
+}
+
 /**
  * Removes every complete `<script ...>...</script>` element using a small scanner instead of a regular
  * expression, so end tags such as `</script >` or `</SCRIPT\n>` are handled too. A script start tag that is never
@@ -136,7 +145,7 @@ function withoutScripts(html: string): string {
       continue;
     }
     const openEnd = lower.indexOf('>', open);
-    const close = openEnd === -1 ? -1 : lower.indexOf('</script', openEnd);
+    const close = openEnd === -1 ? -1 : findScriptEndTag(lower, openEnd);
     const closeEnd = close === -1 ? -1 : lower.indexOf('>', close);
     if (closeEnd === -1) break;
     result += html.slice(cursor, open);

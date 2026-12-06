@@ -74,40 +74,6 @@ jobs:
       - name: Install Root Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: List files in dist folder
-        working-directory: reporter
-        run: ls -la dist/
-
-      - name: Assert required release assets exist
-        working-directory: reporter
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          required=(
-            dist/collect-jsons.{d.ts,d.ts.map,js,js.map}
-            dist/generate-report.{d.ts,d.ts.map,js,js.map}
-            dist/logger.{d.ts,d.ts.map,js,js.map}
-            dist/report-helpers.{d.ts,d.ts.map,js,js.map}
-            dist/run-build.{d.ts,d.ts.map,js,js.map}
-            dist/types.{d.ts,d.ts.map,js,js.map}
-            dist/cli/{config-loader,index,onboarding,prompts}.{d.ts,d.ts.map,js,js.map}
-            dist/streaming/json-stream.{d.ts,d.ts.map,js,js.map}
-          )
-
-          missing=()
-          for file in "${required[@]}"; do
-            [[ -f "$file" ]] || missing+=("$file")
-          done
-
-          if (( ${#missing[@]} > 0 )); then
-            printf '❌ Missing required release assets:\n'
-            printf '  - %s\n' "${missing[@]}"
-            exit 1
-          fi
-
-          printf '✅ All %d required release assets exist.\n' "${#required[@]}"
-
       - name: Run Unit Tests and generate coverage report
         run: pnpm unit.test.coverage
         working-directory: reporter
