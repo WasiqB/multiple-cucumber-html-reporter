@@ -115,8 +115,43 @@ function cucumberPayload() {
   ];
 }
 
+const TAG_BOUNDARY = new Set([' ', '\t', '\n', '\r', '\f', '/', '>']);
+
+/** Finds the next `</script` that is a real end tag (followed by a tag boundary), skipping prefixes like `</scriptx>`. */
+function findScriptEndTag(lower: string, from: number): number {
+  let index = lower.indexOf('</script', from);
+  while (index !== -1 && !TAG_BOUNDARY.has(lower[index + '</script'.length] ?? '')) {
+    index = lower.indexOf('</script', index + 1);
+  }
+  return index;
+}
+
+/**
+ * Removes every complete `<script ...>...</script>` element using a small scanner instead of a regular
+ * expression, so end tags such as `</script >` or `</SCRIPT\n>` are handled too. A script start tag that is never
+ * closed is deliberately left in place, so the `not.toMatch(/<script\b/i)` assertions still catch it.
+ */
 function withoutScripts(html: string): string {
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  // ASCII-only lower-casing keeps indices aligned with `html` (toLowerCase can change string length).
+  const lower = html.replace(/[A-Z]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 32));
+  let result = '';
+  let cursor = 0;
+  while (cursor < html.length) {
+    const open = lower.indexOf('<script', cursor);
+    if (open === -1) break;
+    if (!TAG_BOUNDARY.has(lower[open + '<script'.length] ?? '>')) {
+      result += html.slice(cursor, open + 1);
+      cursor = open + 1;
+      continue;
+    }
+    const openEnd = lower.indexOf('>', open);
+    const close = openEnd === -1 ? -1 : findScriptEndTag(lower, openEnd);
+    const closeEnd = close === -1 ? -1 : lower.indexOf('>', close);
+    if (closeEnd === -1) break;
+    result += html.slice(cursor, open);
+    cursor = closeEnd + 1;
+  }
+  return result + html.slice(cursor);
 }
 
 function extractJsonAfter(html: string, marker: string): unknown {
