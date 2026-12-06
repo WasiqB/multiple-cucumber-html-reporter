@@ -53,7 +53,11 @@
       </picture>
     </a>
     <a href="https://scorecard.dev/viewer/?uri=github.com/WasiqB/multiple-cucumber-html-reporter" target="_blank">
-      <img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/WasiqB/multiple-cucumber-html-reporter/badge">
+      <img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/WasiqB/multiple-cucumber-html-reporter?style=for-the-badge&logo=securityscorecard&label=OSSF%20Scorecard">
+    </a>
+    <a href="https://www.bestpractices.dev/projects/17547">
+      <img src="https://img.shields.io/cii/summary/17547?style=for-the-badge&logo=SecurityScorecard&label=CII%20Best%20Practices
+      ">
     </a>
   </p>
 </div>
