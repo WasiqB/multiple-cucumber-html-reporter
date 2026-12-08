@@ -9,6 +9,7 @@ import { DateTime, Duration } from 'luxon';
 import open from 'open';
 import { v4 as uuid } from 'uuid';
 import collectJSONS, { listJsonFiles } from './collect-jsons.js';
+import { computeErrorBuckets } from './error-buckets.js';
 import { type LocaleTranslations, loadLocale } from './locale.js';
 import { createLogger } from './logger.js';
 import { streamFeaturesFromMessagesFile } from './messages-ndjson.js';
@@ -319,6 +320,9 @@ async function generateReport(options: Options) {
   };
 
   _parseFeatures(suite);
+  if (options.errorBuckets?.length) {
+    suite.errorBuckets = computeErrorBuckets(suite.features, options.errorBuckets);
+  }
   logger.debug('Parsed feature statuses.', {
     passed: suite.featureCount.passed,
     failed: suite.featureCount.failed,
@@ -928,6 +932,7 @@ async function generateReport(options: Options) {
       summary: suite.featureCount,
       features: suite.features,
       scenarios: suite.scenarios,
+      errorBuckets: suite.errorBuckets,
       report,
       locale,
     };
