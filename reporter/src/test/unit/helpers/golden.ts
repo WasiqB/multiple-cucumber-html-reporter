@@ -75,15 +75,6 @@ export function normalizeHtml(html: string, context: NormalizeContext): string {
   text = text.replace(BASE64_BLOB_PATTERN, (blob) => `[base64 blob: ${blob.length} chars, sha256 ${shortHash(blob)}]`);
   text = context.uuids.replace(text);
 
-  // Absolute feature URIs are rendered relative to process.cwd(), so they start
-  // with one "../" per folder between the cwd and the filesystem root, which
-  // depends on where the repository is cloned. Replace that prefix.
-  const upToRoot = path.relative(process.cwd(), path.parse(process.cwd()).root).split(path.sep).join('/');
-  if (upToRoot) {
-    const rootPrefix = new RegExp(`(?<!\\.\\./)${escapeRegExp(upToRoot)}/(?!\\.\\./)`, 'g');
-    text = text.replace(rootPrefix, '<cwd-to-root>/');
-  }
-
   // The package version is read from package.json and changes on every release.
   const version = new RegExp(`(?<![\\d.])${escapeRegExp(context.packageVersion)}(?![\\d.])`, 'g');
   text = text.replace(version, '0.0.0-golden');
