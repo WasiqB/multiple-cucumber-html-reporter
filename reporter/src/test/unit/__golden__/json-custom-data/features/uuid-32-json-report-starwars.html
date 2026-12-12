@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiple Cucumber HTML Reporter</title>
+<link
+  rel="icon"
+  type="image/x-icon"
+  href="../assets/images/logo.png"
+>
+<link rel="stylesheet" href="../styles.min.css">
+
+  <script src="../assets/js/apex-charts.js"></script>
+  <link rel="stylesheet" href="../assets/css/font-awesome.css">
+
+<style>
+  [v-cloak] {
+    display: none;
+  }
+</style>
+
+    <script>
+      (function () {
+        const theme =
+          localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div class="w-full">
+      <!-- Header -->
+      <header class="border-b bg-background px-4 md:px-6 py-4 sticky top-0 z-40 backdrop-blur supports-backdrop-filter:bg-background/60">
+  <div class="mx-auto max-w-7xl flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 truncate">
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 overflow-hidden">
+
+          <i class="fa-solid fa-vial-circle-check text-xl"></i>
+
+      </div>
+      <div class="text-balance">
+        <h1 class="text-lg md:text-2xl font-bold text-foreground text-balance tracking-tight">
+          You can adjust this report name
+        </h1>
+        <p class="mt-0.5 text-[10px] md:text-xs text-muted-foreground uppercase font-bold tracking-widest opacity-70">
+          Multiple Cucumber HTML Reporter
+
+            &bull; 2020/06/05
+
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" class="p-2 rounded-md hover:bg-accent transition-colors shrink-0">
+        <svg id="sun-icon" class="hidden h-4 w-4 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"/>
+        </svg>
+        <svg id="moon-icon" class="h-4 w-4 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+      <!-- Main Content -->
+      <main class="space-y-6 px-6 py-8">
+        <div class="mx-auto max-w-7xl">
+
+  <div class="space-y-6">
+    <!-- Back Button & Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-muted-foreground">
+      <a href="../index.html" class="hover:text-foreground transition-colors">Dashboard</a>
+      <span>/</span>
+      <span class="text-foreground font-medium">Feature Detail</span>
+    </div>
+
+    <!-- Feature Header -->
+    <div class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden">
+      <div class="p-4 md:p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div class="space-y-4 flex-1">
+          <div class="space-y-2">
+            <h2 class="text-xl md:text-2xl font-bold text-foreground leading-tight">Report with JSON rest response</h2>
+
+              <div class="mt-4 text-sm text-muted-foreground whitespace-pre-line bg-muted/20 p-3 rounded-lg border border-border/50">
+
+                  Report with JSON rest response
+
+              </div>
+
+          </div>
+
+          <div class="pt-2 border-t lg:border-t-0">
+
+            <div class="flex flex-wrap items-center gap-3 md:gap-4 text-sm text-muted-foreground">
+
+    <span class="flex items-center gap-1.5" title="">
+      <i
+        class="fa-solid fa-laptop-code text-primary text-base"
+      ></i>
+    </span>
+
+    <span class="flex items-center gap-1.5" title="">
+      <i
+        class="fa-solid fa-globe text-primary text-base"
+      ></i>
+    </span>
+
+    <span class="flex items-center gap-1.5" title="golden-user">
+      <i class="fa-solid fa-user text-primary text-base"></i>
+      <span class="text-xs text-foreground font-medium">golden-user</span>
+    </span>
+
+    <span
+      class="flex items-center gap-1.5"
+      title="Node Version v0.0.0-golden"
+    >
+      <i class="fa-brands fa-node-js text-primary text-base"></i>
+      <span class="text-xs text-foreground font-medium">v0.0.0-golden</span>
+    </span>
+
+    <span
+      class="flex items-center gap-1.5"
+      title="Report Version 0.0.0-golden"
+    >
+      <i class="fa-solid fa-code-branch text-primary text-base"></i>
+      <span class="text-xs text-foreground font-medium">0.0.0-golden</span>
+    </span>
+
+    <span class="flex items-center gap-1.5" title="golden-arch">
+      <i class="fa-solid fa-microchip text-primary text-base"></i>
+      <span class="text-xs text-foreground font-medium">golden-arch</span>
+    </span>
+
+    <span
+      class="flex items-center gap-1.5 rounded-full bg-muted/50 px-2.5 py-1"
+      title="Running locally"
+    >
+      <i class="fa-solid fa-computer text-primary text-sm"></i>
+    </span>
+
+  <div class="w-full my-2"></div>
+
+    <span class="flex items-center gap-1.5 min-w-0 max-w-full" title="starwars.feature">
+      <i class="fa-solid fa-file-code text-primary text-base shrink-0"></i>
+      <span class="text-xs font-mono text-muted-foreground truncate">starwars.feature</span>
+    </span>
+
+</div>
+
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-6 gap-3 md:gap-4 shrink-0 lg:ml-6 w-full sm:w-auto">
+          <div class="flex flex-col items-center justify-center bg-status-passed/10 rounded-xl py-3 px-3 border border-status-passed/20 w-full">
+            <div class="text-xl md:text-2xl font-bold text-status-passed leading-none">
+              1
+            </div>
+            <div class="text-[9px] md:text-[10px] uppercase font-bold text-status-passed/70 dark:text-status-passed/30 mt-1 tracking-wider">
+              Passed
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-status-failed/10 rounded-xl py-3 px-3 border border-status-failed/20 w-full">
+            <div class="text-xl md:text-2xl font-bold text-status-failed leading-none">
+              0
+            </div>
+            <div class="text-[9px] md:text-[10px] uppercase font-bold text-status-failed/70 dark:text-status-failed/30 mt-1 tracking-wider">
+              Failed
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-status-ambiguous/10 rounded-xl py-3 px-3 border border-status-ambiguous/20 w-full">
+            <div class="text-xl md:text-2xl font-bold text-status-ambiguous leading-none">
+              0
+            </div>
+            <div class="text-[9px] md:text-[10px] uppercase font-bold text-status-ambiguous/70 dark:text-status-ambiguous/30 mt-1 tracking-wider">
+              Ambiguous
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-status-undefined/10 rounded-xl py-3 px-3 border border-status-undefined/20 w-full">
+            <div class="text-xl md:text-2xl font-bold text-status-undefined leading-none">
+              0
+            </div>
+            <div class="text-[9px] md:text-[10px] uppercase font-bold text-status-undefined/70 dark:text-status-undefined/30 mt-1 tracking-wider">
+              Not Defined
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-status-pending/10 rounded-xl py-3 px-3 border border-status-pending/20 w-full">
+            <div class="text-xl md:text-2xl font-bold text-status-pending leading-none">
+              0
+            </div>
+            <div class="text-[9px] md:text-[10px] uppercase font-bold text-status-pending/70 dark:text-status-pending/30 mt-1 tracking-wider">
+              Pending
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-status-skipped/10 rounded-xl py-3 px-3 border border-status-skipped/20 w-full">
+            <div class="text-xl md:text-2xl font-bold text-status-skipped leading-none">
+              0
+            </div>
+            <div class="text-[9px] md:text-[10px] uppercase font-bold text-status-skipped/70 dark:text-status-skipped/30 mt-1 tracking-wider">
+              Skipped
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Rows -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          Scenario Distribution
+        </h3>
+        <div id="feature-scenarios-chart" class="h-64"></div>
+      </div>
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          Top 10 Slowest Scenarios
+        </h3>
+        <div id="slowest-scenarios-chart" class="h-64"></div>
+      </div>
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          Top 10 Slowest Steps
+        </h3>
+        <div id="slowest-steps-chart" class="h-64"></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          Step Status Breakdown
+        </h3>
+        <div id="feature-step-status-chart" class="h-64"></div>
+      </div>
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          Steps per Scenarios
+        </h3>
+        <div id="feature-steps-per-scenario-chart" class="h-64"></div>
+      </div>
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          Top 10 Tags
+        </h3>
+        <div id="tag-distribution-chart" class="h-64"></div>
+      </div>
+    </div>
+
+    <!-- Scenarios -->
+    <div class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h3 class="text-xl font-bold text-foreground">Scenarios</h3>
+        <div class="flex flex-col md:flex-row items-center gap-3 w-full md:w-auto">
+          <div class="relative w-full md:w-64">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
+              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </span>
+            <input
+              type="text"
+              id="scenario-search"
+              placeholder="Search scenarios..."
+              class="w-full h-9 pl-9 pr-4 rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-shadow shadow-sm"
+            >
+          </div>
+          <!-- Tag Filter Dropdown -->
+          <div class="relative w-full md:w-56" id="scenario-tag-filter-container">
+            <button
+              type="button"
+              id="scenario-tag-filter-button"
+              class="flex items-center justify-between w-full h-9 px-3 rounded-md border border-input bg-background text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-shadow shadow-sm cursor-pointer"
+            >
+              <span class="truncate text-muted-foreground text-xs" id="scenario-tag-filter-label">Filter by tags...</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-muted-foreground ml-2"></i>
+            </button>
+            <div
+              id="scenario-tag-filter-dropdown"
+              class="hidden absolute left-0 md:left-auto md:right-0 mt-1 w-full md:w-56 rounded-md border border-border bg-card text-card-foreground shadow-md z-50 max-h-60 overflow-y-auto p-1.5 space-y-1"
+            >
+              <!-- Dynamic tag options injected via JS -->
+            </div>
+          </div>
+          <div class="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border w-full md:w-auto overflow-x-auto">
+            <button
+              class="status-filter cursor-pointer active bg-background shadow-sm border border-primary ring-2 ring-primary/20 px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm"
+              data-status="all"
+            >
+              ALL
+            </button>
+            <button
+              class="status-filter cursor-pointer border border-transparent px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm text-status-passed dark:text-status-passed"
+              data-status="passed"
+            >
+              PASSED
+            </button>
+            <button
+              class="status-filter cursor-pointer border border-transparent px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm text-status-failed dark:text-status-failed"
+              data-status="failed"
+            >
+              FAILED
+            </button>
+            <button
+              class="status-filter cursor-pointer border border-transparent px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm text-status-ambiguous dark:text-status-ambiguous"
+              data-status="ambiguous"
+            >
+              AMBIGUOUS
+            </button>
+            <button
+              class="status-filter cursor-pointer border border-transparent px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm text-status-undefined dark:text-status-undefined"
+              data-status="undefined"
+            >
+              NOT DEFINED
+            </button>
+            <button
+              class="status-filter cursor-pointer border border-transparent px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm text-status-pending dark:text-status-pending"
+              data-status="pending"
+            >
+              PENDING
+            </button>
+            <button
+              class="status-filter cursor-pointer border border-transparent px-4 py-1.5 rounded-md text-[10px] md:text-xs font-bold transition-all hover:bg-background hover:shadow-sm text-status-skipped dark:text-status-skipped"
+              data-status="skipped"
+            >
+              SKIPPED
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="no-scenarios-message" class="hidden py-12 text-center bg-muted/20 rounded-xl border border-dashed">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-muted mb-4">
+          <i class="fa-solid fa-magnifying-glass text-muted-foreground"></i>
+        </div>
+        <h4 class="text-sm font-semibold text-foreground">
+          No scenario found
+        </h4>
+        <p class="text-xs text-muted-foreground mt-1">
+          Try adjusting your filters or search terms.
+        </p>
+      </div>
+      <div id="scenarios-container" class="space-y-4">
+
+<div
+  class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden scenario-card"
+  data-status="passed"
+  data-tags=""
+>
+  <button
+    class="w-full text-left px-4 md:px-6 py-4 flex items-center justify-between hover:bg-muted/50 transition-colors"
+    onclick="this.nextElementSibling.classList.toggle('hidden')"
+  >
+    <div class="flex items-center gap-3 overflow-hidden">
+
+        <i class="fa-solid fa-circle-check text-xl md:text-2xl shrink-0 text-status-passed"></i>
+
+      <div class="truncate">
+        <h4 class="font-bold text-sm md:text-base truncate"></h4>
+
+      </div>
+    </div>
+    <div class="flex items-center gap-2 md:gap-4 shrink-0 ml-2">
+
+      <span class="font-mono text-[10px] md:text-xs text-muted-foreground">00:00:00.001</span>
+      <svg class="h-4 w-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </button>
+  <div class="hidden border-t divide-y divide-border">
+
+      <div class="px-6 py-4 bg-muted/20">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3 w-full">
+
+              <i class="fa-solid fa-circle-check mt-0.5 shrink-0 text-status-passed"></i>
+
+            <div class="w-full">
+              <p class="text-sm">
+                <span class="font-bold text-foreground">*</span>
+                <span>url &#34;https://swapi.co/api&#34;</span>
+
+              </p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">00:00:00.001</p>
+
+                <div class="mt-3 p-3 bg-muted/30 border border-border rounded-lg text-[11px] font-mono text-muted-foreground/80 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                  17&#58;30&#58;35&#46;244 karate&#46;env system property was&#58; demo
+                </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </div>
+</div>
+
+<div
+  class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden scenario-card"
+  data-status="passed"
+  data-tags="@dojo"
+>
+  <button
+    class="w-full text-left px-4 md:px-6 py-4 flex items-center justify-between hover:bg-muted/50 transition-colors"
+    onclick="this.nextElementSibling.classList.toggle('hidden')"
+  >
+    <div class="flex items-center gap-3 overflow-hidden">
+
+        <i class="fa-solid fa-circle-check text-xl md:text-2xl shrink-0 text-status-passed"></i>
+
+      <div class="truncate">
+        <h4 class="font-bold text-sm md:text-base truncate">Create an API test that returns all the planets in the SW. Validate that ALL returns are as expected.</h4>
+
+          <div class="flex flex-wrap gap-1 mt-0.5">
+
+              <span class="text-[9px] md:text-[10px] font-medium text-muted-foreground">@dojo</span>
+
+          </div>
+
+      </div>
+    </div>
+    <div class="flex items-center gap-2 md:gap-4 shrink-0 ml-2">
+
+      <span class="font-mono text-[10px] md:text-xs text-muted-foreground">00:00:00.012</span>
+      <svg class="h-4 w-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </button>
+  <div class="hidden border-t divide-y divide-border">
+
+      <div class="px-6 py-4 bg-muted/20">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3 w-full">
+
+              <i class="fa-solid fa-circle-check mt-0.5 shrink-0 text-status-passed"></i>
+
+            <div class="w-full">
+              <p class="text-sm">
+                <span class="font-bold text-foreground">Given</span>
+                <span>path &#39;planets&#39;</span>
+
+              </p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">00:00:00.004</p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-muted/20">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3 w-full">
+
+              <i class="fa-solid fa-circle-check mt-0.5 shrink-0 text-status-passed"></i>
+
+            <div class="w-full">
+              <p class="text-sm">
+                <span class="font-bold text-foreground">When</span>
+                <span>method get</span>
+
+              </p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">00:00:00.004</p>
+
+                <div class="mt-3 p-3 bg-muted/30 border border-border rounded-lg text-[11px] font-mono text-muted-foreground/80 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                  17&#58;30&#58;35&#46;402 request&#58;&#10;1 &#62; GET https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#10;1 &#62; Accept&#45;Encoding&#58; gzip&#44;deflate&#10;1 &#62; Connection&#58; Keep&#45;Alive&#10;1 &#62; Host&#58; swapi&#46;co&#10;1 &#62; User&#45;Agent&#58; Apache&#45;HttpClient&#47;4&#46;5&#46;5 &#40;Java&#47;1&#46;8&#46;0&#95;242&#41;&#10;&#10;17&#58;30&#58;38&#46;408 response time in milliseconds&#58; 3002&#46;61&#10;1 &#60; 301&#10;1 &#60; CF&#45;Cache&#45;Status&#58; DYNAMIC&#10;1 &#60; CF&#45;RAY&#58; 560eda61f8296b6b&#45;LHR&#10;1 &#60; Connection&#58; keep&#45;alive&#10;1 &#60; Content&#45;Type&#58; text&#47;html&#59; charset&#61;utf&#45;8&#10;1 &#60; Date&#58; Thu&#44; 06 Feb 2020 17&#58;30&#58;38 GMT&#10;1 &#60; Expect&#45;CT&#58; max&#45;age&#61;604800&#44; report&#45;uri&#61;&#34;https&#58;&#47;&#47;report&#45;uri&#46;cloudflare&#46;com&#47;cdn&#45;cgi&#47;beacon&#47;expect&#45;ct&#34;&#10;1 &#60; Location&#58; https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;&#10;1 &#60; Server&#58; cloudflare&#10;1 &#60; Set&#45;Cookie&#58; &#95;&#95;cfduid&#61;da2652607b9b30b4e232d4a0a253db7111581010237&#59; expires&#61;Sat&#44; 07&#45;Mar&#45;20 17&#58;30&#58;37 GMT&#59; path&#61;&#47;&#59; domain&#61;&#46;swapi&#46;co&#59; HttpOnly&#59; SameSite&#61;Lax&#59; Secure&#10;1 &#60; Transfer&#45;Encoding&#58; chunked&#10;1 &#60; Via&#58; 1&#46;1 vegur&#10;1 &#60; X&#45;Frame&#45;Options&#58; SAMEORIGIN&#10;&#10;&#10;17&#58;30&#58;38&#46;411 request&#58;&#10;2 &#62; GET https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#10;2 &#62; Accept&#45;Encoding&#58; gzip&#44;deflate&#10;2 &#62; Connection&#58; Keep&#45;Alive&#10;2 &#62; Cookie&#58; &#95;&#95;cfduid&#61;da2652607b9b30b4e232d4a0a253db7111581010237&#10;2 &#62; Host&#58; swapi&#46;co&#10;2 &#62; User&#45;Agent&#58; Apache&#45;HttpClient&#47;4&#46;5&#46;5 &#40;Java&#47;1&#46;8&#46;0&#95;242&#41;&#10;&#10;17&#58;30&#58;39&#46;317 response time in milliseconds&#58; 903&#46;69&#10;2 &#60; 200&#10;2 &#60; Allow&#58; GET&#44; HEAD&#44; OPTIONS&#10;2 &#60; CF&#45;Cache&#45;Status&#58; DYNAMIC&#10;2 &#60; CF&#45;RAY&#58; 560eda66beab6b6b&#45;LHR&#10;2 &#60; Connection&#58; keep&#45;alive&#10;2 &#60; Content&#45;Type&#58; application&#47;json&#10;2 &#60; Date&#58; Thu&#44; 06 Feb 2020 17&#58;30&#58;39 GMT&#10;2 &#60; Etag&#58; W&#47;&#34;394d177de8df8accc41f9427b749ef4a&#34;&#10;2 &#60; Expect&#45;CT&#58; max&#45;age&#61;604800&#44; report&#45;uri&#61;&#34;https&#58;&#47;&#47;report&#45;uri&#46;cloudflare&#46;com&#47;cdn&#45;cgi&#47;beacon&#47;expect&#45;ct&#34;&#10;2 &#60; Server&#58; cloudflare&#10;2 &#60; Transfer&#45;Encoding&#58; chunked&#10;2 &#60; Vary&#58; Accept&#44; Cookie&#10;2 &#60; Via&#58; 1&#46;1 vegur&#10;2 &#60; X&#45;Frame&#45;Options&#58; SAMEORIGIN&#10;&#123;&#34;count&#34;&#58;61&#44;&#34;next&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;&#63;page&#61;2&#34;&#44;&#34;previous&#34;&#58;null&#44;&#34;results&#34;&#58;&#91;&#123;&#34;name&#34;&#58;&#34;Alderaan&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;24&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;364&#34;&#44;&#34;diameter&#34;&#58;&#34;12500&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#34;&#44;&#34;gravity&#34;&#58;&#34;1 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;grasslands&#44; mountains&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;40&#34;&#44;&#34;population&#34;&#58;&#34;2000000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;5&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;68&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;81&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;6&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;1&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;35&#58;48&#46;479000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;420000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;2&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Yavin IV&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;24&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;4818&#34;&#44;&#34;diameter&#34;&#58;&#34;10200&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#44; tropical&#34;&#44;&#34;gravity&#34;&#58;&#34;1 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;jungle&#44; rainforests&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;8&#34;&#44;&#34;population&#34;&#58;&#34;1000&#34;&#44;&#34;residents&#34;&#58;&#91;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;1&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;37&#58;19&#46;144000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;421000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;3&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Hoth&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;23&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;549&#34;&#44;&#34;diameter&#34;&#58;&#34;7200&#34;&#44;&#34;climate&#34;&#58;&#34;frozen&#34;&#44;&#34;gravity&#34;&#58;&#34;1&#46;1 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;tundra&#44; ice caves&#44; mountain ranges&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;100&#34;&#44;&#34;population&#34;&#58;&#34;unknown&#34;&#44;&#34;residents&#34;&#58;&#91;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;2&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;39&#58;13&#46;934000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;423000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;4&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Dagobah&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;23&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;341&#34;&#44;&#34;diameter&#34;&#58;&#34;8900&#34;&#44;&#34;climate&#34;&#58;&#34;murky&#34;&#44;&#34;gravity&#34;&#58;&#34;N&#47;A&#34;&#44;&#34;terrain&#34;&#58;&#34;swamp&#44; jungles&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;8&#34;&#44;&#34;population&#34;&#58;&#34;unknown&#34;&#44;&#34;residents&#34;&#58;&#91;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;2&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;6&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;3&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;42&#58;22&#46;590000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;425000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;5&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Bespin&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;12&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;5110&#34;&#44;&#34;diameter&#34;&#58;&#34;118000&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#34;&#44;&#34;gravity&#34;&#58;&#34;1&#46;5 &#40;surface&#41;&#44; 1 standard &#40;Cloud City&#41;&#34;&#44;&#34;terrain&#34;&#58;&#34;gas giant&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;0&#34;&#44;&#34;population&#34;&#58;&#34;6000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;26&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;2&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;43&#58;55&#46;240000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;427000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;6&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Endor&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;18&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;402&#34;&#44;&#34;diameter&#34;&#58;&#34;4900&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#34;&#44;&#34;gravity&#34;&#58;&#34;0&#46;85 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;forests&#44; mountains&#44; lakes&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;8&#34;&#44;&#34;population&#34;&#58;&#34;30000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;30&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;3&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;50&#58;29&#46;349000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;429000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;7&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Naboo&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;26&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;312&#34;&#44;&#34;diameter&#34;&#58;&#34;12120&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#34;&#44;&#34;gravity&#34;&#58;&#34;1 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;grassy hills&#44; swamps&#44; forests&#44; mountains&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;12&#34;&#44;&#34;population&#34;&#58;&#34;4500000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;3&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;21&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;36&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;37&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;38&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;39&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;42&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;60&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;61&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;66&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;35&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;5&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;4&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;6&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;3&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;52&#58;31&#46;066000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;430000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;8&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Coruscant&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;24&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;368&#34;&#44;&#34;diameter&#34;&#58;&#34;12240&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#34;&#44;&#34;gravity&#34;&#58;&#34;1 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;cityscape&#44; mountains&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;unknown&#34;&#44;&#34;population&#34;&#58;&#34;1000000000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;34&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;55&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;74&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;5&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;4&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;6&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;3&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T11&#58;54&#58;13&#46;921000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;432000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;9&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Kamino&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;27&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;463&#34;&#44;&#34;diameter&#34;&#58;&#34;19720&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#34;&#44;&#34;gravity&#34;&#58;&#34;1 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;ocean&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;100&#34;&#44;&#34;population&#34;&#58;&#34;1000000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;22&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;72&#47;&#34;&#44;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;73&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;5&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T12&#58;45&#58;06&#46;577000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;434000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;10&#47;&#34;&#125;&#44;&#123;&#34;name&#34;&#58;&#34;Geonosis&#34;&#44;&#34;rotation&#95;period&#34;&#58;&#34;30&#34;&#44;&#34;orbital&#95;period&#34;&#58;&#34;256&#34;&#44;&#34;diameter&#34;&#58;&#34;11370&#34;&#44;&#34;climate&#34;&#58;&#34;temperate&#44; arid&#34;&#44;&#34;gravity&#34;&#58;&#34;0&#46;9 standard&#34;&#44;&#34;terrain&#34;&#58;&#34;rock&#44; desert&#44; mountain&#44; barren&#34;&#44;&#34;surface&#95;water&#34;&#58;&#34;5&#34;&#44;&#34;population&#34;&#58;&#34;100000000000&#34;&#44;&#34;residents&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;people&#47;63&#47;&#34;&#93;&#44;&#34;films&#34;&#58;&#91;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;films&#47;5&#47;&#34;&#93;&#44;&#34;created&#34;&#58;&#34;2014&#45;12&#45;10T12&#58;47&#58;22&#46;350000Z&#34;&#44;&#34;edited&#34;&#58;&#34;2014&#45;12&#45;20T20&#58;58&#58;18&#46;437000Z&#34;&#44;&#34;url&#34;&#58;&#34;https&#58;&#47;&#47;swapi&#46;co&#47;api&#47;planets&#47;11&#47;&#34;&#125;&#93;&#125;
+                </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-muted/20">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3 w-full">
+
+              <i class="fa-solid fa-circle-check mt-0.5 shrink-0 text-status-passed"></i>
+
+            <div class="w-full">
+              <p class="text-sm">
+                <span class="font-bold text-foreground">Then</span>
+                <span>status 200</span>
+
+              </p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">00:00:09.140</p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-muted/20">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3 w-full">
+
+              <i class="fa-solid fa-circle-check mt-0.5 shrink-0 text-status-passed"></i>
+
+            <div class="w-full">
+              <p class="text-sm">
+                <span class="font-bold text-foreground">*</span>
+                <span>def json = read(&#39;planetas.json&#39;)</span>
+
+              </p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">00:00:00.003</p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-muted/20">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-3 w-full">
+
+              <i class="fa-solid fa-circle-check mt-0.5 shrink-0 text-status-passed"></i>
+
+            <div class="w-full">
+              <p class="text-sm">
+                <span class="font-bold text-foreground">And</span>
+                <span>match json == response</span>
+
+              </p>
+              <p class="text-[10px] text-muted-foreground mt-1 font-mono">00:08:16.304</p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded locale for UI components
+    window.ReportLocale = {"direction":"ltr","htmlLang":"en","header":{"reportName":"Multiple Cucumber HTML Reporter","insightsSubtitle":"Multiple Cucumber HTML Reporter"},"dashboard":{"featuresStatus":"Features Status","scenariosStatus":"Scenarios Status","stepsStatus":"Steps Status","deviceOs":"Device \u0026 OS","browsers":"Browsers","top10Tags":"Top 10 Tags","featuresStatusTrend":"Features Status Trend","featuresOverview":"Features Overview","searchFeaturesPlaceholder":"Search features...","filterByTags":"Filter by tags...","show":"Show:","featureName":"Feature Name","environment":"Environment","stepsStatusCol":"Steps status","passPercentCol":"Pass %","durationCol":"Duration","wallClock":"wall clock","noFeatureFound":"No feature found","adjustFilters":"Try adjusting your filters or search terms.","showing":"Showing","to":"to","of":"of","entries":"entries","tags":"Tags","clear":"Clear"},"feature":{"dashboardBreadcrumb":"Dashboard","featureDetailBreadcrumb":"Feature Detail","scenarioDistribution":"Scenario Distribution","top10SlowestScenarios":"Top 10 Slowest Scenarios","top10SlowestSteps":"Top 10 Slowest Steps","stepStatusBreakdown":"Step Status Breakdown","stepsPerScenarios":"Steps per Scenarios","scenarios":"Scenarios","searchScenariosPlaceholder":"Search scenarios...","noScenarioFound":"No scenario found","description":"Description","showInfo":"+ Show Info","screenshot":"+ Screenshot","video":"+ Video","attachment":"+ Attachment","attachments":"Attachments","errorDetails":"Error details","previewNotAvailable":"Preview not available.","download":"Download","recordingOf":"Recording of:","screenshotName":"Screenshot","videoName":"Video","htmlName":"HTML","jsonName":"JSON","attachmentName":"Attachment","logName":"Log"},"status":{"passed":"Passed","failed":"Failed","ambiguous":"Ambiguous","notDefined":"Not Defined","pending":"Pending","skipped":"Skipped","other":"Other","all":"All","total":"Total","features":"Features","scenarios":"Scenarios","steps":"Steps","notAvailable":"N/A"},"runInfo":{"project":"Project","projectAndRelease":"Project \u0026 Release","release":"Release","testCycle":"Test Cycle","build":"Build","environment":"Environment","ciPipeline":"CI Pipeline","executionPeriod":"Execution Period","duration":"Duration:","username":"Username","nodeVersion":"Node Version","reportVersion":"Report Version","hostname":"Hostname","machineArch":"Machine Arch","runningLocally":"Running locally","runningOnBrowserStack":"Running on BrowserStack","runningOnTestMu":"Running on TestMu AI","localMachine":"Local machine","desktop":"Desktop"},"modal":{"attachment":"Attachment","failedToLoadImage":"Failed to load image","videoNotSupported":"Your browser does not support the video tag.","consoleLog":"Console Log","copyLog":"Copy Log","errorDetailsAndStackTrace":"Error Details \u0026 Stack Trace","copyError":"Copy Error","copied":"Copied!"},"email":{"executiveSummary":"Executive Summary","executionDate":"Execution Date","totalDuration":"Total Duration","featuresSummary":"Features Summary","scenariosSummary":"Scenarios Summary","pass":"Pass","progress":"Progress","featuresAndScenarioStatistics":"Features \u0026 Scenario Statistics","featureCol":"Feature","top5SlowestScenarios":"Top 5 Slowest Scenarios","scenario":"Scenario","feature":"Feature","status":"Status","duration":"Duration"},"footer":{"generatedBy":"Generated by","builtWith":"Built with ❤️ by"}};
+
+    // Report-wide UI config (opt-in features toggled from the reporter options)
+    window.ReportConfig = Object.assign({}, window.ReportConfig, {
+        displayChartPercentages: false,
+        modalBackdrop: true,
+        modalDraggable: false,
+        modalResizable: false,
+        modalShowContext: false
+    });
+
+    // Embedded data for charts (status/duration/tags only — never embeddings,
+    // which would make this inline blob scale with attachment size)
+    const featureData = {"line":1,"elements":[{"line":13,"name":"","description":"","type":"background","keyword":"Background","steps":[{"name":"url \"https://swapi.co/api\"","result":{"duration":1602504,"status":"passed"},"match":{"location":"karate","arguments":[]},"keyword":"*","line":15,"doc_string":{"content_type":"","value":"17:30:35.244 karate.env system property was: demo","line":15},"id":"uuid-29-undefined-url--https---swapi-co-api-","restWireData":"17\u0026#58;30\u0026#58;35\u0026#46;244 karate\u0026#46;env system property was\u0026#58; demo","time":"00:00:00.001"}],"duration":0.0016025039999999998,"time":"00:00:00.001","passed":1,"failed":0,"notDefined":0,"skipped":0,"pending":0,"ambiguous":0},{"line":18,"name":"Create an API test that returns all the planets in the SW. Validate that ALL returns are as expected.","description":"","id":"create_api_validate_all_planet_and_response","type":"scenario","keyword":"Scenario","steps":[{"name":"path 'planets'","result":{"duration":4155735,"status":"passed"},"match":{"location":"karate","arguments":[]},"keyword":"Given","line":19,"time":"00:00:00.004"},{"name":"method get","result":{"duration":4060535,"status":"passed"},"match":{"location":"karate","arguments":[]},"keyword":"When","line":20,"doc_string":{"content_type":"","value":"17:30:35.402 request:\n1 \u003e GET https://swapi.co/api/planets\n1 \u003e Accept-Encoding: gzip,deflate\n1 \u003e Connection: Keep-Alive\n1 \u003e Host: swapi.co\n1 \u003e User-Agent: Apache-HttpClient/4.5.5 (Java/1.8.0_242)\n\n17:30:38.408 response time in milliseconds: 3002.61\n1 \u003c 301\n1 \u003c CF-Cache-Status: DYNAMIC\n1 \u003c CF-RAY: 560eda61f8296b6b-LHR\n1 \u003c Connection: keep-alive\n1 \u003c Content-Type: text/html; charset=utf-8\n1 \u003c Date: Thu, 06 Feb 2020 17:30:38 GMT\n1 \u003c Expect-CT: max-age=604800, report-uri=\"https://report-uri.cloudflare.com/cdn-cgi/beacon/expect-ct\"\n1 \u003c Location: https://swapi.co/api/planets/\n1 \u003c Server: cloudflare\n1 \u003c Set-Cookie: __cfduid=da2652607b9b30b4e232d4a0a253db7111581010237; expires=Sat, 07-Mar-20 17:30:37 GMT; path=/; domain=.swapi.co; HttpOnly; SameSite=Lax; Secure\n1 \u003c Transfer-Encoding: chunked\n1 \u003c Via: 1.1 vegur\n1 \u003c X-Frame-Options: SAMEORIGIN\n\n\n17:30:38.411 request:\n2 \u003e GET https://swapi.co/api/planets\n2 \u003e Accept-Encoding: gzip,deflate\n2 \u003e Connection: Keep-Alive\n2 \u003e Cookie: __cfduid=da2652607b9b30b4e232d4a0a253db7111581010237\n2 \u003e Host: swapi.co\n2 \u003e User-Agent: Apache-HttpClient/4.5.5 (Java/1.8.0_242)\n\n17:30:39.317 response time in milliseconds: 903.69\n2 \u003c 200\n2 \u003c Allow: GET, HEAD, OPTIONS\n2 \u003c CF-Cache-Status: DYNAMIC\n2 \u003c CF-RAY: 560eda66beab6b6b-LHR\n2 \u003c Connection: keep-alive\n2 \u003c Content-Type: application/json\n2 \u003c Date: Thu, 06 Feb 2020 17:30:39 GMT\n2 \u003c Etag: W/\"394d177de8df8accc41f9427b749ef4a\"\n2 \u003c Expect-CT: max-age=604800, report-uri=\"https://report-uri.cloudflare.com/cdn-cgi/beacon/expect-ct\"\n2 \u003c Server: cloudflare\n2 \u003c Transfer-Encoding: chunked\n2 \u003c Vary: Accept, Cookie\n2 \u003c Via: 1.1 vegur\n2 \u003c X-Frame-Options: SAMEORIGIN\n{\"count\":61,\"next\":\"https://swapi.co/api/planets/?page=2\",\"previous\":null,\"results\":[{\"name\":\"Alderaan\",\"rotation_period\":\"24\",\"orbital_period\":\"364\",\"diameter\":\"12500\",\"climate\":\"temperate\",\"gravity\":\"1 standard\",\"terrain\":\"grasslands, mountains\",\"surface_water\":\"40\",\"population\":\"2000000000\",\"residents\":[\"https://swapi.co/api/people/5/\",\"https://swapi.co/api/people/68/\",\"https://swapi.co/api/people/81/\"],\"films\":[\"https://swapi.co/api/films/6/\",\"https://swapi.co/api/films/1/\"],\"created\":\"2014-12-10T11:35:48.479000Z\",\"edited\":\"2014-12-20T20:58:18.420000Z\",\"url\":\"https://swapi.co/api/planets/2/\"},{\"name\":\"Yavin IV\",\"rotation_period\":\"24\",\"orbital_period\":\"4818\",\"diameter\":\"10200\",\"climate\":\"temperate, tropical\",\"gravity\":\"1 standard\",\"terrain\":\"jungle, rainforests\",\"surface_water\":\"8\",\"population\":\"1000\",\"residents\":[],\"films\":[\"https://swapi.co/api/films/1/\"],\"created\":\"2014-12-10T11:37:19.144000Z\",\"edited\":\"2014-12-20T20:58:18.421000Z\",\"url\":\"https://swapi.co/api/planets/3/\"},{\"name\":\"Hoth\",\"rotation_period\":\"23\",\"orbital_period\":\"549\",\"diameter\":\"7200\",\"climate\":\"frozen\",\"gravity\":\"1.1 standard\",\"terrain\":\"tundra, ice caves, mountain ranges\",\"surface_water\":\"100\",\"population\":\"unknown\",\"residents\":[],\"films\":[\"https://swapi.co/api/films/2/\"],\"created\":\"2014-12-10T11:39:13.934000Z\",\"edited\":\"2014-12-20T20:58:18.423000Z\",\"url\":\"https://swapi.co/api/planets/4/\"},{\"name\":\"Dagobah\",\"rotation_period\":\"23\",\"orbital_period\":\"341\",\"diameter\":\"8900\",\"climate\":\"murky\",\"gravity\":\"N/A\",\"terrain\":\"swamp, jungles\",\"surface_water\":\"8\",\"population\":\"unknown\",\"residents\":[],\"films\":[\"https://swapi.co/api/films/2/\",\"https://swapi.co/api/films/6/\",\"https://swapi.co/api/films/3/\"],\"created\":\"2014-12-10T11:42:22.590000Z\",\"edited\":\"2014-12-20T20:58:18.425000Z\",\"url\":\"https://swapi.co/api/planets/5/\"},{\"name\":\"Bespin\",\"rotation_period\":\"12\",\"orbital_period\":\"5110\",\"diameter\":\"118000\",\"climate\":\"temperate\",\"gravity\":\"1.5 (surface), 1 standard (Cloud City)\",\"terrain\":\"gas giant\",\"surface_water\":\"0\",\"population\":\"6000000\",\"residents\":[\"https://swapi.co/api/people/26/\"],\"films\":[\"https://swapi.co/api/films/2/\"],\"created\":\"2014-12-10T11:43:55.240000Z\",\"edited\":\"2014-12-20T20:58:18.427000Z\",\"url\":\"https://swapi.co/api/planets/6/\"},{\"name\":\"Endor\",\"rotation_period\":\"18\",\"orbital_period\":\"402\",\"diameter\":\"4900\",\"climate\":\"temperate\",\"gravity\":\"0.85 standard\",\"terrain\":\"forests, mountains, lakes\",\"surface_water\":\"8\",\"population\":\"30000000\",\"residents\":[\"https://swapi.co/api/people/30/\"],\"films\":[\"https://swapi.co/api/films/3/\"],\"created\":\"2014-12-10T11:50:29.349000Z\",\"edited\":\"2014-12-20T20:58:18.429000Z\",\"url\":\"https://swapi.co/api/planets/7/\"},{\"name\":\"Naboo\",\"rotation_period\":\"26\",\"orbital_period\":\"312\",\"diameter\":\"12120\",\"climate\":\"temperate\",\"gravity\":\"1 standard\",\"terrain\":\"grassy hills, swamps, forests, mountains\",\"surface_water\":\"12\",\"population\":\"4500000000\",\"residents\":[\"https://swapi.co/api/people/3/\",\"https://swapi.co/api/people/21/\",\"https://swapi.co/api/people/36/\",\"https://swapi.co/api/people/37/\",\"https://swapi.co/api/people/38/\",\"https://swapi.co/api/people/39/\",\"https://swapi.co/api/people/42/\",\"https://swapi.co/api/people/60/\",\"https://swapi.co/api/people/61/\",\"https://swapi.co/api/people/66/\",\"https://swapi.co/api/people/35/\"],\"films\":[\"https://swapi.co/api/films/5/\",\"https://swapi.co/api/films/4/\",\"https://swapi.co/api/films/6/\",\"https://swapi.co/api/films/3/\"],\"created\":\"2014-12-10T11:52:31.066000Z\",\"edited\":\"2014-12-20T20:58:18.430000Z\",\"url\":\"https://swapi.co/api/planets/8/\"},{\"name\":\"Coruscant\",\"rotation_period\":\"24\",\"orbital_period\":\"368\",\"diameter\":\"12240\",\"climate\":\"temperate\",\"gravity\":\"1 standard\",\"terrain\":\"cityscape, mountains\",\"surface_water\":\"unknown\",\"population\":\"1000000000000\",\"residents\":[\"https://swapi.co/api/people/34/\",\"https://swapi.co/api/people/55/\",\"https://swapi.co/api/people/74/\"],\"films\":[\"https://swapi.co/api/films/5/\",\"https://swapi.co/api/films/4/\",\"https://swapi.co/api/films/6/\",\"https://swapi.co/api/films/3/\"],\"created\":\"2014-12-10T11:54:13.921000Z\",\"edited\":\"2014-12-20T20:58:18.432000Z\",\"url\":\"https://swapi.co/api/planets/9/\"},{\"name\":\"Kamino\",\"rotation_period\":\"27\",\"orbital_period\":\"463\",\"diameter\":\"19720\",\"climate\":\"temperate\",\"gravity\":\"1 standard\",\"terrain\":\"ocean\",\"surface_water\":\"100\",\"population\":\"1000000000\",\"residents\":[\"https://swapi.co/api/people/22/\",\"https://swapi.co/api/people/72/\",\"https://swapi.co/api/people/73/\"],\"films\":[\"https://swapi.co/api/films/5/\"],\"created\":\"2014-12-10T12:45:06.577000Z\",\"edited\":\"2014-12-20T20:58:18.434000Z\",\"url\":\"https://swapi.co/api/planets/10/\"},{\"name\":\"Geonosis\",\"rotation_period\":\"30\",\"orbital_period\":\"256\",\"diameter\":\"11370\",\"climate\":\"temperate, arid\",\"gravity\":\"0.9 standard\",\"terrain\":\"rock, desert, mountain, barren\",\"surface_water\":\"5\",\"population\":\"100000000000\",\"residents\":[\"https://swapi.co/api/people/63/\"],\"films\":[\"https://swapi.co/api/films/5/\"],\"created\":\"2014-12-10T12:47:22.350000Z\",\"edited\":\"2014-12-20T20:58:18.437000Z\",\"url\":\"https://swapi.co/api/planets/11/\"}]}","line":20},"id":"uuid-30-create_api_validate_all_planet_and_response-method-get","restWireData":"17\u0026#58;30\u0026#58;35\u0026#46;402 request\u0026#58;\u0026#10;1 \u0026#62; GET https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#10;1 \u0026#62; Accept\u0026#45;Encoding\u0026#58; gzip\u0026#44;deflate\u0026#10;1 \u0026#62; Connection\u0026#58; Keep\u0026#45;Alive\u0026#10;1 \u0026#62; Host\u0026#58; swapi\u0026#46;co\u0026#10;1 \u0026#62; User\u0026#45;Agent\u0026#58; Apache\u0026#45;HttpClient\u0026#47;4\u0026#46;5\u0026#46;5 \u0026#40;Java\u0026#47;1\u0026#46;8\u0026#46;0\u0026#95;242\u0026#41;\u0026#10;\u0026#10;17\u0026#58;30\u0026#58;38\u0026#46;408 response time in milliseconds\u0026#58; 3002\u0026#46;61\u0026#10;1 \u0026#60; 301\u0026#10;1 \u0026#60; CF\u0026#45;Cache\u0026#45;Status\u0026#58; DYNAMIC\u0026#10;1 \u0026#60; CF\u0026#45;RAY\u0026#58; 560eda61f8296b6b\u0026#45;LHR\u0026#10;1 \u0026#60; Connection\u0026#58; keep\u0026#45;alive\u0026#10;1 \u0026#60; Content\u0026#45;Type\u0026#58; text\u0026#47;html\u0026#59; charset\u0026#61;utf\u0026#45;8\u0026#10;1 \u0026#60; Date\u0026#58; Thu\u0026#44; 06 Feb 2020 17\u0026#58;30\u0026#58;38 GMT\u0026#10;1 \u0026#60; Expect\u0026#45;CT\u0026#58; max\u0026#45;age\u0026#61;604800\u0026#44; report\u0026#45;uri\u0026#61;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;report\u0026#45;uri\u0026#46;cloudflare\u0026#46;com\u0026#47;cdn\u0026#45;cgi\u0026#47;beacon\u0026#47;expect\u0026#45;ct\u0026#34;\u0026#10;1 \u0026#60; Location\u0026#58; https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;\u0026#10;1 \u0026#60; Server\u0026#58; cloudflare\u0026#10;1 \u0026#60; Set\u0026#45;Cookie\u0026#58; \u0026#95;\u0026#95;cfduid\u0026#61;da2652607b9b30b4e232d4a0a253db7111581010237\u0026#59; expires\u0026#61;Sat\u0026#44; 07\u0026#45;Mar\u0026#45;20 17\u0026#58;30\u0026#58;37 GMT\u0026#59; path\u0026#61;\u0026#47;\u0026#59; domain\u0026#61;\u0026#46;swapi\u0026#46;co\u0026#59; HttpOnly\u0026#59; SameSite\u0026#61;Lax\u0026#59; Secure\u0026#10;1 \u0026#60; Transfer\u0026#45;Encoding\u0026#58; chunked\u0026#10;1 \u0026#60; Via\u0026#58; 1\u0026#46;1 vegur\u0026#10;1 \u0026#60; X\u0026#45;Frame\u0026#45;Options\u0026#58; SAMEORIGIN\u0026#10;\u0026#10;\u0026#10;17\u0026#58;30\u0026#58;38\u0026#46;411 request\u0026#58;\u0026#10;2 \u0026#62; GET https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#10;2 \u0026#62; Accept\u0026#45;Encoding\u0026#58; gzip\u0026#44;deflate\u0026#10;2 \u0026#62; Connection\u0026#58; Keep\u0026#45;Alive\u0026#10;2 \u0026#62; Cookie\u0026#58; \u0026#95;\u0026#95;cfduid\u0026#61;da2652607b9b30b4e232d4a0a253db7111581010237\u0026#10;2 \u0026#62; Host\u0026#58; swapi\u0026#46;co\u0026#10;2 \u0026#62; User\u0026#45;Agent\u0026#58; Apache\u0026#45;HttpClient\u0026#47;4\u0026#46;5\u0026#46;5 \u0026#40;Java\u0026#47;1\u0026#46;8\u0026#46;0\u0026#95;242\u0026#41;\u0026#10;\u0026#10;17\u0026#58;30\u0026#58;39\u0026#46;317 response time in milliseconds\u0026#58; 903\u0026#46;69\u0026#10;2 \u0026#60; 200\u0026#10;2 \u0026#60; Allow\u0026#58; GET\u0026#44; HEAD\u0026#44; OPTIONS\u0026#10;2 \u0026#60; CF\u0026#45;Cache\u0026#45;Status\u0026#58; DYNAMIC\u0026#10;2 \u0026#60; CF\u0026#45;RAY\u0026#58; 560eda66beab6b6b\u0026#45;LHR\u0026#10;2 \u0026#60; Connection\u0026#58; keep\u0026#45;alive\u0026#10;2 \u0026#60; Content\u0026#45;Type\u0026#58; application\u0026#47;json\u0026#10;2 \u0026#60; Date\u0026#58; Thu\u0026#44; 06 Feb 2020 17\u0026#58;30\u0026#58;39 GMT\u0026#10;2 \u0026#60; Etag\u0026#58; W\u0026#47;\u0026#34;394d177de8df8accc41f9427b749ef4a\u0026#34;\u0026#10;2 \u0026#60; Expect\u0026#45;CT\u0026#58; max\u0026#45;age\u0026#61;604800\u0026#44; report\u0026#45;uri\u0026#61;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;report\u0026#45;uri\u0026#46;cloudflare\u0026#46;com\u0026#47;cdn\u0026#45;cgi\u0026#47;beacon\u0026#47;expect\u0026#45;ct\u0026#34;\u0026#10;2 \u0026#60; Server\u0026#58; cloudflare\u0026#10;2 \u0026#60; Transfer\u0026#45;Encoding\u0026#58; chunked\u0026#10;2 \u0026#60; Vary\u0026#58; Accept\u0026#44; Cookie\u0026#10;2 \u0026#60; Via\u0026#58; 1\u0026#46;1 vegur\u0026#10;2 \u0026#60; X\u0026#45;Frame\u0026#45;Options\u0026#58; SAMEORIGIN\u0026#10;\u0026#123;\u0026#34;count\u0026#34;\u0026#58;61\u0026#44;\u0026#34;next\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;\u0026#63;page\u0026#61;2\u0026#34;\u0026#44;\u0026#34;previous\u0026#34;\u0026#58;null\u0026#44;\u0026#34;results\u0026#34;\u0026#58;\u0026#91;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Alderaan\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;24\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;364\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;12500\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;grasslands\u0026#44; mountains\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;40\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;2000000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;5\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;68\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;81\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;6\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;1\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;35\u0026#58;48\u0026#46;479000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;420000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;2\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Yavin IV\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;24\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;4818\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;10200\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#44; tropical\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;jungle\u0026#44; rainforests\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;8\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;1000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;1\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;37\u0026#58;19\u0026#46;144000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;421000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;3\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Hoth\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;23\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;549\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;7200\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;frozen\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1\u0026#46;1 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;tundra\u0026#44; ice caves\u0026#44; mountain ranges\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;100\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;unknown\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;2\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;39\u0026#58;13\u0026#46;934000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;423000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;4\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Dagobah\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;23\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;341\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;8900\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;murky\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;N\u0026#47;A\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;swamp\u0026#44; jungles\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;8\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;unknown\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;2\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;6\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;3\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;42\u0026#58;22\u0026#46;590000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;425000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;5\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Bespin\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;12\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;5110\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;118000\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1\u0026#46;5 \u0026#40;surface\u0026#41;\u0026#44; 1 standard \u0026#40;Cloud City\u0026#41;\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;gas giant\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;0\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;6000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;26\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;2\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;43\u0026#58;55\u0026#46;240000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;427000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;6\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Endor\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;18\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;402\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;4900\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;0\u0026#46;85 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;forests\u0026#44; mountains\u0026#44; lakes\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;8\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;30000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;30\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;3\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;50\u0026#58;29\u0026#46;349000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;429000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;7\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Naboo\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;26\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;312\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;12120\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;grassy hills\u0026#44; swamps\u0026#44; forests\u0026#44; mountains\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;12\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;4500000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;3\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;21\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;36\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;37\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;38\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;39\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;42\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;60\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;61\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;66\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;35\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;5\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;4\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;6\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;3\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;52\u0026#58;31\u0026#46;066000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;430000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;8\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Coruscant\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;24\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;368\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;12240\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;cityscape\u0026#44; mountains\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;unknown\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;1000000000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;34\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;55\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;74\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;5\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;4\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;6\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;3\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T11\u0026#58;54\u0026#58;13\u0026#46;921000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;432000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;9\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Kamino\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;27\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;463\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;19720\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;1 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;ocean\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;100\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;1000000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;22\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;72\u0026#47;\u0026#34;\u0026#44;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;73\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;5\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T12\u0026#58;45\u0026#58;06\u0026#46;577000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;434000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;10\u0026#47;\u0026#34;\u0026#125;\u0026#44;\u0026#123;\u0026#34;name\u0026#34;\u0026#58;\u0026#34;Geonosis\u0026#34;\u0026#44;\u0026#34;rotation\u0026#95;period\u0026#34;\u0026#58;\u0026#34;30\u0026#34;\u0026#44;\u0026#34;orbital\u0026#95;period\u0026#34;\u0026#58;\u0026#34;256\u0026#34;\u0026#44;\u0026#34;diameter\u0026#34;\u0026#58;\u0026#34;11370\u0026#34;\u0026#44;\u0026#34;climate\u0026#34;\u0026#58;\u0026#34;temperate\u0026#44; arid\u0026#34;\u0026#44;\u0026#34;gravity\u0026#34;\u0026#58;\u0026#34;0\u0026#46;9 standard\u0026#34;\u0026#44;\u0026#34;terrain\u0026#34;\u0026#58;\u0026#34;rock\u0026#44; desert\u0026#44; mountain\u0026#44; barren\u0026#34;\u0026#44;\u0026#34;surface\u0026#95;water\u0026#34;\u0026#58;\u0026#34;5\u0026#34;\u0026#44;\u0026#34;population\u0026#34;\u0026#58;\u0026#34;100000000000\u0026#34;\u0026#44;\u0026#34;residents\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;people\u0026#47;63\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;films\u0026#34;\u0026#58;\u0026#91;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;films\u0026#47;5\u0026#47;\u0026#34;\u0026#93;\u0026#44;\u0026#34;created\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;10T12\u0026#58;47\u0026#58;22\u0026#46;350000Z\u0026#34;\u0026#44;\u0026#34;edited\u0026#34;\u0026#58;\u0026#34;2014\u0026#45;12\u0026#45;20T20\u0026#58;58\u0026#58;18\u0026#46;437000Z\u0026#34;\u0026#44;\u0026#34;url\u0026#34;\u0026#58;\u0026#34;https\u0026#58;\u0026#47;\u0026#47;swapi\u0026#46;co\u0026#47;api\u0026#47;planets\u0026#47;11\u0026#47;\u0026#34;\u0026#125;\u0026#93;\u0026#125;","time":"00:00:00.004"},{"name":"status 200","result":{"duration":9140000000,"status":"passed"},"match":{"location":"karate","arguments":[]},"keyword":"Then","line":21,"doc_string":{"content_type":"","value":"","line":20},"id":"uuid-31-create_api_validate_all_planet_and_response-status-200","restWireData":"","time":"00:00:09.140"},{"name":"def json = read('planetas.json')","result":{"duration":3772894,"status":"passed"},"match":{"location":"karate","arguments":[]},"keyword":"*","line":22,"time":"00:00:00.003"},{"name":"match json == response","result":{"duration":496304000000,"status":"passed"},"match":{"location":"karate","arguments":[]},"keyword":"And","line":23,"time":"00:08:16.304"}],"tags":[{"name":"@dojo","line":17}],"duration":0.012494607999999999,"time":"00:00:00.012","passed":5,"failed":0,"notDefined":0,"skipped":0,"pending":0,"ambiguous":0}],"name":"Report with JSON rest response","description":"Report with JSON rest response","id":"uuid-32-json-report-starwars","keyword":"Feature","uri":"starwars.feature","metadata":{"browser":{"name":"","version":""},"executionPlatform":"local","username":"golden-user","device":"","platform":{"name":"","version":""},"nodeVersion":"v0.0.0-golden","reportVersion":"0.0.0-golden","hostname":"golden-host","architecture":"golden-arch"},"scenarios":{"passed":1,"failed":0,"notDefined":0,"skipped":0,"pending":0,"ambiguous":0,"passedPercentage":"100.00","failedPercentage":"0.00","notDefinedPercentage":"0.00","skippedPercentage":"0.00","pendingPercentage":"0.00","ambiguousPercentage":"0.00","total":1},"duration":14097112,"time":"00:00:00.014","isFailed":false,"isAmbiguous":false,"isSkipped":false,"isNotdefined":false,"isPending":false,"passed":1,"failed":0,"notDefined":0,"skipped":0,"pending":0,"ambiguous":0,"totalTime":14097112,"app":"","browser":"","executionPlatform":"local","os":"","username":"golden-user"};
+  </script>
+
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t bg-background px-6 py-4 mt-8">
+  <div class="mx-auto max-w-7xl text-center">
+
+      <p class="text-xs text-muted-foreground">
+        Generated by
+        <a
+          href="https://www.multiple-cucumber-html-reporter.com/"
+          target="_blank"
+          class="text-primary hover:underline"
+          >Multiple Cucumber HTML Reporter</a
+        >
+      </p>
+      <p class="text-xs text-muted-foreground mt-2">
+        Built with ❤️ by
+        <a href="https://wasiqbhamla.com/" target="_blank" class="text-primary hover:underline font-semibold"
+          >Wasiq Bhamla</a
+        >
+        <span class="mx-1.5 text-muted-foreground/50">•</span>
+        <a
+          href="https://github.com/WasiqB"
+          target="_blank"
+          class="text-muted-foreground hover:text-primary transition-colors"
+          ><i class="fa-brands fa-github mr-0.5"></i
+        ></a>
+        <span class="mx-1.5 text-muted-foreground/50">•</span>
+        <a
+          href="https://x.com/WasiqBhamla"
+          target="_blank"
+          class="text-muted-foreground hover:text-primary transition-colors"
+          ><i class="fa-brands fa-x-twitter mr-0.5"></i
+        ></a>
+        <span class="mx-1.5 text-muted-foreground/50">•</span>
+        <a
+          href="https://www.linkedin.com/in/wasiqbhamla/"
+          target="_blank"
+          class="text-muted-foreground hover:text-primary transition-colors"
+          ><i class="fa-brands fa-linkedin mr-0.5"></i
+        ></a>
+      </p>
+
+  </div>
+</footer>
+
+    </div>
+
+    <!-- Media Modal -->
+
+  <div
+    id="media-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+    onclick="closeModal()"
+  >
+    <div
+      class="relative w-full max-w-4xl max-h-[90vh] bg-background rounded-lg shadow-lg flex flex-col overflow-hidden"
+      onclick="event.stopPropagation()"
+    >
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b p-4 text-card-foreground">
+        <h2 id="modal-title" class="text-lg font-semibold truncate mr-4">
+          Attachment
+        </h2>
+        <button onclick="closeModal()" class="rounded-lg p-1 hover:bg-muted transition-colors">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div id="modal-content" class="overflow-auto flex-1 p-4 bg-muted/10">
+        <!-- Content will be injected here -->
+      </div>
+    </div>
+  </div>
+
+    <script src="../scripts/utils.js"></script>
+<script src="../scripts/theme.js"></script>
+<script src="../scripts/modal.js"></script>
+<script src="../scripts/charts.js"></script>
+<script src="../scripts/table.js"></script>
+<script src="../scripts/scenarios.js"></script>
+<script src="../scripts/main.js"></script>
+
+  </body>
+</html>

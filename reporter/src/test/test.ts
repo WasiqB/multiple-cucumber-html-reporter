@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/nursery/noFloatingPromises: Intentional */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as test from '@/generate-report.js';

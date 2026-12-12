@@ -417,7 +417,7 @@ async function generateReport(options: Options) {
     /* istanbul ignore if */
     const reportIndex = join(reportPath, INDEX_HTML);
     logger.info('Opening report in browser.', { report: reportIndex });
-    open(reportIndex);
+    await open(reportIndex);
   }
 
   function _parseFeatures(suite: Suite) {
