@@ -173,6 +173,7 @@ describe('collect-jsons.js', () => {
     it('should not print warnings when logging is disabled', () => {
       spyOn(console, 'warn');
 
+      // biome-ignore lint/nursery/noFloatingPromises: Intentional
       collectJSONS({
         jsonDir: './src/test/unit/data/no-jsons',
         reportPath: reportPath,

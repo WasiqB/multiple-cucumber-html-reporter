@@ -29,7 +29,8 @@ async function DocsArticle({ params }: { params: PageProps<'/docs/[[...slug]]'>[
   const page = source.getPage(resolved.slug);
   if (!page) notFound();
 
-  const { body: MDX, lastModified } = page.data;
+  const { body: MDX, toc } = await page.data.load();
+  const { lastModified } = page.data;
   const markdownUrl = getPageMarkdownUrl(page).url;
 
   const breadcrumbItems = [
@@ -64,7 +65,7 @@ async function DocsArticle({ params }: { params: PageProps<'/docs/[[...slug]]'>[
   };
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={toc} full={page.data.full}>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className='mb-0'>{page.data.description}</DocsDescription>

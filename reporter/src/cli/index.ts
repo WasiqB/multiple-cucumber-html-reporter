@@ -160,7 +160,7 @@ async function main(): Promise<void> {
     options.logging = rawLogLevel;
   }
 
-  const rawLanguage = argv['language'] as SupportedLanguage | undefined;
+  const rawLanguage = argv.language as SupportedLanguage | undefined;
   if (rawLanguage) {
     options.language = rawLanguage;
   }

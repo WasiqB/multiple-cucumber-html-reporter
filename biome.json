@@ -10,7 +10,8 @@
       "**/*.{ts,js,tsx,json,jsonc,mjs}",
       "!!docs/src/components/ui",
       "!!reporter/src/templates",
-      "!!reporter/src/test/unit/data/**/*.json"
+      "!!reporter/src/test/unit/data/**/*.json",
+      "!!reporter/src/test/unit/__golden__/**/*.html"
     ]
   },
   "formatter": {
@@ -41,7 +42,8 @@
         "noArrayIndexKey": "off"
       },
       "nursery": {
-        "recommended": true
+        "noFloatingPromises": "warn",
+        "noAwaitInPromiseMethods": "error"
       },
       "security": {
         "recommended": true,
