@@ -278,11 +278,20 @@ pnpm install
 
 ### Run the Tests [step]
 
-Execute your test cases by running the following command in the terminal:
+Pick the input format before running the tests, and run the tests only once. `pnpm test` starts with `pnpm build`, which deletes `reports`, so running the tests a second time replaces the reports from the first run. For Cucumber Messages, set `MESSAGES=messages` during the test run as well, so each browser's NDJSON file is kept separately.
 
-```shell
-pnpm test
-```
+<Tabs groupId='report-type' items={['Legacy JSON', 'Cucumber Messages (NDJSON)']}>
+  <Tab value="Legacy JSON">
+  ```shell
+  pnpm test
+  ```
+  </Tab>
+  <Tab value="Cucumber Messages (NDJSON)">
+  ```shell
+  MESSAGES=messages pnpm test
+  ```
+  </Tab>
+</Tabs>
 
 ### Generate the HTML reporter [step]
 
@@ -296,7 +305,6 @@ Once the test execution is done, generate the HTML report using the CLI:
   </Tab>
   <Tab value="Cucumber Messages (NDJSON)">
   ```shell
-  MESSAGES=messages pnpm test
   MESSAGES=messages pnpm report -m
   ```
   </Tab>
