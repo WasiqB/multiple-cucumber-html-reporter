@@ -1,0 +1,133 @@
+---
+title: The report
+description: What the generated HTML report contains, how time is shown, and how to read the dashboard, feature, and email pages.
+icon: LayoutDashboard
+---
+
+`generate()` and `mchr` write a static HTML report under `reportPath`. Paths below are relative to that directory.
+
+## Files
+
+| File | When |
+|---|---|
+| `index.html` | Always. Features dashboard. |
+| `features/<id>.html` | One page per feature. |
+| `email-report.html` | `emailReport: true` or `mchr --email`. |
+| `styles.min.css` | Always. Replaced entirely when `overrideStyle` points at a file that exists. |
+| `assets/` | Scripts, icons, and the bundled favicon. |
+| `assets/js/<basename>` | When `customScript` points at a file that exists. The copy keeps the source file name, so `customScript: './helpers.js'` becomes `assets/js/helpers.js`. Loaded on every page. |
+| `assets/media/<uuid>.<ext>` | Image and video files when `externalizeMedia: true`. |
+| `merged-output.json` | When `saveCollectedJSON: true`. Merged source features, including attachment payloads. |
+| `enriched-output.json` | When `saveCollectedJSON: true`. The same features after metadata, hooks, and durations are applied. |
+
+Feature page names keep letters, combining marks, numbers, `_`, and `-` from the feature id, including non-English names. Other characters become `-`. Unless `staticFilePath: true`, a UUID is prefixed so repeated runs of the same feature do not overwrite each other. With `staticFilePath: true`, the name is stable. Use that only when each feature appears once in the input.
+
+An empty `jsonDir` still produces `index.html`. The reporter logs a warning, which stays hidden while logging is `silent` (the default).
+
+## Dashboard
+
+`index.html` opens with the run information card, then charts, then the features table.
+
+The run card shows `customData` fields you set (`projectName`, `release`, `testCycle`, `buildNumber`, `environment`, `ciPipeline`) and any extra keys as additional items. Username, Node.js version, reporter version, and CPU architecture are filled from the machine that generated the report unless `customData` overrides them. Hostname on this card is shown only when `customData.hostname` is set. The execution period and total duration are always shown. See [Time](#time).
+
+Charts:
+
+- Features, scenarios, and steps by status (donut).
+- Device and OS, and browsers (stacked bars, from metadata).
+- Top 10 tags.
+- Features status trend.
+
+Donut slices show counts. Set `displayChartPercentages: true` to add a percentage on each slice and in the tooltip. The centre of each donut is the total. A slice under 1% is labelled `<1%` when percentages are on.
+
+The features table supports:
+
+- Search across feature name, device, OS, browser, and tags.
+- A tag filter.
+- Sorting by column.
+- Page size, starting at 10 rows.
+
+Each row shows the feature name and tags, environment icons, scenario counts (passed, failed, and any other status), pass percentage, and, when `displayDuration: true`, duration. When a scenario `start_timestamp` is present, the duration cell also shows the feature start and end time.
+
+## Feature page
+
+Each feature page has a metadata bar (device, OS, browser, app, execution platform, username, Node and reporter versions, architecture, feature URI, and start/end time when timestamps exist), then:
+
+- Scenario distribution, top 10 slowest scenarios, top 10 slowest steps, step status, steps per scenario, and top 10 tags.
+- A scenario list with search, a tag filter, and status filters: all, passed, failed, ambiguous, undefined, pending, skipped.
+
+Open a scenario to see its steps. Before and after hooks are listed as steps named `Hook`. A step can include:
+
+- A data table, when the Cucumber JSON step has `arguments` with `rows`.
+- A doc string.
+- The error message, with shared leading indentation removed. Select it to open the full text.
+- Attachments. See [Attachments](/docs/attachments).
+
+Descriptions are escaped. Set `plainDescription: true` to keep HTML already present in a scenario description. Newlines become line breaks either way.
+
+A feature's status follows its scenarios, in this order: failed, ambiguous, undefined, pending, skipped, passed. The feature is pending only when every scenario is pending, and skipped when every scenario is skipped or pending.
+
+## Statuses
+
+The report uses the Cucumber step statuses `passed`, `failed`, `ambiguous`, `undefined`, `pending`, and `skipped`. Cucumber Messages status `UNKNOWN` is stored as `failed`.
+
+## Time
+
+Times are rendered in the local timezone with Luxon tokens.
+
+| What you see | Option | Default format |
+|---|---|---|
+| Date next to the page subtitle, and the date portion of the execution period | `dateFormat` | `yyyy/MM/dd` |
+| Feature and scenario start/end clocks, and the time portion of the execution period | `timeFormat` | `HH:mm:ss` |
+| Step, scenario, feature, and total duration | `displayDuration`, `humanReadableDuration`, `durationInMS` | `hh:mm:ss.SSS` when durations are shown |
+
+The subtitle date and the execution period are always rendered. When any scenario has a `start_timestamp`, the period runs from the earliest start to the latest end (`end_timestamp`, or start plus duration when the end is missing). Otherwise the period is the moment the report was generated.
+
+Feature and scenario start/end clocks appear only when `start_timestamp` is present. Cucumber Messages input sets those timestamps from `testCaseStarted` and `testCaseFinished`. Legacy Cucumber JSON includes them only if the formatter wrote them.
+
+`durationAggregation: 'wallClock'` replaces a feature's summed step duration with latest end minus earliest start, and labels the duration column with "wall clock". Wall-clock time is used only when the number of scenarios with a `start_timestamp` equals the number of scenarios with a duration greater than zero (and at least one scenario has a duration). A scenario with a duration but no `start_timestamp`, or a timestamped scenario with a zero duration (for example a skipped scenario), makes those counts differ, and that feature keeps the summed duration.
+
+`humanReadableDuration: true` prints compact values such as `3h 40m 23s`, `1d 2h 3m 4s`, `40ms`, `<1ms`, or `0s`. Zero parts are omitted.
+
+Cucumber JSON durations are nanoseconds unless `durationInMS: true`. With that flag, a value above `1000000` is still treated as nanoseconds, so a formatter that ignores the flag does not turn milliseconds into multi-hour durations. The Messages reader converts `seconds` and `nanos` to nanoseconds, but `durationInMS: true` still applies to those values. Leave `durationInMS` unset or `false` for Messages input. When it is `true`, a Messages step duration of `1000000` nanoseconds (1 ms) or less is read as milliseconds, so short steps appear far too long.
+
+`displayReportTime: true` writes `metadata.reportTime` from the source file's birth time, formatted `yyyy/MM/dd HH:mm:ss`. That string does not use `dateFormat` or `timeFormat`, and the current templates do not render it. It does not control the clocks described above.
+
+## Theme
+
+The header button switches light and dark. The choice is stored in `localStorage` under `theme` (`light` or `dark`). With no saved choice, the report follows `prefers-color-scheme`. Charts are redrawn in the new theme. Arabic (`language: 'ar'`) sets `dir="rtl"` on the main report and the email report.
+
+## Email report
+
+`email-report.html` is a single file you can send on its own. It does not embed screenshots or step logs. If `brandLogo` is set, the header logo is the one exception: the page links to `./assets/images/<logo file name>` instead of embedding it, so send the `assets/images/` folder with the file if the logo should appear. It includes:
+
+- The same run fields as the dashboard card, the execution period, and the total duration.
+- Feature and scenario totals, pass percentage, and a status bar.
+- A feature table with up to three tags (further tags are shown as `+N`), environment icons, scenario counts, and start/end time when timestamps exist.
+- The five slowest scenarios.
+
+It follows `language`, `humanReadableDuration`, `dateFormat`, `timeFormat`, and `pageFooter`. Font Awesome is loaded from jsDelivr. The rest of the styles are inlined. The file also follows the reader's `prefers-color-scheme`.
+
+## Logging
+
+Reporter logs go to the console. The default level is `silent`, so a successful run prints nothing from `generate()` itself. `mchr` still prints its own progress spinner.
+
+Levels, from quietest to loudest: `silent`, `error`, `warn`, `info`, `debug`, `trace`. A line looks like:
+
+```text
+2026-12-13T07:00:00.000Z INFO  [multiple-cucumber-html-reporter] Report generated successfully. report="/abs/path/index.html"
+```
+
+`logging: false`, `logging: { enabled: false }`, and the deprecated `disableLog: true` are silent. `disableLog` wins over `logging`. An unrecognised level string is treated as `info`. On the CLI, `--log-level` / `-l` overrides `--silent` when both are passed, because the level flag is applied second.
+
+`generate()` throws before writing a report when:
+
+- `options`, `jsonDir`, or `reportPath` is missing.
+- `metadata` is an array of `{ name, value }` and `customMetadata` is not `true`.
+- `attachmentLayout` is set to something other than `modal` or `inline`.
+- `metadataFilePath` does not exist.
+- A Cucumber Messages file is not valid NDJSON, or a finished test case is missing its `testCaseStarted`, `testCase`, `pickle`, or `gherkinDocument` record.
+- `jsonDir` cannot be read.
+
+`mchr` exits with code `1` on those failures and when `CI` is `true` or `1` and no config file exists. A successful run exits with code `0`. Cancelling onboarding also exits with code `0`.
+
+A missing `brandLogo`, `customScript`, or `overrideStyle` file does not throw. The reporter logs a warning (when logging is enabled) and continues with the built-in asset.

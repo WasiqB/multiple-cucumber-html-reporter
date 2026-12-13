@@ -89,6 +89,18 @@ const sponsorsData = {
         href: 'https://github.com/sponsors/WasiqB/sponsorships?tier_id=157964',
       },
       {
+        name: '💼 Company Sustainer',
+        price: '$167',
+        period: 'per month',
+        features: [
+          'Including previous tier benefits.',
+          'Logo shown on the docs homepage, /sponsors, README, and release notes.',
+        ],
+        button: 'Join',
+        type: 'primary',
+        href: 'https://github.com/sponsors/WasiqB/sponsorships?sponsor=WasiqB&tier_id=690664',
+      },
+      {
         name: '🥈 Silver',
         price: '$100',
         period: 'per month',

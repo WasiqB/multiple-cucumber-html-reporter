@@ -58,7 +58,7 @@ By using `${MESSAGES:'json'}` in `jsonDir`, the reporter dynamically picks up ei
   "openReportInBrowser": true,
   "useCDN": true,
   "pageTitle": "My Selenium Java Sample",
-  "reportName": "Cucumber JS Report",
+  "reportName": "Cucumber Java Report",
   "customData": {
     "projectName": "Selenium Java Example",
     "testCycle": "${GITHUB_RUN_ID:'Cycle 1'}",
@@ -105,8 +105,6 @@ Execute the report generation command in your preferred format:
   </Tab>
   <Tab value="Cucumber Messages (NDJSON)">
   ```shell
-  MESSAGES=messages mchr --messages
-  # or shorthand:
   MESSAGES=messages mchr -m
   ```
   </Tab>

@@ -1,124 +1,42 @@
 # Cypress Cucumber Example
 
-This is a sample project for Cypress and Cucumber with Multiple HTML Cucumber Reporter.
+Sample Cypress project that writes Cucumber JSON and Cucumber Messages NDJSON, then builds the HTML report with `mchr`.
 
-## Steps to generate Multiple Cucumber HTML reporter
+The docs site guide is [Cypress](https://www.multiple-cucumber-html-reporter.com/docs/frameworks/cypress). The files in this folder are the copy that CI runs.
 
-### Generate Cucumber JSON reports
+## What is configured
 
-The multiple cucumber HTML reporter requires the Cucumber JSON report files in order to generate the beautiful HTML reports.
+- `cypress.config.ts` uses `@badeball/cypress-cucumber-preprocessor` and writes `reports/results.json` after the run. Specs live in `src/features/*.feature`.
+- `.cypress-cucumber-preprocessorrc.json` writes `reports/json/cucumber-report.json` and `reports/messages/cucumber-report.ndjson`. Step definitions are `src/steps/*.steps.{js,ts}`.
+- `cypress-runner.ts` runs Chrome and Firefox, renames each report so the next browser does not overwrite it, and writes `reports/metadata.json`.
+- `.multiple-cucumber-html-reporter.ts` sets `jsonDir` from `process.env.MESSAGES ?? 'json'`, enables the email report, human-readable durations, and `durationInMS`, and sets `language` to `ar`.
 
-We have used `@badeball/cypress-cucumber-preprocessor` and `@bahmutov/cypress-esbuild-preprocessor` dependencies to generate the Cucumber JSON report files.
-
-#### Cypress Configuration
-
-```ts
-// cypress.config.ts
-import { writeFileSync } from 'node:fs';
-import { addCucumberPreprocessorPlugin, afterRunHandler } from '@badeball/cypress-cucumber-preprocessor';
-import { createEsbuildPlugin } from '@badeball/cypress-cucumber-preprocessor/esbuild';
-import createBundler from '@bahmutov/cypress-esbuild-preprocessor';
-import { defineConfig } from 'cypress';
-
-async function setupNodeEvents(
-  on: Cypress.PluginEvents,
-  config: Cypress.PluginConfigOptions,
-): Promise<Cypress.PluginConfigOptions> {
-  await addCucumberPreprocessorPlugin(on, config);
-
-  on(
-    'file:preprocessor',
-    createBundler({
-      plugins: [createEsbuildPlugin(config)],
-    }),
-  );
-  on(
-    'after:run',
-    async (results: CypressCommandLine.CypressRunResult | CypressCommandLine.CypressFailedRunResult): Promise<void> => {
-      if (results) {
-        await afterRunHandler(config, results);
-        writeFileSync('reports/results.json', JSON.stringify(results));
-      }
-    },
-  );
-
-  return config;
-}
-
-export default defineConfig({
-  e2e: {
-    specPattern: 'src/features/*.feature',
-    setupNodeEvents,
-    defaultCommandTimeout: 60000,
-    pageLoadTimeout: 60000,
-    video: false,
-    experimentalInteractiveRunEvents: true,
-    downloadsFolder: './src/.run/downloads',
-    fixturesFolder: './src/.run/fixtures',
-    screenshotsFolder: './src/.run/screenshots',
-    videosFolder: './src/.run/videos',
-  },
-});
-```
-
-#### Cucumber pre-processor configuration
+## Scripts
 
 ```json
-// .cypress-cucumber-preprocessorrc.json
-{
-  "json": {
-    "enabled": true,
-    "output": "reports/json/cucumber-report.json"
-  },
-  "messages": {
-    "enabled": true,
-    "output": "reports/messages/cucumber-report.json"
-  },
-  "stepDefinitions": [
-    "src/steps/saucedemo.steps.ts"
-  ]
-}
-```
-
-#### Script to generate the report
-
-See [cucumber-html-report.ts](./cucumber-html-report.ts) file for the content used to generate the HTML report.
-
-### Configure the scripts in `package.json`
-
-```json
-// package.json
 {
   "scripts": {
-    "clean": "rm -rf dist .run",
+    "clean": "rm -rf dist reports",
     "build": "pnpm clean && tsc",
-    "test": "pnpm build && cypress run --browser chrome --headed",
-    "report": "node dist/cucumber-html-report.js"
-  },
+    "test": "pnpm build && tsx cypress-runner.ts",
+    "report": "mchr"
+  }
 }
 ```
 
-- `pnpm clean` - Remove the `dist` and `.run` folders
-- `pnpm build` - Compiles the TypeScript code for `cucumber-html-report.ts`
-- `pnpm test` - Run the tests in the browser
-- `pnpm report` - Generate the HTML report
-
-### Install the dependencies
-
-Install the dependencies by running the following command:
+Legacy JSON:
 
 ```shell
 pnpm install
-```
-
-### Run the Tests
-
-```shell
 pnpm test
-```
-
-### Generate the HTML reporter
-
-```shell
 pnpm report
 ```
+
+Cucumber Messages: set `MESSAGES` for the test run as well, so each browser's NDJSON file is kept separately:
+
+```shell
+MESSAGES=messages pnpm test
+MESSAGES=messages pnpm report -m
+```
+
+`pnpm report` forwards extra arguments to `mchr`. `MESSAGES` selects `reports/json` or `reports/messages`. `-m` tells the reporter to parse Messages NDJSON.

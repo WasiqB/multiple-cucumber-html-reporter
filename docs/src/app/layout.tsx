@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 import { Geist, Inter } from 'next/font/google';
+import Script from 'next/script';
 import { Suspense } from 'react';
 import analytics from '@/data/analytics.json';
 import { cn } from '@/lib/cn';
@@ -100,6 +101,20 @@ function AnalyticsWrapper() {
   );
 }
 
+function FetchplyAIChat() {
+  return (
+    <>
+      {isProd && (
+        <Script
+          src='https://widget.fetchply.com/widget.js'
+          data-agent-id='bef678b3-8ac9-4ef3-95fb-367292bcf6c7'
+          strategy='afterInteractive'
+        />
+      )}
+    </>
+  );
+}
+
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang='en' className={cn(inter.className, 'font-sans', geist.variable)} suppressHydrationWarning>
@@ -107,6 +122,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
         <RootProvider>{children}</RootProvider>
         <Suspense>
           <AnalyticsWrapper />
+          <FetchplyAIChat />
         </Suspense>
       </body>
     </html>
