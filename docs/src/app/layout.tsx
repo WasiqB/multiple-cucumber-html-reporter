@@ -107,7 +107,7 @@ function FetchplyAIChat() {
       {isProd && (
         <Script
           src='https://fetchply.com/widget.js'
-          data-agent-id='bef678b3-8ac9-4ef3-95fb-367292bcf6c7'
+          data-chatbot-id='bef678b3-8ac9-4ef3-95fb-367292bcf6c7'
           strategy='afterInteractive'
         />
       )}
