@@ -24,10 +24,18 @@ The docs site guide is [Cypress](https://www.multiple-cucumber-html-reporter.com
 }
 ```
 
+Legacy JSON:
+
 ```shell
 pnpm install
 pnpm test
 pnpm report
+```
+
+Cucumber Messages: set `MESSAGES` for the test run as well, so each browser's NDJSON file is kept separately:
+
+```shell
+MESSAGES=messages pnpm test
 MESSAGES=messages pnpm report -m
 ```
 

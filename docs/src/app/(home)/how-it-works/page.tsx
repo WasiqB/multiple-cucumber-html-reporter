@@ -170,8 +170,8 @@ displayReportTime: true`,
 ◇  Report generated successfully!
 │
 └   Report ready:
-  - Main Report:  /path/to/project/reports/html-report/index.html
-  - Email Report: /path/to/project/reports/html-report/email-report.html`,
+  - Main Report:  /path/to/project/html-report/index.html
+  - Email Report: /path/to/project/html-report/email-report.html`,
         },
       ],
     },

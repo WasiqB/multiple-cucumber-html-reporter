@@ -248,7 +248,7 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
       description: <>
         If set to <code>true</code>, Cucumber JSON step durations are read as <strong>milliseconds</strong>. The default is nanoseconds. Durations are still shown only when <code>displayDuration: true</code>.
 
-        A value above <code>1000000</code> is treated as nanoseconds even when this flag is on, so a formatter that always emits nanoseconds is not displayed as multi-hour steps. Cucumber Messages durations are always nanoseconds and do not need this flag.
+        A value above <code>1000000</code> is treated as nanoseconds even when this flag is on, so a formatter that always emits nanoseconds is not displayed as multi-hour steps. Cucumber Messages durations are stored as nanoseconds, but this flag still applies to them. Leave it unset or <code>false</code> for Messages input. When it is <code>true</code>, a Messages step duration of <code>1000000</code> nanoseconds (1 ms) or less is read as milliseconds, so short steps appear far too long.
       </>,
       type: 'boolean',
       default: false,
@@ -260,7 +260,7 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
           Controls how feature duration is calculated:
           <ul>
             <li><code>sum</code>: sum all scenario durations in a feature (default)</li>
-            <li><code>wallClock</code>: use elapsed wall-clock time (<code>latest scenario end - earliest scenario start</code>). Every scenario that has a duration must also have <code>start_timestamp</code>. If one of them does not, that feature keeps the summed duration. The duration column title then includes the wall-clock label.</li>
+            <li><code>wallClock</code>: use elapsed wall-clock time (<code>latest scenario end - earliest scenario start</code>). Wall-clock time is used only when the number of scenarios with a <code>start_timestamp</code> equals the number of scenarios with a duration greater than zero (and at least one scenario has a duration). A scenario with a duration but no <code>start_timestamp</code>, or a timestamped scenario with a zero duration (for example a skipped scenario), makes those counts differ, and that feature keeps the summed duration. The duration column title then includes the wall-clock label.</li>
           </ul>
         </>
       ),

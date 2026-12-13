@@ -63,7 +63,7 @@ Leave `useCucumberMessages` unset (or `false`) to read legacy Cucumber JSON. Set
 
 Messages durations are nanoseconds. `testCaseStarted` and `testCaseFinished` become scenario `start_timestamp` and `end_timestamp`, which is what the report uses for start and end clocks. Attachments use `mediaType` and `fileName`. Doc strings are copied onto the step.
 
-The Messages reader does not currently copy feature or scenario tags, scenario descriptions, data tables, or background steps. Those still come through on the legacy JSON path. Tag filters and tag charts stay empty for a Messages-only run.
+The Messages reader does not currently copy feature or scenario tags, scenario descriptions, or data tables. Those still come through on the legacy JSON path. Executed background steps are included, but as ordinary scenario steps rather than as a separate Background element. Tag filters and tag charts stay empty for a Messages-only run.
 
 ### Integration with Cucumber Versions
 

@@ -66,7 +66,7 @@ The reporter does not embed itself in Cucumber. It reads files Cucumber already 
 - **Cucumber JSON** (default). Any binding that emits the legacy JSON formatter can feed `jsonDir`.
 - **Cucumber Messages NDJSON**, with `useCucumberMessages: true` or `mchr --messages`. Both `.ndjson` and Messages saved as `.json` are accepted.
 
-Older Cucumber.js releases that stored durations in milliseconds need `durationInMS: true`. Current Cucumber JSON and all Messages input use nanoseconds. See [Duration options](/docs/options#duration-options).
+Older Cucumber.js releases that stored durations in milliseconds need `durationInMS: true`. Current Cucumber JSON and all Messages input use nanoseconds. Leave `durationInMS` unset or `false` for Messages input. See [Duration options](/docs/options#duration-options).
 
 <Callout title="Note" type="idea">
 For WebdriverIO users, please check our [WebdriverIO Integration Guide](/docs/frameworks/webdriverio) for a simplified setup.

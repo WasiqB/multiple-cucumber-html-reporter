@@ -78,7 +78,7 @@ Here are common queries, issues and solutions while setting up or using the repo
 
 <Accordions type="single">
   <Accordion title="Why do durations look like many hours?">
-    Cucumber JSON durations are nanoseconds unless you set `durationInMS: true` (older Cucumber.js 2 and 3 used milliseconds). A value above `1000000` is still treated as nanoseconds when that flag is ON. Cucumber Messages durations are always nanoseconds. See [Report time](/docs/report#time).
+    Cucumber JSON durations are nanoseconds unless you set `durationInMS: true` (older Cucumber.js 2 and 3 used milliseconds). A value above `1000000` is still treated as nanoseconds when that flag is ON. Cucumber Messages durations are stored as nanoseconds, but `durationInMS: true` still applies to them. Leave `durationInMS` unset or `false` for Messages input, or short steps can appear far too long. See [Report time](/docs/report#time).
   </Accordion>
   <Accordion title="How do I switch the report between light and dark?">
     Use the button in the report header. The choice is saved in `localStorage` under `theme`. With no saved choice, the report follows the operating system. Arabic reports are right-to-left as well.
