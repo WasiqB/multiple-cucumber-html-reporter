@@ -69,25 +69,26 @@ The `attach` method has a couple of variations in different frameworks. Below ar
 - `this.attach(data)`: This is the most common way to use it. It takes one arguments: the string data to attach. 
 - `this.attach(data, mimeType)`: This is also common way to use it. It takes two arguments: the string data to attach and the mime type of the data.
 
-Following are the mime types supported by the `attach` method:
+The reporter renders these media types itself. Cucumber can attach other types; those become a generic download (a `data:` URL) labelled `Attachment 1`, or your custom name.
 
-- Image types:
-  - `image/png`
-  - `image/jpeg`
-  - `image/gif`
-  - `image/bmp`
-  - `image/svg+xml`
-- Text types:
-  - `text/plain`
-  - `text/html`
-  - `text/css`
-  - `text/uri-list`
-- Structured data types:
-  - `application/json`
-  - `application/xml`
-- Video types:
-  - `video/mp4`
-  - `video/webm`
+Rendered as an image:
+
+- `image/png`
+- `image/jpeg`
+- `image/webp`
+- `image/avif`
+
+Rendered as text or structured data:
+
+- `text/plain` (a log)
+- `text/html` (HTML, unless the markup contains a `<video` tag, which is played as video)
+- `application/json` (pretty-printed)
+
+Rendered as video:
+
+- `video/webm`
+
+`image/gif`, `image/bmp`, `image/svg+xml`, `video/mp4`, `text/css`, `text/uri-list`, and `application/xml` are not given their own player. They are listed as downloadable attachments. `externalizeMedia` writes only the image and `video/webm` types above to `assets/media/`.
 
 ## Attaching Screenshots
 

@@ -18,7 +18,7 @@ Here are common queries, issues and solutions while setting up or using the repo
     Yes, the reporter by default supports Cucumber JSON. You can simply run the `mchr` command to generate a report from Cucumber JSON files.
 
     <Callout title="Tip" type="idea">
-      Make sure to set the `useCucumberMessage` option as `false` in the config file or completely skip the option from the config file if you want to generating report from Cucumber JSON files.
+      Leave `useCucumberMessages` unset, or set it to `false`. Do not pass `--messages` / `-m`.
     </Callout>
   </Accordion>
   <Accordion title="Can I generate report in multiple languages?">
@@ -77,6 +77,15 @@ Here are common queries, issues and solutions while setting up or using the repo
 ## Dashboard & Charts
 
 <Accordions type="single">
+  <Accordion title="Why do durations look like many hours?">
+    Cucumber JSON durations are nanoseconds unless you set `durationInMS: true` (older Cucumber.js 2 and 3 used milliseconds). A value above `1000000` is still treated as nanoseconds when that flag is ON. Cucumber Messages durations are stored as nanoseconds, but `durationInMS: true` still applies to them. Leave `durationInMS` unset or `false` for Messages input, or short steps can appear far too long. See [Report time](/docs/report#time).
+  </Accordion>
+  <Accordion title="How do I switch the report between light and dark?">
+    Use the button in the report header. The choice is saved in `localStorage` under `theme`. With no saved choice, the report follows the operating system. Arabic reports are right-to-left as well.
+  </Accordion>
+  <Accordion title="Do Cucumber Messages reports include tags and data tables?">
+    Not today. The Messages reader copies steps, doc strings, attachments, errors, and start/end timestamps. It does not copy tags, scenario descriptions, data tables, or background steps. Use the legacy JSON files when you need those. See [Usage](/docs/usage#cucumber-messages).
+  </Accordion>
   <Accordion title="What do the numbers on the pie/donut charts mean?">
     The dashboard donut charts (Features, Scenarios, Steps) show the breakdown by status. The **legend shows the count** for each status (e.g. `Passed: 9`), the centre of the donut shows the **total**, and hovering a slice shows the count in the tooltip.
 

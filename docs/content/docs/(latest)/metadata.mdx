@@ -6,10 +6,18 @@ icon: Tags
 
 Multiple Cucumber HTML Reporter can display the browser, version, platform, and device type that each feature was executed on.
 
-Metadata can be shown in the Features overview table and within each scenario's detail view.
+Metadata is shown as icons in the features table and on the feature page header. See [The report documentation](/docs/report#feature-page).
 
 <Callout title="Default metadata" type="info">
-When no metadata is provided, the reporter automatically fills in the local platform name and version, current machine username, device hostname, Node.js version, reporter version, hostname, and CPU architecture. If only partial metadata is provided (e.g., browser details only), the missing standard fields are still populated automatically.
+When metadata is omitted, or only some fields are set, the reporter fills the gaps from the machine that generated the report:
+
+- `browser.name` and `browser.version`: `not known`
+- `executionPlatform`: `local`
+- `device` and `hostname`: the machine hostname
+- `platform.name` and `platform.version`: the OS type and release
+- `username`, `nodeVersion`, `reportVersion`, and `architecture`
+
+`app` is not invented. A value you set wins. Nested `browser` and `platform` objects are merged one level deep, so setting only `browser.name` still keeps a `browser.version`.
 </Callout>
 
 ## Adding Metadata
@@ -150,20 +158,29 @@ You can safely place the metadata JSON file inside your `jsonDir`. The reporter 
 To ensure the correct icons are displayed in the report, use the following predefined values for the relevant fields.
 
 ### `browser.name`
-- `internet explorer`
-- `edge`
+
+These names pick a dedicated icon. Matching is case-insensitive and checks whether the name contains the word. Any other name, including `internet explorer`, uses a generic globe icon. The value is still shown in the tooltip.
+
 - `chrome`
 - `firefox`
 - `safari`
+- `edge`
 - `api`
 
 ### `platform.name`
+
 - `windows`
-- `osx`
-- `linux`
-- `ubuntu`
+- `osx`, `macos`, `darwin`, `mac`, or `ios` (Apple icon)
 - `android`
-- `ios`
+- `linux` or `ubuntu`
+
+### `device`
+
+A name containing `iphone`, `android`, or `mobile` uses a phone icon. `tablet` or `ipad` uses a tablet icon. Anything else uses a desktop icon.
+
+### `executionPlatform`
+
+`browserstack` and `testmu` show a cloud icon. Any other value, including the default `local`, shows a computer icon. The field is optional.
 
 ---
 
@@ -181,13 +198,15 @@ Use `Metadata` or `Record<string, Metadata>` instead.
 
 Set `customMetadata: true` in your options:
 
-```javascript
-report.generate({
+```typescript
+import { generate } from 'multiple-cucumber-html-reporter';
+
+await generate({
   customMetadata: true,
   metadata: [
-    { name: "Environment v.", value: "12.3" },
-    { name: "Plugin v.", value: "32.1" },
-    { name: "Variable set", value: "Foo" },
+    { name: 'Environment v.', value: '12.3' },
+    { name: 'Plugin v.', value: '32.1' },
+    { name: 'Variable set', value: 'Foo' },
   ],
 });
 ```

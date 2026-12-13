@@ -54,14 +54,19 @@ If you want to generate the report programmatically by creating a script, then y
   </Tab>
 </Tabs>
 
-## Compatibility
+## Requirements
 
-This reporter is highly compatible with different versions of **CucumberJS**:
+- **Node.js 22 or newer.** The package `engines` field is `>=22`.
+- The published package is **ESM** (`"type": "module"`). The CLI binary is `mchr`. Programmatic use is `import { generate } from 'multiple-cucumber-html-reporter'`.
 
-- **CucumberJS 1**: Fully supported.
-- **CucumberJS 2**: Fully supported.
-- **CucumberJS 3**: Supported (requires a separate script).
-- **CucumberJS 4**: Fully supported.
+## Input formats
+
+The reporter does not embed itself in Cucumber. It reads files Cucumber already wrote:
+
+- **Cucumber JSON** (default). Any binding that emits the legacy JSON formatter can feed `jsonDir`.
+- **Cucumber Messages NDJSON**, with `useCucumberMessages: true` or `mchr --messages`. Both `.ndjson` and Messages saved as `.json` are accepted.
+
+Older Cucumber.js releases that stored durations in milliseconds need `durationInMS: true`. Current Cucumber JSON and all Messages input use nanoseconds. Leave `durationInMS` unset or `false` for Messages input. See [Duration options](/docs/options#duration-options).
 
 <Callout title="Note" type="idea">
 For WebdriverIO users, please check our [WebdriverIO Integration Guide](/docs/frameworks/webdriverio) for a simplified setup.

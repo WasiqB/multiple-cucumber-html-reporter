@@ -67,45 +67,41 @@ Following are the allowed options in the command line tool:
 
 <TypeTable
   type={{
-    '--silent': {
-      description: 'Disables the report logging in the console',
-      type: 'boolean',
-      typeDescription: 'boolean'
-    },
-    '--no-logging': {
-      description: 'Disables the report logging in the console',
-      type: 'boolean',
-      typeDescription: 'boolean'
-    },
-    '--log-level <level>': {
-      description: 'Changes the log level of the report generation logging',
-      type: 'silent, error, warn, info, debug, or trace',
-      typeDescription: 'silent, error, warn, info, debug, or trace',
-      default: 'silent'
-    },
-    '--email': {
-      description: 'Generates a standalone emailable HTML report summary (email-report.html)',
-      type: 'boolean',
-      typeDescription: 'boolean'
-    },
-    '--messages': {
-      description: <>Reads Cucumber Messages NDJSON (<code>*.ndjson</code>) files instead of legacy Cucumber JSON files. The <code>-m</code> alias is also available.</>,
+    '--silent, --no-logging': {
+      description: <>Sets <code>logging</code> to <code>silent</code>. <code>--log-level</code> overrides this when both are passed.</>,
       type: 'boolean',
       typeDescription: 'boolean',
       default: false
     },
-    '--language <language>': {
-      description: <>Sets the report language. Supported values are <code>en</code> (English, default), <code>es</code> (Spanish), <code>fr</code> (French), <code>pt</code> (Portuguese), and <code>ar</code> (Arabic). Regional tags such as <code>pt-BR</code> are accepted and narrowed to their base language, and an unsupported value stops the run. The <code>--lang</code> alias is also available.</>,
+    '--log-level, -l <level>': {
+      description: <>Overrides the config file <code>logging</code> value. There is no flag default: when the flag is omitted, the config value is used, and <code>generate()</code> defaults that to <code>silent</code>.</>,
+      type: 'silent | error | warn | info | debug | trace',
+      typeDescription: 'silent | error | warn | info | debug | trace'
+    },
+    '--email, -e': {
+      description: <>Sets <code>emailReport</code> to <code>true</code> for this run and writes <code>email-report.html</code>. It does not turn the option off.</>,
+      type: 'boolean',
+      typeDescription: 'boolean',
+      default: false
+    },
+    '--messages, -m': {
+      description: <>Sets <code>useCucumberMessages</code> to <code>true</code> for this run. Reads <code>.ndjson</code> and Messages files saved as <code>.json</code>. It does not turn the option off.</>,
+      type: 'boolean',
+      typeDescription: 'boolean',
+      default: false
+    },
+    '--language, --lang <language>': {
+      description: <>Overrides the config <code>language</code>. Supported values are <code>en</code>, <code>es</code>, <code>fr</code>, <code>pt</code>, and <code>ar</code>. Matching is case-insensitive. Regional tags such as <code>pt-BR</code> narrow to the base language. An unsupported value exits the run. When the flag is omitted, the config value is used, and <code>generate()</code> defaults that to <code>en</code> (an unsupported config value also falls back to English, with a warning if logging is enabled).</>,
       type: 'en | es | fr | pt | ar',
       typeDescription: 'en | es | fr | pt | ar',
       default: 'en'
     },
-    '--version': {
+    '--version, -v': {
       description: 'Prints the reporter version',
       type: 'boolean',
       typeDescription: 'boolean'
     },
-    '--help': {
+    '--help, -h': {
       description: 'Prints the help message',
       type: 'boolean',
       typeDescription: 'boolean'
@@ -131,13 +127,13 @@ This is how the sample configuration file for the CLI tool looks like:
         "testCycle": "${GITHUB_RUN_ID:'Cycle 1'}",
         "buildNumber": "${GITHUB_RUN_NUMBER:'Build 1'}",
         "environment": "production",
-        "ciPipeline": "GitHub Actions",
+        "ciPipeline": "GitHub Actions"
       },
       "pageTitle": "Cypress Sample",
       "reportName": "Cypress Sample",
       "language": "en",
       "displayDuration": true,
-      "displayReportTime": true,
+      "displayReportTime": true
     }
     ```
   </Tab>
@@ -166,7 +162,7 @@ This is how the sample configuration file for the CLI tool looks like:
     ```typescript
     import type { Options } from 'multiple-cucumber-html-reporter';
 
-    const config: Option = {
+    const config: Options = {
       jsonDir: './reports/json/',
       reportPath: './html-report/',
       openReportInBrowser: true,
@@ -213,7 +209,7 @@ This is how the sample configuration file for the CLI tool looks like:
       displayReportTime: true,
     };
 
-    module.exports = config;
+    export default config;
     ```
   </Tab>
 </Tabs>
@@ -229,7 +225,7 @@ You can use environment variables in the config file to set the values of the co
 ```typescript
 import type { Options } from 'multiple-cucumber-html-reporter';
 
-const config: Option = {
+const config: Options = {
   . . .
   testCycle: process.env.GITHUB_RUN_ID || 'Cycle 1',
   . . .
@@ -239,7 +235,7 @@ export default config;
 ```
 
 <Callout title='Tip' type='idea'>
-When using Typescript config file, make sure to add the config file name in `tsconfig.json` file to use `process.env` in the config file.
+JavaScript and TypeScript configs are loaded with jiti (`export default`, or `module.exports`). `process.env` works without listing the file in `tsconfig.json`. Add it to `tsconfig.json` only when you want `tsc` to typecheck that file. Onboarding writes `export default`.
 </Callout>
 
 In case if you are having config file in JSON / YAML format, then you can use the following syntax to set the values of the configuration options:
@@ -258,8 +254,8 @@ To generate a standalone emailable HTML report summary, you can use the `--email
 mchr --email
 ```
 
-<Callout title='Alternaate option' type='idea'>
-You can skip the `--email` option by adding this option in the options file.
+<Callout title='Alternate option' type='idea'>
+Set `emailReport: true` in the config file and run `mchr` without `--email`. The flag only turns the email report on for that run.
 </Callout>
 
 This will generate a standalone emailable HTML report summary in the `./<report-path>/email-report.html` file based on your config file.

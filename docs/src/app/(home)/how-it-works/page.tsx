@@ -77,14 +77,14 @@ const config = {
   displayReportTime: true,
 };
 
-module.exports = config;`,
+export default config;`,
           tabValue: 'Javascript',
         },
         {
           command: `// .multiple-cucumber-html-reporter.ts
 import type { Options } from 'multiple-cucumber-html-reporter';
 
-const config: Option = {
+const config: Options = {
   jsonDir: './reports/json/',
   reportPath: './html-report/',
   openReportInBrowser: true,
@@ -144,7 +144,7 @@ displayReportTime: true`,
     "testCycle": "$\{GITHUB_RUN_ID:'Cycle 1'}",
     "buildNumber": "$\{GITHUB_RUN_NUMBER:'Build 1'}",
     "environment": "production",
-    "ciPipeline": "GitHub Actions",
+    "ciPipeline": "GitHub Actions"
   },
   "pageTitle": "Cypress Sample",
   "reportName": "Cypress Sample",
@@ -164,14 +164,14 @@ displayReportTime: true`,
       commands: [
         {
           command: 'mchr --no-logging',
-          output: `┌  Multiple Cucumber HTML Reporter v4.2.0
+          output: `┌  Multiple Cucumber HTML Reporter v4.7.1
   Config: .multiple-cucumber-html-reporter.ts
 │
 ◇  Report generated successfully!
 │
 └   Report ready:
-  - Main Report:  /Users/wasiqbhamla/multiple-cucumber-html-reporter/examples/cypress/html-report/index.html
-  - Email Report: /Users/wasiqbhamla/multiple-cucumber-html-reporter/examples/cypress/html-report/email-report.html`,
+  - Main Report:  /path/to/project/html-report/index.html
+  - Email Report: /path/to/project/html-report/email-report.html`,
         },
       ],
     },

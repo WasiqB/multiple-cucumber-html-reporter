@@ -1,55 +1,35 @@
 # Playwright Cucumber Example
 
-This is a sample project for Playwright and Cucumber with Multiple HTML Cucumber Reporter.
+Sample Playwright project that writes Cucumber JSON and Cucumber Messages NDJSON, then builds the HTML report with `mchr`.
 
-## Steps to generate Multiple Cucumber HTML reporter
+The docs site guide is [Playwright](https://www.multiple-cucumber-html-reporter.com/docs/frameworks/playwright). The files in this folder are the copy that CI runs.
 
-### Generate Cucumber JSON reports
+## What is configured
 
-The multiple cucumber HTML reporter requires the Cucumber JSON report files in order to generate the beautiful HTML reports.
+- `cucumber.json` imports `src/steps/*.steps.ts`, runs `src/features/*.feature`, and writes both `reports/json/cucumber-report.json` and `reports/messages/cucumber-report.ndjson`.
+- `src/utils/prepare-run.ts` clears `reports/` and `test-results/` before the tests. `pretest` runs it automatically.
+- `.multiple-cucumber-html-reporter.yml` reads `reports/${MESSAGES:"json"}`, uses wall-clock duration, chart percentages, human-readable durations, the email report, and `language: es`. Metadata is set per feature file.
 
-We have used `@cucumber/cucumber` dependency to generate the Cucumber JSON report files.
+There is no `generate-report.ts`. The HTML report is produced by the `mchr` CLI.
 
-#### Cucumber configuration
+## Scripts
 
 ```json
-// cucumber.json
 {
-  "default": {
-    "import": ["src/steps/*.steps.ts"],
-    "paths": ["src/features/*.feature"],
-    "format": ["progress", "json:reports/cucumber-report.json"]
+  "scripts": {
+    "pretest": "tsx src/utils/prepare-run.ts",
+    "test": "node --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber-js",
+    "report": "mchr"
   }
 }
 ```
 
-#### Script to generate the report
-
-See [generate-report.ts](./src/utils/generate-report.ts) file for the content used to generate the HTML report.
-
-### Configure the scripts in `package.json`
-
-```json
-// package.json
-{
-  "scripts": {
-    "test": "tsx src/utils/prepare-run.ts && node --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber-js && tsx src/utils/generate-report.ts"
-  },
-}
-```
-
-- `pnpm test` - Run the tests in the browser and open the report in default browser if configured.
-
-### Install the dependencies
-
-Install the dependencies by running the following command:
-
 ```shell
 pnpm install
-```
-
-### Run the Tests and generate report
-
-```shell
+pnpm exec playwright install
 pnpm test
+pnpm report
+MESSAGES=messages pnpm report -m
 ```
+
+`MESSAGES` selects the input directory. `-m` parses that directory as Cucumber Messages.

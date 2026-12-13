@@ -35,7 +35,11 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
       typeDescription: 'string'
     },
     staticFilePath: {
-      description: <>If <code>true</code>, each feature will get a static filename for the HTML. Use this feature only if you are not running multiple instances of the same tests</>,
+      description: <>
+        If <code>true</code>, each feature page is named from the feature id only. Otherwise a UUID is prefixed so repeated runs do not overwrite each other. Use the static name only when each feature appears once.
+
+        Letters, combining marks, numbers, <code>_</code>, and <code>-</code> are kept, including non-English names. Every other character becomes <code>-</code>.
+      </>,
       type: 'boolean',
       default: false,
       typeDescription: 'boolean'
@@ -72,14 +76,14 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
     },
     saveCollectedJSON: {
       description: <>
-        This module will first merge all the JSON files to a single file and then enrich it with data that is used for the report. Setting this to <code>true</code> saves the merged JSON and the enriched JSON in the <code>reportPath</code>.
+        This module merges the input files and then enriches them for the report. Setting this to <code>true</code> writes <code>merged-output.json</code> and <code>enriched-output.json</code> in <code>reportPath</code>. The merged file keeps attachment payloads. The enriched file is the data the HTML pages are built from.
       </>,
       type: 'boolean',
       default: false,
       typeDescription: 'boolean'
     },
     disableLog: {
-      description: 'Disables the summary report log in the console.',
+      description: <>Forces logging to <code>silent</code>. It is applied before <code>logging</code>, so it wins when both are set. Prefer <code>logging: 'silent'</code> or <code>logging: false</code>.</>,
       type: 'boolean',
       deprecated: true,
       default: false,
@@ -99,13 +103,13 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
     },
     logging: {
       description: <>
-        Controls reporter logging. Logging is silent unless this option is explicitly set.
+        Controls reporter logging. Omitted, <code>'silent'</code>, <code>false</code>, and <code>{'{ enabled: false }'}</code> hide every reporter log. <code>true</code> is not a valid value. An unrecognized level string is treated as <code>info</code>.
 
-        LogLevel: <code>silent</code>, <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code>, <code>trace</code>
+        <code>LogLevel</code>: <code>silent</code>, <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code>, <code>trace</code>. See [Logging](/docs/report#logging).
       </>,
-      type: 'boolean | LogLevel | { level: LogLevel; enabled: boolean }',
+      type: "LogLevel | false | { level?: LogLevel; enabled?: boolean }",
       default: 'silent',
-      typeDescription: 'boolean | LogLevel | { level: LogLevel; enabled: boolean }'
+      typeDescription: "LogLevel | false | { level?: LogLevel; enabled?: boolean }"
     }
   }}
 />
@@ -123,7 +127,7 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
     },
     hideMetadata: {
       description: <>
-        If set to <code>true</code>, the metadata will be hidden from the report
+        Accepted and stored on the report model. The current HTML templates do not read this flag, so setting it does not hide metadata on the generated pages.
       </>,
       type: 'boolean',
       default: false,
@@ -166,7 +170,7 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
       description: <>
         <code>customData</code> allows you to pass run specific data to the report. It can be used to display any data that is specific to the test run.
 
-        These data is displayed in the feature list page in the run infomration card.
+        These fields are displayed on the features dashboard in the run information card. Extra keys that are not one of the named fields below are shown as additional items on that card. <code>username</code>, <code>nodeVersion</code>, <code>reportVersion</code>, and <code>architecture</code> override the values detected from the machine that generated the report. <code>hostname</code> is shown on the run card only when you set it here.
       </>,
       type: 'CustomData',
       typeDescription: 'CustomData',
@@ -175,27 +179,34 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
       deprecated: false
     },
     pageTitle: {
-      description: <>The report title in the HTML <code>{'<head>'}</code> tag. It is also displayed as sub title on the report page</>,
+      description: <>Browser tab title (<code>{'<title>'}</code>) and the subtitle under the report heading. The report date is appended to that subtitle. When omitted, the subtitle from the active <a href="/docs/options#main-options">language</a> is used. In English that string is <code>Multiple Cucumber HTML Reporter</code>.</>,
       type: 'string',
       typeDescription: 'string',
       default: 'Multiple Cucumber HTML Reporter',
     },
     reportName: {
-      description: 'You can change the report name as displayed in the report page.',
+      description: <>Heading inside the report. When omitted, the heading from the active language is used. In English that string is <code>Multiple Cucumber HTML Reporter</code>.</>,
       type: 'string',
       typeDescription: 'string',
       default: 'Multiple Cucumber HTML Reporter'
     },
     brandLogo: {
-      description: <>Customizes the brand logo as displayed in the report title and header. Pass relative or absolute path to the logo</>,
-      type: 'string',
-      typeDescription: 'string',
-      default: './reporter/src/templates/assets/images/logo.png'
-    },
-    pageFooter: {
-      description: <>Customizes the page footer if required. You can provide a HTML string like <code lang='html'>{'<div><p className="text-2xl">A custom footer</p></div>'}</code> along with Tailwind CSS based class names.</>,
+      description: <>
+        Path to an image, relative to the current working directory or absolute. The file is copied to <code>{'<reportPath>/assets/images/'}</code> and used as the header logo and the favicon.
+
+        When this is omitted, or the file is missing, the header shows the built-in vial icon and the favicon stays the bundled logo. A missing file logs a warning when logging is enabled. It does not fail the run.
+      </>,
       type: 'string',
       typeDescription: 'string'
+    },
+    pageFooter: {
+      description: <>
+        HTML inserted as markup in the main report footer and the email report footer. Use HTML attributes (<code>class</code>, not <code>className</code>), for example <code lang='html'>{'<p class="text-xs">A custom footer</p>'}</code>.
+
+        An empty string is treated as unset, and the built-in footer is shown. The report stylesheet is compiled ahead of time, so a class only applies if that stylesheet already contains it. <code>null</code> also keeps the built-in footer.
+      </>,
+      type: 'string | null',
+      typeDescription: 'string | null'
     },
     plainDescription: {
       description: <>
@@ -227,7 +238,7 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
     },
     humanReadableDuration: {
       description: <>
-        If set to <code>true</code>, durations use a compact format such as <code>3h 40m 23s</code>, <code>1d 2h</code>, or <code>40ms</code> for sub-second durations. The default is the fixed-width <code>hh:mm:ss.SSS</code> format. This applies to the main report, feature pages, and emailable report.
+        If set to <code>true</code>, durations use a compact format such as <code>3h 40m 23s</code> or <code>1d 2h 3m 4s</code>. Zero parts are omitted. Sub-second durations use milliseconds (<code>40ms</code>), values under 1 ms use <code>&lt;1ms</code>, and a zero duration is <code>0s</code>. The default is the fixed-width <code>hh:mm:ss.SSS</code> format. This applies to the main report, feature pages, and emailable report.
       </>,
       type: 'boolean',
       default: false,
@@ -235,7 +246,9 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
     },
     durationInMS: {
       description: <>
-        If set to <code>true</code>, step durations are expected to be in <strong>milliseconds</strong>. This parameter relies on <code>displayDuration: true</code>.
+        If set to <code>true</code>, Cucumber JSON step durations are read as <strong>milliseconds</strong>. The default is nanoseconds. Durations are still shown only when <code>displayDuration: true</code>.
+
+        A value above <code>1000000</code> is treated as nanoseconds even when this flag is on, so a formatter that always emits nanoseconds is not displayed as multi-hour steps. Cucumber Messages durations are stored as nanoseconds, but this flag still applies to them. Leave it unset or <code>false</code> for Messages input. When it is <code>true</code>, a Messages step duration of <code>1000000</code> nanoseconds (1 ms) or less is read as milliseconds, so short steps appear far too long.
       </>,
       type: 'boolean',
       default: false,
@@ -247,7 +260,7 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
           Controls how feature duration is calculated:
           <ul>
             <li><code>sum</code>: sum all scenario durations in a feature (default)</li>
-            <li><code>wallClock</code>: use elapsed wall-clock time (<code>latest scenario end - earliest scenario start</code>). Each timed scenario must provide <code>start_timestamp</code>.</li>
+            <li><code>wallClock</code>: use elapsed wall-clock time (<code>latest scenario end - earliest scenario start</code>). Wall-clock time is used only when the number of scenarios with a <code>start_timestamp</code> equals the number of scenarios with a duration greater than zero (and at least one scenario has a duration). A scenario with a duration but no <code>start_timestamp</code>, or a timestamped scenario with a zero duration (for example a skipped scenario), makes those counts differ, and that feature keeps the summed duration. The duration column title then includes the wall-clock label.</li>
           </ul>
         </>
       ),
@@ -256,7 +269,11 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
       typeDescription: 'sum | wallClock'
     },
     displayReportTime: {
-      description: <>If set to <code>true</code>, the report will display the time of the feature.</>,
+      description: <>
+        If set to <code>true</code>, each feature whose metadata is an object receives <code>metadata.reportTime</code>, set from that source file's birth time and formatted <code>yyyy/MM/dd HH:mm:ss</code>. This format does not use <code>dateFormat</code> or <code>timeFormat</code>. Array-form custom metadata is left unchanged.
+
+        The current templates do not render <code>reportTime</code>. Feature and scenario clocks come from <code>start_timestamp</code> and are described under <a href="/docs/report#time">Report time</a>.
+      </>,
       type: 'boolean',
       default: false,
       typeDescription: 'boolean'
@@ -306,18 +323,24 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
 <TypeTable
   type={{
     useCDN: {
-      description: 'Whether to use a CDN for external assets.',
+      description: <>
+        When <code>true</code>, ApexCharts and Font Awesome are loaded from jsDelivr (<code>https://cdn.jsdelivr.net/npm/apexcharts</code> and <code>@fortawesome/fontawesome-free@7.2.0</code>) instead of the copies written under <code>assets/</code>. The email report always loads Font Awesome from that CDN. Default <code>false</code> keeps the report usable offline.
+      </>,
       type: 'boolean',
       default: false,
       typeDescription: 'boolean'
     },
     customStyle: {
-      description: 'Provide your custom CSS styles which will be added to the reports default CSS file.',
+      description: <>
+        Path to a CSS file. Its contents are inlined in <code>{'<style id="custom-style">'}</code> on every page, after the default stylesheet. If the path does not exist, the string itself is inserted as CSS.
+      </>,
       type: 'string',
       typeDescription: 'string'
     },
     overrideStyle: {
-      description: 'CSS file path, which will completely replaces the default CSS with your own custom style.',
+      description: <>
+        Path to a CSS file that replaces <code>styles.min.css</code>. The pages still link that filename. If the file is missing, the default stylesheet is kept and a warning is logged when logging is enabled.
+      </>,
       type: 'string',
       typeDescription: 'string'
     },
@@ -410,7 +433,6 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
         <code>browserstack | testmu | local</code>
       </>,
       default: 'local',
-      required: true
     },
     '[key: string]': {
       description: 'This is free key value pair which you can provide.',

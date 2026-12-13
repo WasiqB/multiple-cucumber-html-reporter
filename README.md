@@ -56,8 +56,7 @@
       <img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/WasiqB/multiple-cucumber-html-reporter?style=for-the-badge&logo=securityscorecard&label=OSSF%20Scorecard">
     </a>
     <a href="https://www.bestpractices.dev/projects/17547">
-      <img alt="OpenSSF Best Practices" src="https://img.shields.io/cii/summary/17547?style=for-the-badge&logo=SecurityScorecard&label=CII%20Best%20Practices
-      ">
+      <img alt="OpenSSF Best Practices" src="https://img.shields.io/cii/level/17547?style=for-the-badge&logo=SecurityScorecard&label=CII%20Best%20Practices">
     </a>
   </p>
 </div>
@@ -134,7 +133,7 @@ mchr --messages
 
 That's it! No separate script needed. See the [CLI documentation](https://www.multiple-cucumber-html-reporter.com/docs/cli) for all available config options.
 
-Set `language` to `en` (default), `es`, `fr`, or `ar` to choose the language for static report labels. Arabic reports use a right-to-left layout. The same option is available in the programmatic API, and the CLI accepts `--language` (or `--lang`) to override the configured language.
+Set `language` to `en` (default), `es`, `fr`, `pt`, or `ar` to choose the language for static report labels. Portuguese uses Brazilian wording. Arabic reports use a right-to-left layout. The same option is available in the programmatic API, and the CLI accepts `--language` (or `--lang`) to override the configured language.
 
 ```shell
 mchr --language es
@@ -154,7 +153,7 @@ pnpm add multiple-cucumber-html-reporter --save-dev
 // generate-report.ts
 import { generate } from 'multiple-cucumber-html-reporter';
 
-generate({
+await generate({
   jsonDir: "./path-to-your-json-output/",
   reportPath: "./path-where-the-report-needs-to-be/",
   useCucumberMessages: false, // Set to true to ingest Cucumber Messages NDJSON (*.ndjson)

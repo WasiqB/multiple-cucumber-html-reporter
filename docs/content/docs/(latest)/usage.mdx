@@ -22,26 +22,26 @@ Support for generating report programmatically will be deprecated and removed in
 
 </Callout>
 
+The package is ESM and requires Node.js 22 or newer. The public function is the async named export `generate`. These types are exported from the same entry: `Options`, `Metadata`, `CustomData`, `LoggingOptions`, `LogLevel`, and `SupportedLanguage`.
+
 ### Basic Usage
 
-To generate a report, use the following code structure:
+```typescript
+import { generate } from 'multiple-cucumber-html-reporter';
 
-```javascript
-const report = require("multiple-cucumber-html-reporter");
-
-report.generate({
-  jsonDir: "./path-to-your-json-output/",
-  reportPath: "./path-where-the-report-needs-to-be/",
+await generate({
+  jsonDir: './path-to-your-json-output/',
+  reportPath: './path-where-the-report-needs-to-be/',
   metadata: {
     browser: {
-      name: "chrome",
-      version: "60",
+      name: 'chrome',
+      version: '60',
     },
-    device: "Local test machine",
+    device: 'Local test machine',
     executionPlatform: 'local',
     platform: {
-      name: "ubuntu",
-      version: "16.04",
+      name: 'ubuntu',
+      version: '16.04',
     },
   },
   customData: {
@@ -55,6 +55,16 @@ report.generate({
 });
 ```
 
+`require('multiple-cucumber-html-reporter')` does not load this package. Use `import` from an ES module, or a dynamic `import()`.
+
+### Cucumber Messages
+
+Leave `useCucumberMessages` unset (or `false`) to read legacy Cucumber JSON. Set it to `true`, or pass `mchr --messages` / `mchr -m`, to read Cucumber Messages NDJSON. Both `.ndjson` files and Messages streams saved with a `.json` name are accepted. Files are read line by line.
+
+Messages durations are nanoseconds. `testCaseStarted` and `testCaseFinished` become scenario `start_timestamp` and `end_timestamp`, which is what the report uses for start and end clocks. Attachments use `mediaType` and `fileName`. Doc strings are copied onto the step.
+
+The Messages reader does not currently copy feature or scenario tags, scenario descriptions, or data tables. Those still come through on the legacy JSON path. Executed background steps are included, but as ordinary scenario steps rather than as a separate Background element. Tag filters and tag charts stay empty for a Messages-only run.
+
 ### Integration with Cucumber Versions
 
 The way you execute the report depends on which version of CucumberJS you are using:
@@ -63,11 +73,11 @@ The way you execute the report depends on which version of CucumberJS you are us
 
 You can integrate the reporter directly into your `AfterFeatures` hook:
 
-```javascript
-const report = require("multiple-cucumber-html-reporter");
+```typescript
+import { generate } from 'multiple-cucumber-html-reporter';
 
-// Add this into your AfterFeatures-hook
-report.generate({
+// Add this into your AfterFeatures hook
+await generate({
   // ... configuration ...
 });
 ```
@@ -93,6 +103,8 @@ Update your `package.json` scripts:
   }
 }
 ```
+
+`generate-report.js` must be an ES module (`import { generate } from 'multiple-cucumber-html-reporter'`) unless the file itself is loaded by a bundler that rewrites `import`. The [CLI](/docs/cli) avoids that script.
 
 <Callout title="Important" type="info">
 When generating JSON files with Cucumber, ensure each file has a **UNIQUE** name (e.g., use a timestamp). If you don't, Cucumber may overwrite your results.
