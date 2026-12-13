@@ -56,8 +56,7 @@
       <img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/WasiqB/multiple-cucumber-html-reporter?style=for-the-badge&logo=securityscorecard&label=OSSF%20Scorecard">
     </a>
     <a href="https://www.bestpractices.dev/projects/17547">
-      <img alt="OpenSSF Best Practices" src="https://img.shields.io/cii/summary/17547?style=for-the-badge&logo=SecurityScorecard&label=CII%20Best%20Practices
-      ">
+      <img alt="OpenSSF Best Practices" src="https://img.shields.io/cii/level/17547?style=for-the-badge&logo=SecurityScorecard&label=CII%20Best%20Practices">
     </a>
   </p>
 </div>
