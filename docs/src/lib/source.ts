@@ -1,7 +1,19 @@
-import { docs } from 'collections/server';
 import { type InferPageType, llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'fumadocs-mdx/macro';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema,
+    lastModified: true,
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
 
 export const source = loader({
   baseUrl: docsRoute,

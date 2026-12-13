@@ -419,7 +419,6 @@ export function formatConfigFile(
         mimeType: 'application/typescript',
       };
     }
-    case 'json':
     default: {
       return {
         fileName: '.multiple-cucumber-html-reporter.json',

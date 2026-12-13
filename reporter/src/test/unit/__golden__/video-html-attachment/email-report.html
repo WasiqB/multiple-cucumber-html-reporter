@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Multiple Cucumber HTML Reporter
+      -
+      Executive Summary
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"
+    >
+    <style>/* inlined stylesheet: 43173 chars, sha256 3c4ab795a4dc2a9c */</style>
+    <style>
+      /* ── Email Report: Force Light Mode ── */
+      :root {
+        color-scheme: light only;
+        --background: #f8fafc;
+        --foreground: #1e293b;
+        --card: #ffffff;
+        --card-foreground: #1e293b;
+        --border: #e2e8f0;
+        --muted: #f1f5f9;
+        --muted-foreground: #64748b;
+        --secondary: #f1f5f9;
+        --secondary-foreground: #475569;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+      }
+      .dark,
+      :is(.dark *) {
+        --background: #f8fafc !important;
+        --foreground: #1e293b !important;
+        --card: #ffffff !important;
+        --card-foreground: #1e293b !important;
+        --border: #e2e8f0 !important;
+        --muted: #f1f5f9 !important;
+        --muted-foreground: #64748b !important;
+        --secondary: #f1f5f9 !important;
+        --secondary-foreground: #475569 !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #f8fafc;
+          --foreground: #1e293b;
+          --card: #ffffff;
+          --card-foreground: #1e293b;
+          --border: #e2e8f0;
+          --muted: #f1f5f9;
+          --muted-foreground: #64748b;
+          --secondary: #f1f5f9;
+          --secondary-foreground: #475569;
+        }
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--background, #f8fafc);
+        color: var(--foreground, #1e293b);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .email-container {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 960px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 24px 16px 8px;
+      }
+      .email-header {
+        background-color: var(--background, #f8fafc);
+        border: 1px solid var(--border, #e2e8f0);
+        border-bottom: none;
+        border-radius: 12px 12px 0 0;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 0;
+      }
+      .email-header-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .email-header-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background-color: var(--primary, #2563eb);
+        color: var(--primary-foreground, #ffffff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+      }
+      .email-header-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .email-header-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--foreground, #1e293b);
+        margin: 0;
+        line-height: 1.2;
+      }
+      .email-header-subtitle {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted-foreground, #64748b);
+        margin: 2px 0 0 0;
+        opacity: 0.8;
+      }
+      .email-card {
+        background-color: var(--card, #ffffff);
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: 12px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .email-card-header {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border, #e2e8f0);
+        background-color: var(--card, #ffffff);
+      }
+      .email-card-body {
+        padding: 20px;
+      }
+      .email-card-section-title {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--foreground, #1e293b);
+      }
+      .meta-bar {
+        background-color: var(--muted, #f1f5f9);
+        border: 1px solid var(--border, #e2e8f0);
+        border-top: none;
+        border-radius: 0 0 12px 12px;
+        padding: 12px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 28px;
+        margin-bottom: 24px;
+      }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+      }
+      .meta-label {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted-foreground, #64748b);
+        margin-bottom: 1px;
+      }
+      .meta-value {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--foreground, #1e293b);
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        line-height: 1.4;
+      }
+      .badge-passed {
+        background-color: rgba(34, 197, 94, 0.12);
+        color: #16a34a;
+        border: 1px solid rgba(34, 197, 94, 0.25);
+      }
+      .badge-failed {
+        background-color: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+        border: 1px solid rgba(239, 68, 68, 0.25);
+      }
+      .badge-ambiguous {
+        background-color: rgba(249, 115, 22, 0.12);
+        color: #ea580c;
+        border: 1px solid rgba(249, 115, 22, 0.25);
+      }
+      .badge-undefined {
+        background-color: rgba(234, 179, 8, 0.12);
+        color: #ca8a04;
+        border: 1px solid rgba(234, 179, 8, 0.25);
+      }
+      .badge-pending {
+        background-color: rgba(168, 85, 247, 0.12);
+        color: #9333ea;
+        border: 1px solid rgba(168, 85, 247, 0.25);
+      }
+      .badge-skipped {
+        background-color: rgba(14, 165, 233, 0.12);
+        color: #0284c7;
+        border: 1px solid rgba(14, 165, 233, 0.25);
+      }
+      .metric-box {
+        border-radius: 10px;
+        padding: 14px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .metric-box-total {
+        background-color: var(--muted, #f1f5f9);
+      }
+      .progress-bar-container {
+        display: flex;
+        height: 8px;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 9999px;
+        background-color: var(--secondary, #f1f5f9);
+      }
+      .progress-fill-passed {
+        background-color: #22c55e;
+      }
+      .progress-fill-failed {
+        background-color: #ef4444;
+      }
+      .progress-fill-ambiguous {
+        background-color: #f97316;
+      }
+      .progress-fill-undefined {
+        background-color: #eab308;
+      }
+      .progress-fill-pending {
+        background-color: #a855f7;
+      }
+      .progress-fill-skipped {
+        background-color: #0ea5e9;
+      }
+      .tag-chip {
+        display: inline-block;
+        border-radius: 9999px;
+        background-color: var(--secondary, #f1f5f9);
+        padding: 2px 8px;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--secondary-foreground, #475569);
+        margin: 1px 2px;
+      }
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+      }
+      table.data-table th {
+        background-color: var(--muted, #f1f5f9);
+        color: var(--muted-foreground, #64748b);
+        text-transform: uppercase;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border, #e2e8f0);
+      }
+      table.data-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border, #e2e8f0);
+        vertical-align: middle;
+      }
+      table.data-table tr:last-child td {
+        border-bottom: none;
+      }
+      .env-icons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted-foreground, #64748b);
+      }
+      .env-icons i {
+        font-size: 14px;
+        line-height: 1;
+      }
+      .email-footer {
+        border-top: 1px solid var(--border, #e2e8f0);
+        background-color: var(--background, #f8fafc);
+        padding: 16px 20px;
+        margin-top: 8px;
+        text-align: center;
+      }
+      .email-footer p {
+        margin: 0 0 6px 0;
+        font-size: 11px;
+        color: var(--muted-foreground, #64748b);
+      }
+      .email-footer p:last-child {
+        margin-bottom: 0;
+      }
+      .email-footer a {
+        color: var(--primary, #2563eb);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .email-footer a:hover {
+        text-decoration: underline;
+      }
+      .email-footer .sep {
+        margin: 0 6px;
+        color: rgba(100, 116, 139, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <!-- Header (mirrors main report header) -->
+      <div class="email-header">
+        <div class="email-header-logo">
+          <div class="email-header-icon">
+
+              <i class="fa-solid fa-vial-circle-check"></i>
+
+          </div>
+          <div>
+            <h1 class="email-header-title">
+              Multiple Cucumber HTML Reporter
+            </h1>
+            <p class="email-header-subtitle">
+              Multiple Cucumber HTML Reporter
+
+                &bull; 2024/03/15
+
+            </p>
+          </div>
+        </div>
+        <div>
+          <span class="status-pill badge-passed">
+
+              <i class="fa-solid fa-circle-check"></i> PASSED
+
+          </span>
+        </div>
+      </div>
+
+      <!-- Execution Context Metadata Bar -->
+      <div class="meta-bar">
+
+        <div class="meta-item">
+          <span class="meta-label">Execution Date</span>
+          <span class="meta-value" style="font-family:ui-monospace,monospace;font-size:11px;">2024/03/15 10:20:30</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Total Duration</span>
+          <span class="meta-value" style="font-family:ui-monospace,monospace;font-size:11px;">1ms</span>
+        </div>
+      </div>
+
+      <!-- High-Level KPI Summary Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px;">
+        <!-- Features KPI Card -->
+        <div class="email-card" style="margin-bottom:0;">
+          <div class="email-card-header" style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="email-card-section-title">Features Summary</span>
+            <span style="font-size:14px;font-weight:700;color:#16a34a;">100.00% Pass</span>
+          </div>
+          <div class="email-card-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+              <div class="metric-box metric-box-total">
+                <span style="font-size:24px;font-weight:800;line-height:1;">1</span>
+                <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted-foreground,#64748b);margin-top:4px;">Total</span>
+              </div>
+              <div class="metric-box badge-passed">
+                <span style="font-size:24px;font-weight:800;line-height:1;">1</span>
+                <span style="font-size:10px;font-weight:700;text-transform:uppercase;margin-top:4px;">Passed</span>
+              </div>
+              <div class="metric-box badge-failed">
+                <span style="font-size:24px;font-weight:800;line-height:1;">0</span>
+                <span style="font-size:10px;font-weight:700;text-transform:uppercase;margin-top:4px;">Failed</span>
+              </div>
+            </div>
+            <div class="progress-bar-container" style="margin-top:16px;">
+
+                <div class="progress-fill-passed" style="width:100.00%;"></div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenarios KPI Card -->
+        <div class="email-card" style="margin-bottom:0;">
+          <div class="email-card-header" style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="email-card-section-title">Scenarios Summary</span>
+            <span style="font-size:14px;font-weight:700;color:#16a34a;">100.00% Pass</span>
+          </div>
+          <div class="email-card-body">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;">
+              <div class="metric-box metric-box-total">
+                <span style="font-size:24px;font-weight:800;line-height:1;">1</span>
+                <span style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--muted-foreground,#64748b);margin-top:4px;">Total</span>
+              </div>
+              <div class="metric-box badge-passed">
+                <span style="font-size:24px;font-weight:800;line-height:1;">1</span>
+                <span style="font-size:9px;font-weight:700;text-transform:uppercase;margin-top:4px;">Passed</span>
+              </div>
+              <div class="metric-box badge-failed">
+                <span style="font-size:24px;font-weight:800;line-height:1;">0</span>
+                <span style="font-size:9px;font-weight:700;text-transform:uppercase;margin-top:4px;">Failed</span>
+              </div>
+              <div class="metric-box badge-skipped">
+
+                <span style="font-size:24px;font-weight:800;line-height:1;">0</span>
+                <span style="font-size:9px;font-weight:700;text-transform:uppercase;margin-top:4px;">Other</span>
+              </div>
+            </div>
+            <div class="progress-bar-container" style="margin-top:16px;">
+
+                <div class="progress-fill-passed" style="width:100.00%;"></div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features & Scenarios Stats Table -->
+      <div class="email-card">
+        <div class="email-card-header" style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 class="email-card-section-title">
+            <i class="fa-solid fa-list-check" style="margin-right:6px;color:var(--primary,#2563eb);"></i>
+            Features &amp; Scenario Statistics
+            (1)
+          </h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="min-width:180px;">Feature</th>
+                <th>Environment</th>
+                <th style="text-align:center;">Total</th>
+                <th style="text-align:center;">Passed</th>
+                <th style="text-align:center;">Failed</th>
+                <th style="text-align:center;">Other</th>
+                <th style="min-width:150px;">Progress</th>
+                <th style="text-align:right;min-width:90px;">
+                  Duration
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                  <td>
+                    <div style="font-weight:600;color:var(--foreground,#1e293b);">Video html attachment sniffing</div>
+
+                  </td>
+                  <td>
+
+                    <div class="env-icons">
+                      <span title="golden-host">
+                        <i
+                          class="fa-solid fa-desktop"
+                        ></i>
+                      </span>
+
+                        <span title="GoldenOS 1.0.0-golden">
+                          <i
+                            class="fa-solid fa-laptop-code"
+                          ></i>
+                        </span>
+
+                        <span title="not known not known">
+                          <i
+                            class="fa-solid fa-globe"
+                          ></i>
+                        </span>
+
+                        <span title="Local machine"
+                          ><i class="fa-solid fa-computer"></i
+                        ></span>
+
+                    </div>
+                  </td>
+                  <td style="text-align:center;font-weight:600;">1</td>
+                  <td style="text-align:center;color:#16a34a;font-weight:700;">1</td>
+                  <td style="text-align:center;color:#dc2626;font-weight:700;">0</td>
+                  <td style="text-align:center;color:#ca8a04;font-weight:600;">
+                    0
+                  </td>
+                  <td>
+                    <div class="progress-bar-container">
+
+                        <div
+                          class="progress-fill-passed"
+                          style="width:100.00%;"
+                        ></div>
+
+                    </div>
+                    <div style="font-size:10px;font-weight:700;color:var(--muted-foreground,#64748b);margin-top:3px;text-align:right;">
+                      100.00%
+                    </div>
+                  </td>
+                  <td style="text-align:right;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted-foreground,#64748b);white-space:nowrap;">
+
+                    1ms
+                  </td>
+                </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top 5 Slowest Scenarios -->
+
+        <div class="email-card">
+          <div class="email-card-header">
+            <h2 class="email-card-section-title">
+              <i class="fa-solid fa-stopwatch" style="margin-right:6px;color:#f97316;"></i>
+              Top 5 Slowest Scenarios
+            </h2>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:40px;text-align:center;">#</th>
+                  <th>Scenario</th>
+                  <th>Feature</th>
+                  <th style="text-align:center;width:120px;">Status</th>
+                  <th style="text-align:right;width:120px;">Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                  <tr>
+                    <td style="text-align:center;font-weight:700;color:var(--muted-foreground,#64748b);">
+                      1
+                    </td>
+                    <td>
+                      <div style="font-weight:600;color:var(--foreground,#1e293b);">A recorded scenario</div>
+                    </td>
+                    <td style="color:var(--muted-foreground,#64748b);font-size:12px;">Video html attachment sniffing</td>
+                    <td style="text-align:center;">
+                      <span class="status-pill badge-passed"
+                          ><i class="fa-solid fa-circle-check"></i> Passed</span>
+
+                    </td>
+                    <td style="text-align:right;font-family:ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--foreground,#1e293b);white-space:nowrap;">
+                      1ms
+                    </td>
+                  </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      <!-- Footer (mirrors main report footer) -->
+      <div class="email-footer">
+
+          <p>
+            Generated by
+            <a href="https://www.multiple-cucumber-html-reporter.com/" target="_blank"
+              >Multiple Cucumber HTML Reporter</a
+            >
+          </p>
+          <p>
+            Built with ❤️ by
+            <a href="https://wasiqbhamla.com/" target="_blank">Wasiq Bhamla</a>
+            <span class="sep">•</span>
+            <a
+              href="https://github.com/WasiqB"
+              target="_blank"
+              style="color:var(--muted-foreground,#64748b);font-weight:400;"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <span class="sep">•</span>
+            <a
+              href="https://x.com/WasiqBhamla"
+              target="_blank"
+              style="color:var(--muted-foreground,#64748b);font-weight:400;"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <span class="sep">•</span>
+            <a
+              href="https://www.linkedin.com/in/wasiqbhamla/"
+              target="_blank"
+              style="color:var(--muted-foreground,#64748b);font-weight:400;"
+              ><i class="fa-brands fa-linkedin"></i
+            ></a>
+          </p>
+
+      </div>
+    </div>
+  </body>
+</html>

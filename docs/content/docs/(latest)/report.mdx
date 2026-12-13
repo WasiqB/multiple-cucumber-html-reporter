@@ -1,5 +1,5 @@
 ---
-title: The report
+title: Generated Report
 description: What the generated HTML report contains, how time is shown, and how to read the dashboard, feature, and email pages.
 icon: LayoutDashboard
 ---
@@ -113,11 +113,11 @@ Reporter logs go to the console. The default level is `silent`, so a successful 
 
 Levels, from quietest to loudest: `silent`, `error`, `warn`, `info`, `debug`, `trace`. A line looks like:
 
-```text
+```bash
 2026-12-13T07:00:00.000Z INFO  [multiple-cucumber-html-reporter] Report generated successfully. report="/abs/path/index.html"
 ```
 
-`logging: false`, `logging: { enabled: false }`, and the deprecated `disableLog: true` are silent. `disableLog` wins over `logging`. An unrecognised level string is treated as `info`. On the CLI, `--log-level` / `-l` overrides `--silent` when both are passed, because the level flag is applied second.
+`logging: false`, `logging: { enabled: false }`, and the deprecated `disableLog: true` are silent. `disableLog` wins over `logging`. An unrecognized level string is treated as `info`. On the CLI, `--log-level` / `-l` overrides `--silent` when both are passed, because the level flag is applied second.
 
 `generate()` throws before writing a report when:
 

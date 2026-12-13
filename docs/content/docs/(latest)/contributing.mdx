@@ -138,6 +138,32 @@ pnpm test
 pnpm unit.test.coverage
 ```
 
+### HTML golden-snapshot tests
+
+The unit suite includes contract tests (`src/test/unit/html-snapshot.spec.ts`) that render reports from the fixtures in `src/test/unit/data/` with several option sets and compare the generated `index.html`, every feature page and `email-report.html` with committed golden files in `src/test/unit/__golden__/<case>/`. Any change to the generated HTML makes the unit tests (and CI) fail until the golden files are updated.
+
+Before comparing, the test pins or normalizes the values that change between runs and machines:
+
+- The current date and time, the time zone (UTC), the user name, host name, OS, architecture and Node.js version are pinned while the test runs.
+- Random UUIDs in feature ids, file names and media file names become `uuid-1`, `uuid-2`, … in order of first appearance.
+- The package version becomes `0.0.0-golden`, so releases don't touch the golden files.
+- Inlined base64 attachments and the inlined minified stylesheet are replaced with their length and a SHA-256 hash, so a change still fails the test without bloating the files.
+- Line endings are normalized to LF and trailing whitespace is trimmed.
+
+If you change a template, a stylesheet or anything else that affects the rendered HTML on purpose, regenerate the golden files from the `reporter` folder:
+
+```bash
+pnpm test:update-golden
+```
+
+Then review the changes under `src/test/unit/__golden__/` with `git diff` and commit them together with your change. Normal test runs never write golden files, and a missing golden file fails the test.
+
+<Callout type='warning' title='Review golden diffs'>
+Golden file changes are part of the review. Reviewers should check that every changed golden file is explained by the PR, since an unexpected change there is exactly what these tests exist to catch.
+</Callout>
+
+To add a case, add an entry to `CASES` in `html-snapshot.spec.ts` (a fixture folder plus report options), run `pnpm test:update-golden`, and commit the new folder under `__golden__`.
+
 ## Updating GitHub Workflows [step]
 
 Update files under `.github/workflows/` only when:
