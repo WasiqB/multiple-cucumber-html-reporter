@@ -79,12 +79,39 @@ export function normalizeHtml(html: string, context: NormalizeContext): string {
   const version = new RegExp(`(?<![\\d.])${escapeRegExp(context.packageVersion)}(?![\\d.])`, 'g');
   text = text.replace(version, '0.0.0-golden');
 
-  return `${text
-    .split('\n')
-    .map((line) => line.trimEnd())
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim()}\n`;
+  // Whitespace-only lines are template indentation left behind by omitted
+  // conditional blocks. Blank them, but keep trailing whitespace on lines that
+  // have content, because whitespace-preserving regions render it.
+  const normalizedLines = text.split('\n').map((line) => (line.trim() === '' ? '' : line));
+
+  // Collapse runs of blank lines, except inside elements that preserve
+  // whitespace (<pre>, <textarea>, and whitespace-pre* classes), where blank
+  // lines are part of the rendered content.
+  const out: string[] = [];
+  const preservedStack: string[] = [];
+  const tagPattern = /<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g;
+  for (const line of normalizedLines) {
+    if (line === '' && preservedStack.length === 0 && out.length > 0 && out[out.length - 1] === '') {
+      continue;
+    }
+    out.push(line);
+    for (const match of line.matchAll(tagPattern)) {
+      const [, closing, rawName, attrs] = match;
+      const tag = rawName.toLowerCase();
+      if (closing) {
+        if (preservedStack[preservedStack.length - 1] === tag) {
+          preservedStack.pop();
+        }
+      } else if (
+        !attrs.trimEnd().endsWith('/') &&
+        (tag === 'pre' || tag === 'textarea' || /(?:^|\s)whitespace-pre(?:-wrap|-line)?(?:\s|$)/.test(attrs))
+      ) {
+        preservedStack.push(tag);
+      }
+    }
+  }
+
+  return `${out.join('\n').trim()}\n`;
 }
 
 /**

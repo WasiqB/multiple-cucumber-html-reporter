@@ -417,7 +417,16 @@ async function generateReport(options: Options) {
     /* istanbul ignore if */
     const reportIndex = join(reportPath, INDEX_HTML);
     logger.info('Opening report in browser.', { report: reportIndex });
-    await open(reportIndex);
+    try {
+      await open(reportIndex);
+    } catch (error) {
+      // The report files are already written, so a browser launch failure
+      // (for example no opener on a headless machine) must not fail generation.
+      logger.warn('Report generated, but it could not be opened in a browser.', {
+        report: reportIndex,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
   }
 
   function _parseFeatures(suite: Suite) {
