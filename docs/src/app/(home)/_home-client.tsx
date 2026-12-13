@@ -116,6 +116,8 @@ durationAggregation: 'wallClock'
 displayChartPercentages: true
 durationInMS: false
 displayDuration: true
+humanReadableDuration: true
+language: 'es'
 pageTitle: 'My Playwright Typescript Sample'
 reportName: 'Cucumber JS Report'
 metadata:

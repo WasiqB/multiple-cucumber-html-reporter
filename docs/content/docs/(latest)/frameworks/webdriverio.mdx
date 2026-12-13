@@ -301,6 +301,7 @@ displayDuration: true
 humanReadableDuration: true
 displayReportTime: true
 durationInMS: true
+brandLogo: '../../docs/public/images/logo.png'
 durationAggregation: sum
 pageTitle: 'My WDIO Typescript Sample'
 reportName: 'WDIO Cucumber JS Report'
@@ -327,35 +328,36 @@ The `${MESSAGES:'json'}` syntax dynamically switches the input directory:
 Configure your test scripts in `package.json`:
 
 ```json
-// package.json
 {
   "scripts": {
     "test:formatter": "wdio run ./wdio-cc-formatter.conf.ts",
     "test:reporter": "wdio run ./wdio-cc-reporter.conf.ts",
-    "report": "mchr"
+    "test:browserstack": "wdio run ./wdio-browserstack.conf.ts"
   }
 }
 ```
 
-Run tests and invoke the `mchr` CLI:
+`test:browserstack` is the example's BrowserStack config. It expects `BS_USER` and `BS_KEY`, and sets `executionPlatform: 'browserstack'` in `cjson:metadata`.
+
+Run the tests, then `mchr` from `examples/wdio` (in this repository, `pnpm mchr`):
 
 <Tabs groupId='report-type' items={['Formatter (JSON)', 'Formatter (Messages NDJSON)', 'Reporter (JSON)']}>
   <Tab value="Formatter (JSON)">
   ```bash
   pnpm test:formatter
-  pnpm report
+  pnpm mchr
   ```
   </Tab>
   <Tab value="Formatter (Messages NDJSON)">
   ```bash
   MESSAGES=messages pnpm test:formatter
-  MESSAGES=messages pnpm report -m
+  MESSAGES=messages pnpm mchr -m
   ```
   </Tab>
   <Tab value="Reporter (JSON)">
   ```bash
   pnpm test:reporter
-  pnpm report
+  pnpm mchr
   ```
   </Tab>
 </Tabs>
@@ -383,5 +385,5 @@ export const config: WebdriverIO.Config = {
 
 We advise against this approach because:
 - **Separation of Concerns**: Test execution failure shouldn't prevent report generation, nor should report compilation issues interfere with test exit codes.
-- **Config Reusability**: Storing your reporting setup in `.multiple-cucumber-html-reporter.yml` allows running `mchr` locally, in CI pipelines, and via CLI flags (`-m`, `--override`) without editing TypeScript files.
-- **Support for Cucumber Messages**: The `mchr` CLI seamlessly supports NDJSON (`-m`) format, whereas invoking `generate()` directly requires manual message parsing setup.
+- **Config Reusability**: Storing your reporting setup in `.multiple-cucumber-html-reporter.yml` lets you run `mchr` locally and in CI, and override that file with CLI flags such as `-m`, `--email`, and `--language`, without editing TypeScript.
+- **Cucumber Messages**: `mchr -m` and `generate({ useCucumberMessages: true })` read the same NDJSON. The CLI flag is the shorter of the two.

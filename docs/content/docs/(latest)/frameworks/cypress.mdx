@@ -59,16 +59,17 @@ async function setupNodeEvents(
 
 export default defineConfig({
   e2e: {
-    specPattern: 'cypress/e2e/**/*.feature',
+    specPattern: 'src/features/*.feature',
     setupNodeEvents,  // [!code highlight]
     defaultCommandTimeout: 60000,
     pageLoadTimeout: 60000,
     video: false,
     experimentalInteractiveRunEvents: true,
-    downloadsFolder: './cypress/.run/downloads',
-    fixturesFolder: './cypress/.run/fixtures',
-    screenshotsFolder: './cypress/.run/screenshots',
-    videosFolder: './cypress/.run/videos',
+    supportFile: 'src/support/e2e.ts',
+    downloadsFolder: 'src/.run/downloads',
+    fixturesFolder: 'src/.run/fixtures',
+    screenshotsFolder: 'src/.run/screenshots',
+    videosFolder: 'src/.run/videos',
   },
 });
 ```
@@ -78,20 +79,16 @@ export default defineConfig({
 Add the following configuration to your `.cypress-cucumber-preprocessorrc.json` file to generate the Cucumber JSON report files.
 
 ```json
-// .cypress-cucumber-preprocessorrc.json
 {
   "json": {
-    "enabled": true,  // [!code highlight]
-    "output": "reports/json/cucumber-report.json"  // [!code highlight]
+    "enabled": true,
+    "output": "reports/json/cucumber-report.json"
   },
   "messages": {
-    "enabled": true,  // [!code highlight]
-    "output": "reports/messages/cucumber-report.ndjson"  // [!code highlight]
+    "enabled": true,
+    "output": "reports/messages/cucumber-report.ndjson"
   },
-  "stepDefinitions": [
-    "cypress/e2e/[filepath].step.{js,ts}",
-    "cypress/e2e/[filepath]/*.step.{js,ts}"
-  ]
+  "stepDefinitions": ["src/steps/*.steps.{js,ts}"]
 }
 ```
 
@@ -107,7 +104,7 @@ const reportFolder = process.env.MESSAGES ?? 'json';
 
 const config: Options = {
   jsonDir: `./reports/${reportFolder}/`, // [!code highlight]
-  reportPath: './html-report/',
+  reportPath: './reports/html-report/',
   openReportInBrowser: true,
   useCDN: true,
   emailReport: true,
@@ -121,10 +118,12 @@ const config: Options = {
     environment: 'production',
     ciPipeline: 'GitHub Actions',
   },
+  language: 'ar',
   pageTitle: 'Cypress Sample',
   reportName: 'Cypress Sample',
   displayDuration: true,
   displayReportTime: true,
+  durationInMS: true,
 };
 
 export default config;
@@ -254,21 +253,20 @@ executeCrossBrowserTests().catch(console.error);
 ### Configure the scripts in `package.json` [step]
 
 ```json
-// package.json
 {
   "scripts": {
-    "clean": "rm -rf dist .run",
+    "clean": "rm -rf dist reports",
     "build": "pnpm clean && tsc",
     "test": "pnpm build && tsx cypress-runner.ts",
-    "report": "mchr --silent"
-  },
+    "report": "mchr"
+  }
 }
 ```
 
-- `pnpm clean` - Remove the `dist` and `.run` folders
-- `pnpm build` - Compiles the TypeScript code for `cucumber-html-report.ts`
-- `pnpm test` - Run the tests in the browser
-- `pnpm report` - Generate the HTML report
+- `pnpm clean` removes `dist` and `reports`
+- `pnpm build` compiles the example TypeScript
+- `pnpm test` runs Cypress for Chrome and Firefox through `cypress-runner.ts`
+- `pnpm report` runs `mchr`. Extra arguments are forwarded, so `pnpm report -m` is `mchr -m`
 
 ### Install the dependencies [step]
 
@@ -298,9 +296,7 @@ Once the test execution is done, generate the HTML report using the CLI:
   </Tab>
   <Tab value="Cucumber Messages (NDJSON)">
   ```shell
-  MESSAGES=messages pnpm report --messages
-  # or shorthand:
-  MESSAGES=messages mchr -m
+  MESSAGES=messages pnpm report -m
   ```
   </Tab>
 </Tabs>

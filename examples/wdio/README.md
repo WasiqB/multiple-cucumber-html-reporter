@@ -18,6 +18,7 @@ examples/wdio/
 ├── wdio-shared.conf.ts     # Shared WDIO config (base)
 ├── wdio-cc-formatter.conf.ts   # Cucumber in-built formatter (JSON + Messages NDJSON)
 ├── wdio-cc-reporter.conf.ts    # @wdio/cucumberjs-json-reporter (JSON only)
+├── wdio-browserstack.conf.ts   # BrowserStack capabilities (BS_USER / BS_KEY)
 ├── .multiple-cucumber-html-reporter.yml  # mchr CLI config
 └── package.json
 ```
@@ -55,6 +56,7 @@ displayDuration: true
 humanReadableDuration: true
 displayReportTime: true
 durationInMS: true
+brandLogo: '../../docs/public/images/logo.png'
 durationAggregation: sum
 pageTitle: 'My WDIO Typescript Sample'
 reportName: 'WDIO Cucumber JS Report'
