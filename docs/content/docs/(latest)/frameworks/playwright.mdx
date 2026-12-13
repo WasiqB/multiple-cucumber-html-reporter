@@ -44,14 +44,13 @@ You can configure Cucumber to emit legacy JSON, Cucumber Messages NDJSON, or bot
 This script will be executed before executing the Cucumber tests to clean up the previous test results and prepare the folders for the new test results.
 
 ```typescript
-// prepare-run.ts
+// src/utils/prepare-run.ts
 import { mkdir, rm } from 'node:fs/promises';
 
 await rm('reports', { recursive: true, force: true });
 await rm('test-results', { recursive: true, force: true });
 
-await mkdir('reports/json', { recursive: true });
-await mkdir('reports/messages', { recursive: true });
+await mkdir('reports', { recursive: true });
 await mkdir('test-results/screenshots', { recursive: true });
 await mkdir('test-results/trace', { recursive: true });
 ```
@@ -72,6 +71,9 @@ durationAggregation: 'wallClock'
 displayChartPercentages: true
 durationInMS: false
 displayDuration: true
+humanReadableDuration: true
+emailReport: true
+language: 'es'
 pageTitle: 'My Playwright Typescript Sample'
 reportName: 'Cucumber JS Report'
 metadata:
@@ -94,22 +96,21 @@ customData:
 
 ### Configure the scripts in `package.json` [step]
 
-Following scripts are configured in `package.json` to execute `prepare-run.ts` script before running tests and `generate-report.ts` script after running tests.
+`package.json` runs `prepare-run.ts` before the tests. Report generation is a separate `mchr` script. There is no `generate-report.ts` in the example.
 
 ```json
-// package.json
 {
   "scripts": {
     "pretest": "tsx src/utils/prepare-run.ts",
     "test": "node --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber-js",
-    "report": "mchr --silent"
-  },
+    "report": "mchr"
+  }
 }
 ```
 
-- `pnpm pretest` - Prepare the test environment and folders for the new test results.
-- `pnpm test` - Run the tests in the browser and open the report in default browser if configured.
-- `pnpm report` - Generate HTML reports by using the Cucumber generated JSON reports.
+- `pnpm pretest` prepares `reports/` and `test-results/`
+- `pnpm test` runs Cucumber. `pretest` runs automatically before `pnpm test`
+- `pnpm report` runs `mchr`. With `openReportInBrowser: true` in the YAML config, that command opens the report
 
 ### Install the dependencies [step]
 
@@ -141,9 +142,7 @@ Execute the following command to generate the report:
   </Tab>
   <Tab value="Cucumber Messages (NDJSON)">
   ```shell
-  MESSAGES=messages pnpm report --messages
-  # or shorthand:
-  MESSAGES=messages mchr -m
+  MESSAGES=messages pnpm report -m
   ```
   </Tab>
 </Tabs>

@@ -10,8 +10,8 @@ Starting from **v4.2.0**, the Multiple Cucumber HTML Reporter introduces a dedic
 
 | | v4.1.0 and earlier | v4.2.0 and later |
 |---|---|---|
-| **How to generate** | Create a dedicated Node.js script and call `report.generate(options)` | Run `mchr` CLI command with a config file |
-| **Configuration** | Passed directly as options to `report.generate()` | Stored in a config file (JSON, YAML, JS, or TS) |
+| **How to generate** | Create a dedicated Node.js script and call `generate(options)` | Run `mchr` CLI command with a config file |
+| **Configuration** | Passed directly as options to `generate()` | Stored in a config file (JSON, YAML, JS, or TS) |
 | **Script required** | Yes | No |
 | **CI/CD usage** | Run the script with `node ./generate-report.js` | Run `mchr` directly |
 
@@ -22,15 +22,15 @@ Starting from **v4.2.0**, the Multiple Cucumber HTML Reporter introduces a dedic
 In the older approach, you had to:
 
 1. Install the package locally as a dev dependency.
-2. Create a dedicated script (e.g., `generate-report.js`) that called `report.generate()`.
+2. Create a dedicated script (e.g., `generate-report.js`) that called `generate()`.
 3. Add the script to your `package.json` and run it after your tests.
 
 ### Example: `generate-report.js`
 
 ```javascript
-const report = require('multiple-cucumber-html-reporter');
+import { generate } from 'multiple-cucumber-html-reporter';
 
-report.generate({
+await generate({
   jsonDir: './reports/json/',
   reportPath: './html-report/',
   openReportInBrowser: true,
@@ -184,7 +184,7 @@ Replace the contents of your old `generate-report.js` with a config file in the 
       },
     };
 
-    module.exports = config;
+    export default config;
     ```
   </Tab>
 </Tabs>
@@ -220,11 +220,11 @@ You can now remove your old `generate-report.js` script and the corresponding `g
 
 1. ✅ **Uninstall** the locally installed package (if only used for report generation) and **install it globally**.
 2. ✅ **Delete** your old `generate-report.js` (or equivalent) script.
-3. ✅ **Create** a config file (`.multiple-cucumber-html-reporter.json` or preferred format) with the same options you previously passed to `report.generate()`.
+3. ✅ **Create** a config file (`.multiple-cucumber-html-reporter.json` or preferred format) with the same options you previously passed to `generate()`.
 4. ✅ **Update** your `package.json` or CI pipeline script to call `mchr` instead of `node ./generate-report.js`.
 
 <Callout title="Note" type="info">
-The programmatic API (`report.generate()`) is still supported for users who prefer it. See the [Usage](/docs/usage) page for details.
+The programmatic API (`generate()`) is still supported for users who prefer it. v4 publishes an ES module, so call `import { generate } from 'multiple-cucumber-html-reporter'`. See the [Usage](/docs/usage) page for details. The usage page also notes that this API is planned to be removed in a future release.
 </Callout>
 
 <Callout title="Important" type="warning">
