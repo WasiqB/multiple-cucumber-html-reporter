@@ -10,6 +10,10 @@ durationInMS: false
 displayDuration: true
 humanReadableDuration: true
 emailReport: true
+displayErrorBuckets: true
+errorBuckets:
+  - name: 'Application Error'
+    pattern: 'This will fail'
 language: 'es'
 pageTitle: 'My Playwright Typescript Sample'
 reportName: 'Cucumber JS Report'

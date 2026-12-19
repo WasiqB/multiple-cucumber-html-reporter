@@ -192,6 +192,34 @@ export interface Options {
    * @default 'en'
    */
   language?: SupportedLanguage;
+  /**
+   * Enable regex-based error bucketing in the dashboard and email-able report.
+   * Disabled by default so existing reports are unchanged unless explicitly opted in.
+   * @default false
+   */
+  displayErrorBuckets?: boolean;
+  /**
+   * Rules used to bucket failed and ambiguous scenarios by matching step/hook
+   * error messages against regular expressions (e.g. "Code Exception",
+   * "Environmental Error"). Only active when `displayErrorBuckets` is `true`.
+   */
+  errorBuckets?: ErrorBucketRule[];
+}
+
+export interface ErrorBucketRule {
+  /** Display name of the error bucket */
+  name: string;
+  /** Regular expression (string or RegExp) matched against the step/hook error message */
+  pattern: string | RegExp;
+  /** Optional RegExp flags when `pattern` is a string (defaults to `'i'`) */
+  flags?: string;
+}
+
+export interface ErrorBucketSummary {
+  /** Number of failed/ambiguous scenarios per bucket name */
+  counts: Record<string, number>;
+  /** Total failed/ambiguous scenarios bucketed */
+  total: number;
 }
 
 export type SupportedLanguage = 'en' | 'es' | 'fr' | 'pt' | 'ar';
@@ -378,4 +406,5 @@ export interface Suite {
     passedPercentage?: string | number;
   };
   totalTime: number;
+  errorBuckets?: ErrorBucketSummary;
 }

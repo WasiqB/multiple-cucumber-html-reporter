@@ -1,0 +1,160 @@
+---
+title: Error Bucketing
+description: Group failed and ambiguous scenarios into named categories using regular expressions on the dashboard and email-able report.
+icon: PaintBucket
+---
+
+Error bucketing lets you classify failed and ambiguous scenarios into meaningful categories — such as **Environmental Error**, **Code Exception**, or **Configuration Exception** — by matching their step or hook error messages against regular expressions.
+
+When enabled, the reporter displays:
+
+- An **Error Buckets** donut chart on the main dashboard (`index.html`).
+- An **Error Buckets** summary table with failure counts, progress bars, and share percentages in the email-able report (`email-report.html`).
+
+<Callout title="Opt-in Feature" type="info">
+  Error bucketing is disabled by default (`displayErrorBuckets: false`). You can keep your `errorBuckets` rules in your config file and toggle the feature on or off at any time without removing your rules.
+</Callout>
+
+## Quick Start
+
+Enable `displayErrorBuckets: true` and define an ordered list of `errorBuckets` rules in your configuration file or options object.
+
+<Tabs groupId='config' items={['.multiple-cucumber-html-reporter.json', '.multiple-cucumber-html-reporter.yaml', '.multiple-cucumber-html-reporter.js']} persist>
+  <Tab value=".multiple-cucumber-html-reporter.json">
+
+```json
+{
+  "jsonDir": "./reports",
+  "reportPath": "./reports/html",
+  "emailReport": true,
+  "displayErrorBuckets": true,
+  "errorBuckets": [
+    {
+      "name": "Environmental Error",
+      "pattern": "ECONNREFUSED|ETIMEDOUT|502 Bad Gateway|503 Service Unavailable"
+    },
+    {
+      "name": "Code Exception",
+      "pattern": "TypeError|ReferenceError|NullPointerException",
+      "flags": "i"
+    },
+    {
+      "name": "Configuration Exception",
+      "pattern": "Missing env|Invalid config|Unauthorized|401"
+    }
+  ]
+}
+```
+
+  </Tab>
+  <Tab value=".multiple-cucumber-html-reporter.yaml">
+
+```yaml
+jsonDir: ./reports
+reportPath: ./reports/html
+emailReport: true
+displayErrorBuckets: true
+errorBuckets:
+  - name: Environmental Error
+    pattern: "ECONNREFUSED|ETIMEDOUT|502 Bad Gateway|503 Service Unavailable"
+  - name: Code Exception
+    pattern: "TypeError|ReferenceError|NullPointerException"
+    flags: i
+  - name: Configuration Exception
+    pattern: "Missing env|Invalid config|Unauthorized|401"
+```
+
+  </Tab>
+  <Tab value=".multiple-cucumber-html-reporter.js">
+
+When using a JavaScript or TypeScript config file (or the programmatic `generate()` API), `pattern` can be either a string or a native `RegExp`:
+
+```ts
+import type { Options } from 'multiple-cucumber-html-reporter';
+
+const config: Options = {
+  jsonDir: './reports',
+  reportPath: './reports/html',
+  emailReport: true,
+  displayErrorBuckets: true,
+  errorBuckets: [
+    { name: 'Environmental Error', pattern: /ECONNREFUSED|ETIMEDOUT|503 Service Unavailable/i },
+    { name: 'Code Exception', pattern: /TypeError|ReferenceError|NullPointerException/ },
+    { name: 'Configuration Exception', pattern: 'Missing env|Invalid config', flags: 'i' },
+  ],
+};
+
+export default config;
+```
+
+  </Tab>
+</Tabs>
+
+## Rule Properties
+
+Each entry in `errorBuckets` has the following fields:
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | Yes | Display name of the bucket shown in the dashboard chart and email report table. Must be a non-empty string. |
+| `pattern` | `string \| RegExp` | Yes | Regular expression tested against each failed scenario's error message. Invalid regex syntax or an empty pattern throws an error before report generation. |
+| `flags` | `string` | No | RegExp flags used when `pattern` is a string. Defaults to `'i'` (case-insensitive). Ignored when `pattern` is already a `RegExp`. |
+
+<Callout title="Stateless Matching" type="info">
+  Global (`g`) and sticky (`y`) flags are stripped automatically when rules are compiled so repeated matches across scenarios never lose state.
+</Callout>
+
+## How Scenarios Are Classified
+
+1. **Eligible scenarios**: Only `failed` and `ambiguous` scenarios are bucketed. Passed, skipped, pending, and undefined scenarios are excluded.
+2. **Backgrounds are excluded**: Failed `Background` elements are skipped so bucket totals align with the failed and ambiguous scenario counts shown on the dashboard.
+3. **Message extraction order**: The reporter inspects failed/ambiguous `steps` first, followed by `before` hooks and `after` hooks. If an earlier failed step has an empty or whitespace-only `error_message`, the search continues to subsequent steps and hooks so an available error message is not lost.
+4. **First-match wins**: Rules are evaluated in the order you define them. Put more specific patterns before broader catch-all patterns.
+5. **Fallback bucket**: If a failed or ambiguous scenario has no error message, or its message does not match any rule, it is counted under the localized `Other` bucket (`Other` in English, `Otro` in Spanish, `Autre` in French, `Outro` in Portuguese, `أخرى` in Arabic).
+
+## Dashboard and Email Report
+
+- **Main Dashboard (`index.html`)**: Displays an interactive **Error Buckets** donut chart sorted by failure count, with the total number of bucketed failures in the center. If `displayChartPercentages: true` is set, each slice also displays its percentage. When `displayErrorBuckets` is `false` or all scenarios pass, the chart card is omitted.
+- **Email-able Report (`email-report.html`)**: Renders an email-safe **Error Buckets** table showing each bucket name, failure count, visual share bar, and percentage. No JavaScript is required, and it respects both light/dark mode and right-to-left (`ar`) layouts.
+
+## Multi-Language Support
+
+All static labels — including the **Error Buckets** heading, center total label, email table headers (**Bucket**, **Failures**, **Share**), and the unmatched fallback bucket — automatically adapt to the configured `language` (`en`, `es`, `fr`, `pt`, `ar`).
+
+## Common Pattern Recipes
+
+Here are practical starting patterns you can adapt to your stack:
+
+```json
+{
+  "displayErrorBuckets": true,
+  "errorBuckets": [
+    {
+      "name": "Network & Infrastructure",
+      "pattern": "ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|socket hang up|50[234]"
+    },
+    {
+      "name": "Element & Locator Timeout",
+      "pattern": "TimeoutError|Waiting for selector|element not interactable|NoSuchElementException|StaleElementReferenceException"
+    },
+    {
+      "name": "Authentication & Config",
+      "pattern": "401 Unauthorized|403 Forbidden|Invalid token|Missing env|Invalid config"
+    },
+    {
+      "name": "Runtime & Code Exception",
+      "pattern": "TypeError|ReferenceError|RangeError|NullPointerException|IllegalStateException"
+    },
+    {
+      "name": "Assertion Failure",
+      "pattern": "AssertionError|expect\(|Expected .* to (equal|be|contain|match)"
+    }
+  ]
+}
+```
+
+## Troubleshooting
+
+- **Chart does not appear**: Verify `displayErrorBuckets: true` is set, `errorBuckets` contains at least one rule, and at least one scenario in the run has status `failed` or `ambiguous`.
+- **Invalid regex error**: Double-escape backslashes in JSON strings (for example `"\\d+"`, not `"\d+"`). In YAML, single-quoted strings avoid double-escaping.
+- **Everything lands in `Other`**: Check your regex flags (case sensitivity) and inspect a failed scenario's exact `error_message` on its feature page to confirm the text you are matching against.

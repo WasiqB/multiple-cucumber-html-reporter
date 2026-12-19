@@ -36,6 +36,7 @@ Charts:
 - Device and OS, and browsers (stacked bars, from metadata).
 - Top 10 tags.
 - Features status trend.
+- Error buckets (donut, when `displayErrorBuckets: true` and `errorBuckets` rules are configured, and at least one scenario failed or was ambiguous). See [Error Bucketing](/docs/error-bucketing).
 
 Donut slices show counts. Set `displayChartPercentages: true` to add a percentage on each slice and in the tooltip. The centre of each donut is the total. A slice under 1% is labelled `<1%` when percentages are on.
 
@@ -103,6 +104,7 @@ The header button switches light and dark. The choice is stored in `localStorage
 - The same run fields as the dashboard card, the execution period, and the total duration.
 - Feature and scenario totals, pass percentage, and a status bar.
 - A feature table with up to three tags (further tags are shown as `+N`), environment icons, scenario counts, and start/end time when timestamps exist.
+- An Error Buckets summary table with failure counts, progress bars, and share percentages (when `displayErrorBuckets: true` and `errorBuckets` rules are configured, and failures exist).
 - The five slowest scenarios.
 
 It follows `language`, `humanReadableDuration`, `dateFormat`, `timeFormat`, and `pageFooter`. Font Awesome is loaded from jsDelivr. The rest of the styles are inlined. The file also follows the reader's `prefers-color-scheme`.

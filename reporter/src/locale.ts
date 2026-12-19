@@ -38,6 +38,8 @@ export interface LocaleDashboard {
   entries: string;
   tags: string;
   clear: string;
+  errorBuckets: string;
+  errors: string;
 }
 
 export interface LocaleFeature {
@@ -133,6 +135,10 @@ export interface LocaleEmail {
   feature: string;
   status: string;
   duration: string;
+  errorBuckets: string;
+  bucketCol: string;
+  failuresCol: string;
+  shareCol: string;
 }
 
 export interface LocaleFooter {
