@@ -58,6 +58,13 @@
       </div>
     </div>
     <div class="flex items-center gap-2 md:gap-4 shrink-0 ml-2">
+      {%- if scenario.errorBucket %}
+        <span
+          class="error-bucket-badge inline-flex items-center rounded-full border border-status-failed/20 bg-status-failed/10 px-2 py-0.5 text-[10px] font-semibold text-status-failed"
+          title="{{ locale.dashboard.errorBuckets | default: 'Error Buckets' | escape }}"
+          >{{ scenario.errorBucket | escape }}</span
+        >
+      {%- endif -%}
       {% if scenario.startTime and scenario.endTime %}
         <span class="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] md:text-xs text-muted-foreground/80">
           <i class="fa-regular fa-clock text-[9px] md:text-[10px]"></i>

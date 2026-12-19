@@ -96,7 +96,7 @@ Each entry in `errorBuckets` has the following fields:
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | Yes | Display name of the bucket shown in the dashboard chart and email report table. Must be a non-empty string. |
+| `name` | `string` | Yes | Display name of the bucket shown in the dashboard and feature charts, scenario badges, and email report stat counters. Must be a non-empty string. |
 | `pattern` | `string \| RegExp` | Yes | Regular expression tested against each failed scenario's error message. Invalid regex syntax or an empty pattern throws an error before report generation. |
 | `flags` | `string` | No | RegExp flags used when `pattern` is a string. Defaults to `'i'` (case-insensitive). Ignored when `pattern` is already a `RegExp`. |
 
@@ -114,12 +114,13 @@ Each entry in `errorBuckets` has the following fields:
 
 ## Dashboard and Email Report
 
-- **Main Dashboard (`index.html`)**: Displays an interactive **Error Buckets** donut chart sorted by failure count, with the total number of bucketed failures in the center. If `displayChartPercentages: true` is set, each slice also displays its percentage. When `displayErrorBuckets` is `false` or all scenarios pass, the chart card is omitted.
-- **Email-able Report (`email-report.html`)**: Renders an email-safe **Error Buckets** table showing each bucket name, failure count, visual share bar, and percentage. No JavaScript is required, and it respects both light/dark mode and right-to-left (`ar`) layouts.
+- **Main Dashboard (`index.html`)**: Displays an interactive **Error Buckets** donut chart sorted by failure count, with the total number of bucketed failures in the center. If `displayChartPercentages: true` is set, each slice also displays its percentage. The chart sits side by side with **Features Status Trend** on medium and larger screens, and stacks below it on small screens. When `displayErrorBuckets` is `false` or all scenarios pass, the chart card is omitted and **Features Status Trend** spans the full width.
+- **Feature pages (`features/<id>.html`)**: Each feature with bucketed failures gets its own **Error Buckets** donut chart, showing only that feature's failures, placed side by side with **Scenario Distribution**. Each failed or ambiguous scenario card also shows a small badge with its bucket name in the scenario header. Features without bucketed failures keep the original chart layout and show no badges.
+- **Email-able Report (`email-report.html`)**: Renders an email-safe **Error Buckets** card in the same stat-counter style as the Features Summary and Scenarios Summary cards. Each bucket is a counter tile with its failure count, bucket name, and share percentage, and the card header shows the total error count. No JavaScript is required, and it respects both light/dark mode and right-to-left (`ar`) layouts.
 
 ## Multi-Language Support
 
-All static labels — including the **Error Buckets** heading, center total label, email table headers (**Bucket**, **Failures**, **Share**), and the unmatched fallback bucket — automatically adapt to the configured `language` (`en`, `es`, `fr`, `pt`, `ar`).
+All static labels — including the **Error Buckets** heading, center total label, the email **Errors** total label, and the unmatched fallback bucket — automatically adapt to the configured `language` (`en`, `es`, `fr`, `pt`, `ar`).
 
 ## Common Pattern Recipes
 

@@ -297,6 +297,11 @@ export interface Scenario {
   end_timestamp?: string;
   startTime?: string;
   endTime?: string;
+  /**
+   * Error bucket name assigned to a failed or ambiguous scenario when
+   * `displayErrorBuckets` is enabled. Used for the scenario card badge.
+   */
+  errorBucket?: string;
 }
 
 export interface Feature {
@@ -346,6 +351,11 @@ export interface Feature {
   pending: number;
   ambiguous: number;
   tags?: Array<{ name: string; line: number }>;
+  /**
+   * Error buckets for this feature's failed and ambiguous scenarios, set on
+   * feature pages when `displayErrorBuckets` is enabled.
+   */
+  errorBuckets?: ErrorBucketSummary;
 }
 
 export interface Suite {

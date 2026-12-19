@@ -137,6 +137,10 @@ export function extractScenarioErrorMessage(scenario: any): string | undefined {
  * Bucket failed/ambiguous scenarios across all features according to `rules`.
  * Returns `{ counts, total }` where `counts` is a null-prototype dictionary
  * mapping bucket names to scenario counts.
+ *
+ * Each bucketed scenario also receives an `errorBucket` property holding its
+ * bucket name. Pass a single-element array (`[feature]`) to compute the
+ * buckets of one feature.
  */
 export function computeErrorBuckets(
   features: any[],
@@ -159,6 +163,9 @@ export function computeErrorBuckets(
 
       const errMsg = extractScenarioErrorMessage(scenario);
       const bucket = errMsg ? classifyErrorMessage(errMsg, compiled, fallbackBucket) : fallbackBucket;
+      // Record the matched bucket on the scenario so feature pages can show it
+      // as a badge on the scenario card.
+      scenario.errorBucket = bucket;
       counts[bucket] = (counts[bucket] || 0) + 1;
       total++;
     }

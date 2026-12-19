@@ -11,6 +11,13 @@ import {
 import { generate } from '@/generate-report.js';
 import type { ErrorBucketRule } from '@/types.js';
 
+function readFeaturePage(reportPath: string): string {
+  const dir = path.join(reportPath, 'features');
+  const file = fs.readdirSync(dir).find((name: string) => name.endsWith('.html'));
+  if (!file) throw new Error(`No feature page found in ${dir}`);
+  return fs.readFileSync(path.join(dir, file), 'utf-8');
+}
+
 const sampleRules: ErrorBucketRule[] = [
   { name: 'Environmental Error', pattern: 'ECONNREFUSED|ETIMEDOUT|503 Service Unavailable' },
   { name: 'Code Exception', pattern: /TypeError|ReferenceError|NullPointerException/g },
@@ -321,6 +328,14 @@ describe('error-buckets', () => {
       expect(indexHtml).toContain('errorBuckets: null');
       expect(indexHtml).not.toContain('id="error-buckets-chart"');
       expect(emailHtml).not.toContain('Error Buckets');
+      expect(indexHtml).toContain('<div class="grid grid-cols-1 gap-6">');
+      expect(indexHtml).not.toContain('md:grid-cols-2 gap-6">\n          <!-- Status Trend');
+
+      const featureHtml = readFeaturePage(reportPath);
+      expect(featureHtml).toContain('featureData.errorBuckets = null;');
+      expect(featureHtml).not.toContain('id="error-buckets-chart"');
+      expect(featureHtml).not.toContain('error-bucket-badge');
+      expect(featureHtml).toContain('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">');
     });
 
     it('renders Error Buckets in dashboard and email report when displayErrorBuckets is true', async () => {
@@ -346,9 +361,13 @@ describe('error-buckets', () => {
       expect(indexHtml).toContain('"Other":1');
       expect(indexHtml).toContain('"total":3');
 
-      // Email report renders bucket table with escaped HTML
+      // Dashboard puts Features Status Trend and Error Buckets side by side
+      expect(indexHtml).toContain('<div class="grid grid-cols-1 md:grid-cols-2 gap-6">');
+
+      // Email report renders bucket stat counters with escaped HTML
       expect(emailHtml).toContain('Error Buckets');
-      expect(emailHtml).toContain('(3)');
+      expect(emailHtml).toContain('3 Errors');
+      expect(emailHtml).toContain('class="metric-box badge-failed"');
       expect(emailHtml).toContain('Env &lt;script&gt;Error&lt;/script&gt;');
       expect(emailHtml).toContain('Code Exception');
       expect(emailHtml).toContain('Other');
@@ -372,9 +391,116 @@ describe('error-buckets', () => {
       expect(indexHtml).toContain('Categorías de Errores');
       expect(indexHtml).toContain('"Otro":2');
       expect(emailHtml).toContain('Categorías de Errores');
-      expect(emailHtml).toContain('Categoría');
-      expect(emailHtml).toContain('Fallos');
+      expect(emailHtml).toContain('Errores');
       expect(emailHtml).toContain('Otro');
+    });
+
+    it('computes per-feature error buckets and assigns scenario.errorBucket', () => {
+      const feature: any = {
+        elements: [
+          { type: 'background', steps: [{ result: { status: 'failed', error_message: 'ETIMEDOUT' } }] },
+          { name: 'Env', steps: [{ result: { status: 'failed', error_message: 'connect ETIMEDOUT' } }] },
+          { name: 'Other failure', steps: [{ result: { status: 'failed', error_message: 'AssertionError' } }] },
+          { name: 'Passed', steps: [{ result: { status: 'passed' } }] },
+        ],
+      };
+      const result = computeErrorBuckets([feature], sampleRules);
+      expect(result.total).toBe(2);
+      expect({ ...result.counts }).toEqual({ 'Environmental Error': 1, Other: 1 });
+      expect(feature.elements[0].errorBucket).toBeUndefined();
+      expect(feature.elements[1].errorBucket).toBe('Environmental Error');
+      expect(feature.elements[2].errorBucket).toBe('Other');
+      expect(feature.elements[3].errorBucket).toBeUndefined();
+    });
+
+    it('uses the full-width grid when the run has no features', async () => {
+      const emptyDir = path.join(tmpRoot, 'empty-json');
+      fs.ensureDirSync(emptyDir);
+      const reportPath = path.join(tmpRoot, 'report-empty');
+      await generate({ jsonDir: emptyDir, reportPath, logging: 'silent' });
+      const indexHtml = fs.readFileSync(path.join(reportPath, 'index.html'), 'utf-8');
+      expect(indexHtml).not.toContain('id="status-trend-chart"');
+      expect(indexHtml).not.toContain('id="error-buckets-chart"');
+    });
+
+    it('renders the per-feature Error Buckets chart and scenario bucket badges when enabled', async () => {
+      const reportPath = path.join(tmpRoot, 'report-feature-enabled');
+      await generate({
+        jsonDir,
+        reportPath,
+        displayErrorBuckets: true,
+        errorBuckets: [
+          { name: 'Env <b>Error</b>', pattern: 'ETIMEDOUT' },
+          { name: 'Code Exception', pattern: /TypeError/ },
+        ],
+      });
+
+      const featureHtml = readFeaturePage(reportPath);
+      expect(featureHtml).toContain('id="error-buckets-chart"');
+      expect(featureHtml).toContain('featureData.errorBuckets = {');
+      expect(featureHtml).toContain('"total":3');
+      // Scenario Distribution and Error Buckets share a two-column row
+      expect(featureHtml).toContain('<div class="grid grid-cols-1 md:grid-cols-2 gap-6">');
+      expect(featureHtml).not.toContain(
+        'lg:grid-cols-3 gap-6">\n      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">\n        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">\n          Scenario Distribution',
+      );
+
+      const badges = featureHtml.match(/class="error-bucket-badge[^"]*"[^>]*>[^<]*</g) || [];
+      expect(badges.length).toBe(3);
+      expect(featureHtml).toContain('>Env &lt;b&gt;Error&lt;/b&gt;</span');
+      expect(featureHtml).toContain('>Code Exception</span');
+      expect(featureHtml).toContain('>Other</span');
+    });
+
+    it('omits the per-feature chart and badges when the feature has no failures', async () => {
+      const passDir = path.join(tmpRoot, 'passing-json');
+      fs.ensureDirSync(passDir);
+      fs.writeJsonSync(path.join(passDir, 'passing.json'), [
+        {
+          id: 'passing-feature',
+          name: 'Passing Feature',
+          keyword: 'Feature',
+          uri: 'features/passing.feature',
+          elements: [
+            {
+              id: 'p1',
+              name: 'All good',
+              type: 'scenario',
+              keyword: 'Scenario',
+              steps: [{ name: 'ok', keyword: 'Then ', result: { status: 'passed', duration: 1000 } }],
+            },
+          ],
+        },
+      ]);
+      const reportPath = path.join(tmpRoot, 'report-passing');
+      await generate({
+        jsonDir: passDir,
+        reportPath,
+        emailReport: true,
+        displayErrorBuckets: true,
+        errorBuckets: sampleRules,
+      });
+      const indexHtml = fs.readFileSync(path.join(reportPath, 'index.html'), 'utf-8');
+      const featureHtml = readFeaturePage(reportPath);
+      const emailHtml = fs.readFileSync(path.join(reportPath, 'email-report.html'), 'utf-8');
+      expect(indexHtml).not.toContain('id="error-buckets-chart"');
+      expect(indexHtml).toContain('<div class="grid grid-cols-1 gap-6">');
+      expect(featureHtml).not.toContain('id="error-buckets-chart"');
+      expect(featureHtml).not.toContain('error-bucket-badge');
+      expect(emailHtml).not.toContain('Error Buckets');
+    });
+
+    it('does not add errorBucket to enriched-output.json', async () => {
+      const reportPath = path.join(tmpRoot, 'report-collected');
+      await generate({
+        jsonDir,
+        reportPath,
+        saveCollectedJSON: true,
+        displayErrorBuckets: true,
+        errorBuckets: sampleRules,
+      });
+      const enriched = fs.readFileSync(path.join(reportPath, 'enriched-output.json'), 'utf-8');
+      expect(enriched).not.toContain('"errorBucket":');
     });
   });
 });

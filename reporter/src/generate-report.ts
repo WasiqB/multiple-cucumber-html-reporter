@@ -1224,6 +1224,14 @@ async function generateReport(options: Options) {
           await enrichedWriter.write(feature);
         }
 
+        // Per-feature error buckets for the feature page chart and scenario
+        // badges. Computed after enriched-output.json is written so the saved
+        // JSON keeps its existing shape, and only on this Pass 2 feature so
+        // the suite-wide data embedded in index.html is unchanged.
+        if (suite.errorBuckets && options.errorBuckets?.length) {
+          feature.errorBuckets = computeErrorBuckets([feature], options.errorBuckets, locale.status.other);
+        }
+
         const featurePage = join(reportPath, FEATURE_FOLDER, `${feature.id}.html`);
         logger.trace('Rendering feature template.', {
           feature: feature.name,

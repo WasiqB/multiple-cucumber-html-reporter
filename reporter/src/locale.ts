@@ -136,9 +136,6 @@ export interface LocaleEmail {
   status: string;
   duration: string;
   errorBuckets: string;
-  bucketCol: string;
-  failuresCol: string;
-  shareCol: string;
 }
 
 export interface LocaleFooter {

@@ -694,43 +694,27 @@
       {% if data.errorBuckets and data.errorBuckets.total > 0 and data.errorBucketEntries.size > 0 -%}
       <!-- Error Buckets -->
       <div class="email-card">
-        <div class="email-card-header">
-          <h2 class="email-card-section-title">
+        <div class="email-card-header" style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="email-card-section-title">
             <i class="fa-solid fa-layer-group" style="margin-right:6px;color:#ef4444;"></i>
-            {{ data.locale.email.errorBuckets | default: 'Error Buckets' }}
-            ({{ data.errorBuckets.total }})
-          </h2>
+            {{- data.locale.email.errorBuckets | default: 'Error Buckets' -}}
+          </span>
+          <span style="font-size:14px;font-weight:700;color:#dc2626;">
+            {{- data.errorBuckets.total }} {{ data.locale.dashboard.errors | default: 'Errors' -}}
+          </span>
         </div>
-        <div style="overflow-x:auto;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="min-width:180px;">{{ data.locale.email.bucketCol | default: 'Bucket' }}</th>
-                <th style="text-align:center;width:110px;">
-                  {{ data.locale.email.failuresCol | default: 'Failures' }}
-                </th>
-                <th style="min-width:180px;">{{ data.locale.email.shareCol | default: 'Share' }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for bucket in data.errorBucketEntries %}
-                <tr>
-                  <td style="font-weight:600;color:var(--foreground,#1e293b);">{{ bucket.name | escape }}</td>
-                  <td style="text-align:center;font-weight:700;color:#ef4444;">{{ bucket.count }}</td>
-                  <td>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                      <div class="progress-track" style="flex:1;">
-                        <div class="progress-fill-failed" style="width:{{ bucket.percentValue }}%;"></div>
-                      </div>
-                      <span style="font-size:11px;font-weight:700;min-width:42px;text-align:right;color:var(--muted-foreground,#64748b);">
-                        {{ bucket.percentage }}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+        <div class="email-card-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;text-align:center;">
+            {% for bucket in data.errorBucketEntries %}
+              <div class="metric-box badge-failed">
+                <span style="font-size:24px;font-weight:800;line-height:1;">{{ bucket.count }}</span>
+                <span style="font-size:10px;font-weight:700;text-transform:uppercase;margin-top:4px;word-break:break-word;">
+                  {{- bucket.name | escape -}}
+                </span>
+                <span style="font-size:10px;font-weight:600;margin-top:2px;opacity:0.8;">{{ bucket.percentage }}</span>
+              </div>
+            {% endfor %}
+          </div>
         </div>
       </div>
 
