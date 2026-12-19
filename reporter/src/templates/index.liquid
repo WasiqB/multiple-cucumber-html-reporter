@@ -49,13 +49,43 @@
       </div>
     </div>
 
-    <!-- Status Trend -->
-    <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
-      <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
-        {{ data.locale.dashboard.featuresStatusTrend | default: 'Features Status Trend' }}
-      </h3>
-      <div id="status-trend-chart" class="h-80 w-full"></div>
+    {% comment %}
+      Features Status Trend and Error Buckets sit side by side when both are
+      shown. When only one of them is shown, it spans the full width. The
+      trend chart is shown whenever the run has features (same rule charts.js
+      uses), and Error Buckets only when error bucketing produced buckets.
+    {% endcomment %}
+    {% assign show_status_trend = false %}
+    {% if data.features.size > 0 %}
+      {% assign show_status_trend = true %}
+    {% endif %}
+    {% assign show_error_buckets = false %}
+    {% if data.errorBuckets and data.errorBuckets.total > 0 %}
+      {% assign show_error_buckets = true %}
+    {% endif %}
+    {%- if show_status_trend or show_error_buckets %}
+    <div class="grid grid-cols-1 {% if show_status_trend and show_error_buckets %}md:grid-cols-2 {% endif %}gap-6">
+      {%- if show_status_trend %}
+        <!-- Status Trend -->
+        <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+          <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+            {{ data.locale.dashboard.featuresStatusTrend | default: 'Features Status Trend' }}
+          </h3>
+          <div id="status-trend-chart" class="h-80 w-full"></div>
+        </div>
+      {%- endif %}
+
+      {%- if show_error_buckets %}
+        <!-- Error Buckets -->
+        <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+          <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+            {{ data.locale.dashboard.errorBuckets | default: 'Error Buckets' }}
+          </h3>
+          <div id="error-buckets-chart" class="h-64"></div>
+        </div>
+      {%- endif %}
     </div>
+    {%- endif %}
 
     <!-- Features Overview Table -->
     {% render 'includes/features_table.liquid', data: data %}
@@ -80,7 +110,8 @@
     const chartData = {
         summary: {{ data.summary | safeJson }},
         scenarios: {{ data.scenarios | safeJson }},
-        features: {{ data.features | safeJson }}
+        features: {{ data.features | safeJson }},
+        errorBuckets: {{ data.errorBuckets | safeJson }}
     };
   </script>
 {% endblock %}

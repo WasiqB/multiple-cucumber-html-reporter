@@ -44,7 +44,7 @@
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "release-it": "^20.2.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "lint-staged": {
     "**/*.{ts,mjs,json}": [
@@ -54,5 +54,5 @@
       "pnpm lint"
     ]
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }

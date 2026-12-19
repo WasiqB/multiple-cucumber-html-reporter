@@ -368,6 +368,39 @@ window.ReportCharts = {
         tooltip: _tooltip(theme),
       }).render();
     }
+
+    // 8. Error Buckets
+    if (document.querySelector('#error-buckets-chart')) {
+      clear('#error-buckets-chart');
+      const bucketCounts = data.errorBuckets?.counts || {};
+      const bucketEntries = Object.entries(bucketCounts)
+        .filter(([, count]) => typeof count === 'number' && count > 0)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const hasErrorBuckets = bucketEntries.length > 0 && (data.errorBuckets?.total || 0) > 0;
+      toggleChart('#error-buckets-chart', hasErrorBuckets);
+      if (hasErrorBuckets) {
+        new ApexCharts(document.querySelector('#error-buckets-chart'), {
+          series: bucketEntries.map(([, count]) => count),
+          labels: bucketEntries.map(([name]) => name),
+          chart: { type: 'donut', height: 250, animations: { enabled: false }, toolbar: { show: false } },
+          colors: ['#ef4444', '#f97316', '#f59e0b', '#6366f1', '#ec4899', '#64748b'],
+          ...donutOpts,
+          plotOptions: {
+            pie: {
+              donut: {
+                size: '66%',
+                labels: {
+                  show: true,
+                  total: { show: true, label: _loc('dashboard.errors', 'Errors'), color: textColor, fontSize: '12px' },
+                  value: { show: true, color: textColor, fontSize: '20px', fontWeight: 'bold' },
+                },
+              },
+            },
+          },
+          stroke: { width: 0 },
+        }).render();
+      }
+    }
   },
 
   initFeature: (feature) => {
@@ -421,6 +454,39 @@ window.ReportCharts = {
         },
         stroke: { width: 0 },
       }).render();
+    }
+
+    // Error Buckets (only rendered when this feature has bucketed failures)
+    if (document.querySelector('#error-buckets-chart')) {
+      clear('#error-buckets-chart');
+      const bucketCounts = feature.errorBuckets?.counts || {};
+      const bucketEntries = Object.entries(bucketCounts)
+        .filter(([, count]) => typeof count === 'number' && count > 0)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const hasErrorBuckets = bucketEntries.length > 0 && (feature.errorBuckets?.total || 0) > 0;
+      toggleChart('#error-buckets-chart', hasErrorBuckets);
+      if (hasErrorBuckets) {
+        new ApexCharts(document.querySelector('#error-buckets-chart'), {
+          series: bucketEntries.map(([, count]) => count),
+          labels: bucketEntries.map(([name]) => name),
+          chart: { type: 'donut', height: 250, animations: { enabled: false }, toolbar: { show: false } },
+          colors: ['#ef4444', '#f97316', '#f59e0b', '#6366f1', '#ec4899', '#64748b'],
+          ...donutOpts,
+          plotOptions: {
+            pie: {
+              donut: {
+                size: '66%',
+                labels: {
+                  show: true,
+                  total: { show: true, label: _loc('dashboard.errors', 'Errors'), color: textColor, fontSize: '12px' },
+                  value: { show: true, color: textColor, fontSize: '20px', fontWeight: 'bold' },
+                },
+              },
+            },
+          },
+          stroke: { width: 0 },
+        }).render();
+      }
     }
 
     // 2. Top 10 Slowest Scenarios (Horizontal Bar)

@@ -107,6 +107,33 @@
     </div>
 
     <!-- Charts Rows -->
+    {% comment %}
+      When this feature has error buckets, Scenario Distribution and Error
+      Buckets share a two-column row, and the two slowest charts share the
+      next row. Otherwise the original three-column rows are kept unchanged.
+    {% endcomment %}
+    {% assign show_feature_error_buckets = false %}
+    {% if data.feature.errorBuckets and data.feature.errorBuckets.total > 0 %}
+      {% assign show_feature_error_buckets = true %}
+    {% endif %}
+    {%- if show_feature_error_buckets %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          {{ data.locale.feature.scenarioDistribution | default: 'Scenario Distribution' }}
+        </h3>
+        <div id="feature-scenarios-chart" class="h-64"></div>
+      </div>
+      <!-- Error Buckets -->
+      <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
+          {{ data.locale.dashboard.errorBuckets | default: 'Error Buckets' }}
+        </h3>
+        <div id="error-buckets-chart" class="h-64"></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {%- else %}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
         <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
@@ -114,6 +141,7 @@
         </h3>
         <div id="feature-scenarios-chart" class="h-64"></div>
       </div>
+    {%- endif %}
       <div class="rounded-xl border bg-card text-card-foreground shadow p-6">
         <h3 class="text-sm font-semibold mb-4 text-muted-foreground uppercase tracking-wider">
           {{ data.locale.feature.top10SlowestScenarios | default: 'Top 10 Slowest Scenarios' }}
@@ -269,5 +297,7 @@
     // Embedded data for charts (status/duration/tags only — never embeddings,
     // which would make this inline blob scale with attachment size)
     const featureData = {{ data.featureSummary | safeJson }};
+    // Per-feature error buckets (null when error bucketing is disabled)
+    featureData.errorBuckets = {{ data.feature.errorBuckets | safeJson }};
   </script>
 {% endblock %}

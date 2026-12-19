@@ -9,6 +9,7 @@ import { DateTime, Duration } from 'luxon';
 import open from 'open';
 import { v4 as uuid } from 'uuid';
 import collectJSONS, { listJsonFiles } from './collect-jsons.js';
+import { computeErrorBuckets, getErrorBucketEntries } from './error-buckets.js';
 import { type LocaleTranslations, loadLocale } from './locale.js';
 import { createLogger } from './logger.js';
 import { streamFeaturesFromMessagesFile } from './messages-ndjson.js';
@@ -198,6 +199,7 @@ async function generateReport(options: Options) {
   const staticFilePath = !!options.staticFilePath;
   const externalizeMedia = !!options.externalizeMedia;
   const emailReport = !!options.emailReport;
+  const displayErrorBuckets = !!options.displayErrorBuckets;
   const brandLogo = options.brandLogo;
   const locale = loadLocale(options.language, logger);
   const reportName = options.reportName || locale.header.reportName;
@@ -319,6 +321,15 @@ async function generateReport(options: Options) {
   };
 
   _parseFeatures(suite);
+  if (displayErrorBuckets) {
+    if (options.errorBuckets?.length) {
+      suite.errorBuckets = computeErrorBuckets(suite.features, options.errorBuckets, locale.status.other);
+    } else {
+      logger.warn(
+        'displayErrorBuckets is enabled, but no errorBuckets rules were configured. Skipping error bucketing.',
+      );
+    }
+  }
   logger.debug('Parsed feature statuses.', {
     passed: suite.featureCount.passed,
     failed: suite.featureCount.failed,
@@ -937,6 +948,7 @@ async function generateReport(options: Options) {
       summary: suite.featureCount,
       features: suite.features,
       scenarios: suite.scenarios,
+      errorBuckets: suite.errorBuckets,
       report,
       locale,
     };
@@ -1067,10 +1079,14 @@ async function generateReport(options: Options) {
       inlineCss = await fs.readFile(cssPath, 'utf-8');
     }
 
+    const errorBucketEntries = getErrorBucketEntries(suite.errorBuckets);
+
     const data = {
       summary: suite.featureCount,
       features: suite.features,
       scenarios: suite.scenarios,
+      errorBuckets: suite.errorBuckets,
+      errorBucketEntries,
       slowestScenarios,
       report,
       inlineCss,
@@ -1206,6 +1222,14 @@ async function generateReport(options: Options) {
 
         if (enrichedWriter) {
           await enrichedWriter.write(feature);
+        }
+
+        // Per-feature error buckets for the feature page chart and scenario
+        // badges. Computed after enriched-output.json is written so the saved
+        // JSON keeps its existing shape, and only on this Pass 2 feature so
+        // the suite-wide data embedded in index.html is unchanged.
+        if (suite.errorBuckets && options.errorBuckets?.length) {
+          feature.errorBuckets = computeErrorBuckets([feature], options.errorBuckets, locale.status.other);
         }
 
         const featurePage = join(reportPath, FEATURE_FOLDER, `${feature.id}.html`);
