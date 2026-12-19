@@ -192,6 +192,25 @@ export interface Options {
    * @default 'en'
    */
   language?: SupportedLanguage;
+  /**
+   * Optional rules to bucket failed scenarios by matching error messages
+   * against regular expressions (e.g. "Code Exception", "Environmental Error").
+   */
+  errorBuckets?: ErrorBucketRule[];
+}
+
+export interface ErrorBucketRule {
+  /** Display name of the error bucket */
+  name: string;
+  /** Regular expression (string or RegExp) matched against the step/hook error message */
+  pattern: string | RegExp;
+  /** Optional RegExp flags when `pattern` is a string (defaults to `'i'`) */
+  flags?: string;
+}
+
+export interface ErrorBucketSummary {
+  counts: Record<string, number>;
+  total: number;
 }
 
 export type SupportedLanguage = 'en' | 'es' | 'fr' | 'pt' | 'ar';
@@ -378,4 +397,5 @@ export interface Suite {
     passedPercentage?: string | number;
   };
   totalTime: number;
+  errorBuckets?: ErrorBucketSummary;
 }
