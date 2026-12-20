@@ -111,7 +111,7 @@
         summary: {{ data.summary | safeJson }},
         scenarios: {{ data.scenarios | safeJson }},
         features: {{ data.features | safeJson }},
-        errorBuckets: {{ data.errorBuckets | safeJson }}
+        errorBuckets: JSON.parse({{ data.errorBuckets | safeJson | json }})
     };
   </script>
 {% endblock %}

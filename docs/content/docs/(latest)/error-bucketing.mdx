@@ -9,7 +9,7 @@ Error bucketing lets you classify failed and ambiguous scenarios into meaningful
 When enabled, the reporter displays:
 
 - An **Error Buckets** donut chart on the main dashboard (`index.html`).
-- An **Error Buckets** summary table with failure counts, progress bars, and share percentages in the email-able report (`email-report.html`).
+- An **Error Buckets** card of counter tiles, each showing a bucket's failure count, name, and share percentage, in the email-able report (`email-report.html`).
 
 <Callout title="Opt-in Feature" type="info">
   Error bucketing is disabled by default (`displayErrorBuckets: false`). You can keep your `errorBuckets` rules in your config file and toggle the feature on or off at any time without removing your rules.
@@ -110,13 +110,13 @@ Each entry in `errorBuckets` has the following fields:
 2. **Backgrounds are excluded**: Failed `Background` elements are skipped so bucket totals align with the failed and ambiguous scenario counts shown on the dashboard.
 3. **Message extraction order**: The reporter inspects failed/ambiguous `steps` first, followed by `before` hooks and `after` hooks. If an earlier failed step has an empty or whitespace-only `error_message`, the search continues to subsequent steps and hooks so an available error message is not lost.
 4. **First-match wins**: Rules are evaluated in the order you define them. Put more specific patterns before broader catch-all patterns.
-5. **Fallback bucket**: If a failed or ambiguous scenario has no error message, or its message does not match any rule, it is counted under the localized `Other` bucket (`Other` in English, `Otro` in Spanish, `Autre` in French, `Outro` in Portuguese, `أخرى` in Arabic).
+5. **Fallback bucket**: If a failed or ambiguous scenario has no error message, or its message does not match any rule, it is counted under the localized `Other` bucket (`Other` in English, `Otro` in Spanish, `Autre` in French, `Outros` in Portuguese, `أخرى` in Arabic).
 
 ## Dashboard and Email Report
 
 - **Main Dashboard (`index.html`)**: Displays an interactive **Error Buckets** donut chart sorted by failure count, with the total number of bucketed failures in the center. If `displayChartPercentages: true` is set, each slice also displays its percentage. The chart sits side by side with **Features Status Trend** on medium and larger screens, and stacks below it on small screens. When `displayErrorBuckets` is `false` or all scenarios pass, the chart card is omitted and **Features Status Trend** spans the full width.
 - **Feature pages (`features/<id>.html`)**: Each feature with bucketed failures gets its own **Error Buckets** donut chart, showing only that feature's failures, placed side by side with **Scenario Distribution**. Each failed or ambiguous scenario card also shows a small badge with its bucket name in the scenario header. Features without bucketed failures keep the original chart layout and show no badges.
-- **Email-able Report (`email-report.html`)**: Renders an email-safe **Error Buckets** card in the same stat-counter style as the Features Summary and Scenarios Summary cards. Each bucket is a counter tile with its failure count, bucket name, and share percentage, and the card header shows the total error count. No JavaScript is required, and it respects both light/dark mode and right-to-left (`ar`) layouts.
+- **Email-able Report (`email-report.html`)**: Renders an email-safe **Error Buckets** card in the same stat-counter style as the Features Summary and Scenarios Summary cards. Each bucket is a counter tile with its failure count, bucket name, and share percentage, and the card header shows the total error count. No JavaScript is required. It always uses a light theme and respects right-to-left (`ar`) layouts.
 
 ## Multi-Language Support
 
@@ -148,7 +148,7 @@ Here are practical starting patterns you can adapt to your stack:
     },
     {
       "name": "Assertion Failure",
-      "pattern": "AssertionError|expect\(|Expected .* to (equal|be|contain|match)"
+      "pattern": "AssertionError|expect\\(|Expected .* to (equal|be|contain|match)"
     }
   ]
 }

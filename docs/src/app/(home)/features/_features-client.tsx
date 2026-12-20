@@ -143,7 +143,7 @@ const featuresData: { title: string; description: string; items: FeatureItem[] }
       pointers: [
         'Generate a standalone email-able report to share with stakeholders directly',
         'Includes feature and scenario summaries, slowest scenarios, and Error Buckets stat counters',
-        'Respects your configured report language and light/dark color scheme',
+        'Respects your configured report language and always uses a light theme',
       ],
       images: ['emailableReport'],
       imageLabels: ['Email-able report'],
@@ -191,7 +191,7 @@ interface PreviewStageProps {
   images: ImageLinks;
   onSelect: (index: number) => void;
   onStep: (delta: number) => void;
-  onExpand: () => void;
+  onExpand: (opener: HTMLElement) => void;
   onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
 }
 
@@ -206,7 +206,8 @@ function PreviewStage({ feature, imageIndex, images, onSelect, onStep, onExpand,
     const strip = thumbStripRef.current;
     const active = strip?.querySelector<HTMLElement>(`[data-thumb-index="${imageIndex}"]`);
     if (!strip || !active) return;
-    const left = active.offsetLeft - strip.offsetLeft;
+    // The strip is `position: relative`, so `active.offsetLeft` is already strip-relative.
+    const left = active.offsetLeft;
     const right = left + active.offsetWidth;
     if (left < strip.scrollLeft) strip.scrollTo({ left: left - 8, behavior: 'smooth' });
     else if (right > strip.scrollLeft + strip.clientWidth) {
@@ -249,7 +250,12 @@ function PreviewStage({ feature, imageIndex, images, onSelect, onStep, onExpand,
               </button>
             </>
           )}
-          <button type='button' onClick={onExpand} aria-label='View screenshot full size' className={navButtonClass}>
+          <button
+            type='button'
+            onClick={(event) => onExpand(event.currentTarget)}
+            aria-label='View screenshot full size'
+            className={navButtonClass}
+          >
             <Maximize2 className='size-4' />
           </button>
         </div>
@@ -258,7 +264,7 @@ function PreviewStage({ feature, imageIndex, images, onSelect, onStep, onExpand,
       {/* Uncropped screenshot canvas */}
       <button
         type='button'
-        onClick={onExpand}
+        onClick={(event) => onExpand(event.currentTarget)}
         aria-label={`Enlarge screenshot: ${label}`}
         className='group relative block w-full cursor-zoom-in bg-zinc-100/80 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 sm:p-3 dark:bg-zinc-900/80'
       >
@@ -338,6 +344,8 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
   const [imageIndex, setImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const pillRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const desktopTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const lightboxOpenerRef = useRef<HTMLElement | null>(null);
 
   const feature = items[activeFeature];
   const total = feature.images.length;
@@ -400,13 +408,46 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
     bar.scrollTo({ left: pill.offsetLeft - bar.offsetLeft - 12, behavior: 'smooth' });
   }, [activeFeature]);
 
+  // Arrow-key navigation for the feature tab lists (roving tabindex pattern):
+  // Left/Right for the horizontal mobile pills, Up/Down for the vertical desktop list.
+  const handleFeatureTabKeys =
+    (orientation: 'horizontal' | 'vertical') => (event: KeyboardEvent<HTMLButtonElement>) => {
+      const [prevKey, nextKey] = orientation === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+      const count = items.length;
+      let next: number | null = null;
+      if (event.key === nextKey) next = (activeFeature + 1) % count;
+      else if (event.key === prevKey) next = (activeFeature - 1 + count) % count;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = count - 1;
+      if (next === null) return;
+      event.preventDefault();
+      selectFeature(next);
+      const refs = orientation === 'horizontal' ? pillRefs : desktopTabRefs;
+      refs.current[next]?.focus();
+    };
+
+  const openLightbox = (opener: HTMLElement) => {
+    lightboxOpenerRef.current = opener;
+    setLightboxOpen(true);
+  };
+
+  // The lightbox has no registered DialogTrigger, so return focus to whichever
+  // control (expand button or screenshot) opened it.
+  const restoreLightboxFocus = (event: Event) => {
+    const opener = lightboxOpenerRef.current;
+    if (opener?.isConnected) {
+      event.preventDefault();
+      opener.focus();
+    }
+  };
+
   const stageProps: PreviewStageProps = {
     feature,
     imageIndex,
     images,
     onSelect: selectImage,
     onStep: stepImage,
-    onExpand: () => setLightboxOpen(true),
+    onExpand: openLightbox,
     onKeyDown: handleArrowKeys,
   };
 
@@ -500,7 +541,9 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
                   type='button'
                   role='tab'
                   aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => selectFeature(idx)}
+                  onKeyDown={handleFeatureTabKeys('horizontal')}
                   className={cn(
                     'flex shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
                     isActive
@@ -567,10 +610,15 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
                     )}
                   />
                   <button
+                    ref={(el) => {
+                      desktopTabRefs.current[idx] = el;
+                    }}
                     type='button'
                     role='tab'
                     aria-selected={isActive}
+                    tabIndex={isActive ? 0 : -1}
                     onClick={() => selectFeature(idx)}
+                    onKeyDown={handleFeatureTabKeys('vertical')}
                     className='flex w-full items-center gap-3 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500'
                   >
                     <span
@@ -629,7 +677,10 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
 
       {/* Screenshot lightbox with prev/next navigation */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className='flex h-[92vh] max-w-[96vw] flex-col gap-0 overflow-hidden border-none bg-zinc-950/95 p-0 text-white shadow-2xl ring-0 sm:max-w-[96vw] [&_[data-slot=dialog-close]]:text-white [&_[data-slot=dialog-close]]:hover:bg-white/10'>
+        <DialogContent
+          onCloseAutoFocus={restoreLightboxFocus}
+          className='flex h-[92vh] max-w-[96vw] flex-col gap-0 overflow-hidden border-none bg-zinc-950/95 p-0 text-white shadow-2xl ring-0 sm:max-w-[96vw] [&_[data-slot=dialog-close]]:text-white [&_[data-slot=dialog-close]]:hover:bg-white/10'
+        >
           <div className='flex items-center gap-3 border-b border-white/10 py-3 pr-14 pl-4 sm:pl-6'>
             <div className='min-w-0 flex-1'>
               <DialogTitle className='truncate text-sm font-semibold text-white sm:text-base'>

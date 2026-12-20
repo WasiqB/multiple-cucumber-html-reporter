@@ -9,7 +9,7 @@ import { DateTime, Duration } from 'luxon';
 import open from 'open';
 import { v4 as uuid } from 'uuid';
 import collectJSONS, { listJsonFiles } from './collect-jsons.js';
-import { computeErrorBuckets, getErrorBucketEntries } from './error-buckets.js';
+import { clearErrorBucketData, computeErrorBuckets, getErrorBucketEntries } from './error-buckets.js';
 import { type LocaleTranslations, loadLocale } from './locale.js';
 import { createLogger } from './logger.js';
 import { streamFeaturesFromMessagesFile } from './messages-ndjson.js';
@@ -321,6 +321,9 @@ async function generateReport(options: Options) {
   };
 
   _parseFeatures(suite);
+  // Ignore bucket data that may be present in the input JSON; bucket UI must
+  // only reflect classifications computed below.
+  clearErrorBucketData(suite.features);
   if (displayErrorBuckets) {
     if (options.errorBuckets?.length) {
       suite.errorBuckets = computeErrorBuckets(suite.features, options.errorBuckets, locale.status.other);
@@ -1228,6 +1231,7 @@ async function generateReport(options: Options) {
         // badges. Computed after enriched-output.json is written so the saved
         // JSON keeps its existing shape, and only on this Pass 2 feature so
         // the suite-wide data embedded in index.html is unchanged.
+        clearErrorBucketData([feature]);
         if (suite.errorBuckets && options.errorBuckets?.length) {
           feature.errorBuckets = computeErrorBuckets([feature], options.errorBuckets, locale.status.other);
         }

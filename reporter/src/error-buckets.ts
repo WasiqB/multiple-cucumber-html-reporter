@@ -61,6 +61,14 @@ export function classifyErrorMessage(
 }
 
 /**
+ * Normalize a step/hook status the same way `_parseSteps` does (case-insensitive),
+ * so inputs such as `FAILED` are treated consistently.
+ */
+function normalizeStatus(status: unknown): unknown {
+  return typeof status === 'string' ? status.toLowerCase() : status;
+}
+
+/**
  * Determine whether a scenario is a failed or ambiguous scenario eligible for
  * error bucketing. Background elements are excluded so bucket totals align
  * with failed/ambiguous scenario counts.
@@ -79,7 +87,7 @@ export function isScenarioFailed(scenario: any): boolean {
 
   const steps = Array.isArray(scenario.steps) ? scenario.steps : [];
   for (const step of steps) {
-    const status = step?.result?.status;
+    const status = normalizeStatus(step?.result?.status);
     if (status === 'failed' || status === 'ambiguous') {
       return true;
     }
@@ -88,7 +96,7 @@ export function isScenarioFailed(scenario: any): boolean {
   for (const hookList of [scenario.before, scenario.after]) {
     if (!Array.isArray(hookList)) continue;
     for (const hook of hookList) {
-      const status = hook?.result?.status;
+      const status = normalizeStatus(hook?.result?.status);
       if (status === 'failed' || status === 'ambiguous') {
         return true;
       }
@@ -106,7 +114,7 @@ export function isScenarioFailed(scenario: any): boolean {
 export function extractScenarioErrorMessage(scenario: any): string | undefined {
   const steps = Array.isArray(scenario?.steps) ? scenario.steps : [];
   for (const step of steps) {
-    const status = step?.result?.status;
+    const status = normalizeStatus(step?.result?.status);
     if (
       (status === 'failed' || status === 'ambiguous') &&
       typeof step?.result?.error_message === 'string' &&
@@ -119,7 +127,7 @@ export function extractScenarioErrorMessage(scenario: any): string | undefined {
   for (const hookList of [scenario?.before, scenario?.after]) {
     if (!Array.isArray(hookList)) continue;
     for (const hook of hookList) {
-      const status = hook?.result?.status;
+      const status = normalizeStatus(hook?.result?.status);
       if (
         (status === 'failed' || status === 'ambiguous') &&
         typeof hook?.result?.error_message === 'string' &&
@@ -131,6 +139,23 @@ export function extractScenarioErrorMessage(scenario: any): string | undefined {
   }
 
   return undefined;
+}
+
+/**
+ * Remove any `errorBucket` labels and `errorBuckets` summaries carried by the
+ * input itself (for example from legacy Cucumber JSON), so bucket badges and
+ * charts only ever show classifications computed by this reporter.
+ */
+export function clearErrorBucketData(features: any[]): void {
+  if (!Array.isArray(features)) return;
+  for (const feature of features) {
+    if (!feature || typeof feature !== 'object') continue;
+    delete feature.errorBuckets;
+    const elements = Array.isArray(feature.elements) ? feature.elements : [];
+    for (const scenario of elements) {
+      if (scenario && typeof scenario === 'object') delete scenario.errorBucket;
+    }
+  }
 }
 
 /**
@@ -159,6 +184,8 @@ export function computeErrorBuckets(
     const elements = Array.isArray(feature?.elements) ? feature.elements : [];
     for (const scenario of elements) {
       if (scenario?.type === 'background') continue;
+      // Drop any label supplied by the input; only computed labels are kept.
+      if (scenario && typeof scenario === 'object') delete scenario.errorBucket;
       if (!isScenarioFailed(scenario)) continue;
 
       const errMsg = extractScenarioErrorMessage(scenario);

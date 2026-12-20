@@ -298,6 +298,6 @@
     // which would make this inline blob scale with attachment size)
     const featureData = {{ data.featureSummary | safeJson }};
     // Per-feature error buckets (null when error bucketing is disabled)
-    featureData.errorBuckets = {{ data.feature.errorBuckets | safeJson }};
+    featureData.errorBuckets = JSON.parse({{ data.feature.errorBuckets | safeJson | json }});
   </script>
 {% endblock %}

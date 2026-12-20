@@ -387,6 +387,7 @@ window.ReportCharts = {
           ...donutOpts,
           plotOptions: {
             pie: {
+              dataLabels: { offset: 0, minAngleToShowLabel: 0 },
               donut: {
                 size: '66%',
                 labels: {
@@ -474,6 +475,7 @@ window.ReportCharts = {
           ...donutOpts,
           plotOptions: {
             pie: {
+              dataLabels: { offset: 0, minAngleToShowLabel: 0 },
               donut: {
                 size: '66%',
                 labels: {

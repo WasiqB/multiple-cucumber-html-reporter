@@ -325,14 +325,14 @@ describe('error-buckets', () => {
       const indexHtml = fs.readFileSync(path.join(reportPath, 'index.html'), 'utf-8');
       const emailHtml = fs.readFileSync(path.join(reportPath, 'email-report.html'), 'utf-8');
 
-      expect(indexHtml).toContain('errorBuckets: null');
+      expect(indexHtml).toContain('errorBuckets: JSON.parse("null")');
       expect(indexHtml).not.toContain('id="error-buckets-chart"');
       expect(emailHtml).not.toContain('Error Buckets');
       expect(indexHtml).toContain('<div class="grid grid-cols-1 gap-6">');
       expect(indexHtml).not.toContain('md:grid-cols-2 gap-6">\n          <!-- Status Trend');
 
       const featureHtml = readFeaturePage(reportPath);
-      expect(featureHtml).toContain('featureData.errorBuckets = null;');
+      expect(featureHtml).toContain('featureData.errorBuckets = JSON.parse("null");');
       expect(featureHtml).not.toContain('id="error-buckets-chart"');
       expect(featureHtml).not.toContain('error-bucket-badge');
       expect(featureHtml).toContain('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">');
@@ -357,8 +357,8 @@ describe('error-buckets', () => {
       expect(indexHtml).toContain('id="error-buckets-chart"');
       // safeJson escapes < and >
       expect(indexHtml).toContain('Env \\u003cscript\\u003eError\\u003c/script\\u003e');
-      expect(indexHtml).toContain('"Code Exception":1');
-      expect(indexHtml).toContain('"Other":1');
+      expect(indexHtml).toContain('\\"Code Exception\\":1');
+      expect(indexHtml).toContain('\\"Other\\":1');
       expect(indexHtml).toContain('"total":3');
 
       // Dashboard puts Features Status Trend and Error Buckets side by side
@@ -389,7 +389,7 @@ describe('error-buckets', () => {
       const emailHtml = fs.readFileSync(path.join(reportPath, 'email-report.html'), 'utf-8');
 
       expect(indexHtml).toContain('Categorías de Errores');
-      expect(indexHtml).toContain('"Otro":2');
+      expect(indexHtml).toContain('\\"Otro\\":2');
       expect(emailHtml).toContain('Categorías de Errores');
       expect(emailHtml).toContain('Errores');
       expect(emailHtml).toContain('Otro');
@@ -437,7 +437,7 @@ describe('error-buckets', () => {
 
       const featureHtml = readFeaturePage(reportPath);
       expect(featureHtml).toContain('id="error-buckets-chart"');
-      expect(featureHtml).toContain('featureData.errorBuckets = {');
+      expect(featureHtml).toContain('featureData.errorBuckets = JSON.parse(');
       expect(featureHtml).toContain('"total":3');
       // Scenario Distribution and Error Buckets share a two-column row
       expect(featureHtml).toContain('<div class="grid grid-cols-1 md:grid-cols-2 gap-6">');
