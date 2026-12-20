@@ -815,7 +815,7 @@ async function generateReport(options: Options) {
           !step.image &&
           !step.video &&
           size(step.attachments) === 0 &&
-          step.result.status !== RESULT_STATUS.failed)
+          step.result.status?.toLowerCase() !== RESULT_STATUS.failed)
       ) {
         return;
       }
