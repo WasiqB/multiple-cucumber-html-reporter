@@ -1223,6 +1223,8 @@ async function generateReport(options: Options) {
         feature.id = featureSummary.id;
         featureIndex++;
 
+        clearErrorBucketData([feature]);
+
         if (enrichedWriter) {
           await enrichedWriter.write(feature);
         }
@@ -1231,7 +1233,6 @@ async function generateReport(options: Options) {
         // badges. Computed after enriched-output.json is written so the saved
         // JSON keeps its existing shape, and only on this Pass 2 feature so
         // the suite-wide data embedded in index.html is unchanged.
-        clearErrorBucketData([feature]);
         if (suite.errorBuckets && options.errorBuckets?.length) {
           feature.errorBuckets = computeErrorBuckets([feature], options.errorBuckets, locale.status.other);
         }
