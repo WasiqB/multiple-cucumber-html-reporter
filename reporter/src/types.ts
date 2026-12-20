@@ -192,6 +192,34 @@ export interface Options {
    * @default 'en'
    */
   language?: SupportedLanguage;
+  /**
+   * Enable regex-based error bucketing in the dashboard and email-able report.
+   * Disabled by default so existing reports are unchanged unless explicitly opted in.
+   * @default false
+   */
+  displayErrorBuckets?: boolean;
+  /**
+   * Rules used to bucket failed and ambiguous scenarios by matching step/hook
+   * error messages against regular expressions (e.g. "Code Exception",
+   * "Environmental Error"). Only active when `displayErrorBuckets` is `true`.
+   */
+  errorBuckets?: ErrorBucketRule[];
+}
+
+export interface ErrorBucketRule {
+  /** Display name of the error bucket */
+  name: string;
+  /** Regular expression (string or RegExp) matched against the step/hook error message */
+  pattern: string | RegExp;
+  /** Optional RegExp flags when `pattern` is a string (defaults to `'i'`) */
+  flags?: string;
+}
+
+export interface ErrorBucketSummary {
+  /** Number of failed/ambiguous scenarios per bucket name */
+  counts: Record<string, number>;
+  /** Total failed/ambiguous scenarios bucketed */
+  total: number;
 }
 
 export type SupportedLanguage = 'en' | 'es' | 'fr' | 'pt' | 'ar';
@@ -269,6 +297,11 @@ export interface Scenario {
   end_timestamp?: string;
   startTime?: string;
   endTime?: string;
+  /**
+   * Error bucket name assigned to a failed or ambiguous scenario when
+   * `displayErrorBuckets` is enabled. Used for the scenario card badge.
+   */
+  errorBucket?: string;
 }
 
 export interface Feature {
@@ -318,6 +351,11 @@ export interface Feature {
   pending: number;
   ambiguous: number;
   tags?: Array<{ name: string; line: number }>;
+  /**
+   * Error buckets for this feature's failed and ambiguous scenarios, set on
+   * feature pages when `displayErrorBuckets` is enabled.
+   */
+  errorBuckets?: ErrorBucketSummary;
 }
 
 export interface Suite {
@@ -378,4 +416,5 @@ export interface Suite {
     passedPercentage?: string | number;
   };
   totalTime: number;
+  errorBuckets?: ErrorBucketSummary;
 }

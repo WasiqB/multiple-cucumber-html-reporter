@@ -10,7 +10,8 @@ export interface ImageLinks {
   featureListTable: string;
   featureListPage: string;
   featureDetailMetadata: string;
-  featureDetailChart: string;
+  featureDetailChart1: string;
+  featureDetailChart2: string;
   featureDetailPage: string;
   scenarioListTable: string;
   scenarioSuccess: string;
@@ -28,6 +29,7 @@ export interface ImageLinks {
   legacyAttachment: string;
   emailableReport: string;
   featureListPageEs: string;
+  featureListPagePt: string;
   featureListPageFr: string;
   featureListPageAr: string;
 }

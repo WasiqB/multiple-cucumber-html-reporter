@@ -527,3 +527,27 @@ Need help assembling your options? Use the interactive [Config Builder](/config-
     }
   }}
 />
+
+## Error Bucketing Options
+
+Group failed and ambiguous scenarios into named categories by matching their error messages against regular expressions. See the [Error Bucketing guide](/docs/error-bucketing) for configuration examples and pattern recipes.
+
+<TypeTable
+  type={{
+    displayErrorBuckets: {
+      description: <>
+        When <code>true</code>, classifies failed and ambiguous scenarios using the rules in <code>errorBuckets</code> and renders an Error Buckets donut chart on the dashboard and Error Buckets counter tiles in the email-able report. Disabled by default so existing reports remain unchanged unless opted in.
+      </>,
+      type: 'boolean',
+      default: false,
+      typeDescription: 'boolean'
+    },
+    errorBuckets: {
+      description: <>
+        Ordered array of <code>&#123; name: string; pattern: string | RegExp; flags?: string &#125;</code> rules matched against failed/ambiguous step and hook error messages. Only active when <code>displayErrorBuckets: true</code>. Unmatched failures (or failures without an error message) fall back to the localized <code>Other</code> bucket. See the <a href="/docs/error-bucketing">Error Bucketing guide</a>.
+      </>,
+      type: 'ErrorBucketRule[]',
+      typeDescription: 'Array<{ name: string; pattern: string | RegExp; flags?: string }>'
+    }
+  }}
+/>
