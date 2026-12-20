@@ -213,7 +213,7 @@ function PreviewStage({ feature, imageIndex, images, onSelect, onStep, onExpand,
     else if (right > strip.scrollLeft + strip.clientWidth) {
       strip.scrollTo({ left: right - strip.clientWidth + 8, behavior: 'smooth' });
     }
-  }, [imageIndex]);
+  }, [feature.title, imageIndex]);
 
   return (
     <section
@@ -452,7 +452,7 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
   };
 
   return (
-    <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-hidden m-2 sm:m-4 md:m-8 lg:m-10'>
+    <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-clip m-2 sm:m-4 md:m-8 lg:m-10'>
       {/* Hero Section */}
       <section className='pt-10 sm:pt-16 md:pt-28 lg:pt-32 px-3 sm:px-6'>
         <div className='container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center'>
