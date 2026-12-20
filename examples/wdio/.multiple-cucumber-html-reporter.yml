@@ -11,6 +11,10 @@ durationAggregation: sum
 pageTitle: 'My WDIO Typescript Sample'
 reportName: 'WDIO Cucumber JS Report'
 metadataFilePath: ./reports/metadata.json
+displayErrorBuckets: true
+errorBuckets:
+  - name: 'Application Error'
+    pattern: 'This will fail'
 customData: 
   projectName: 'WebDriverIO sample project'
   release: '1.2.0'

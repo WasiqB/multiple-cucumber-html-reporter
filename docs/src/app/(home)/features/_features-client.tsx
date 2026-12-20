@@ -1,14 +1,25 @@
 'use client';
 
-import { CheckCircle2 } from 'lucide-react';
-import { motion } from 'motion/react';
+import {
+  BarChart3,
+  Bug,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  type LucideIcon,
+  Mail,
+  Maximize2,
+  Palette,
+  SlidersHorizontal,
+  Table2,
+} from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { buttonVariants } from '@/components/ui/button';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import imagesDataJson from '@/data/image-links.json';
 import type { ImageLinks } from '@/data/types';
 import { cn } from '@/lib/cn';
@@ -18,43 +29,68 @@ const heroData = {
   titleLine1: 'Powerful reporting for',
   titleLine2: 'modern BDD',
   description:
-    'Discover the features that make multiple CucumberHTML reporter the preferred reporter for engineering teams. Build trust through visibility.',
+    'Discover the features that make Multiple Cucumber HTML Reporter the preferred reporter for engineering teams. Build trust through visibility.',
   primaryLink: { label: 'Install Library', url: '/docs/installation' },
   image: 'featureCharts1' as keyof ImageLinks,
 };
 
-const accordionData = {
+interface FeatureItem {
+  title: string;
+  icon: LucideIcon;
+  countLabel: string;
+  pointers: string[];
+  images: (keyof ImageLinks)[];
+  imageLabels: string[];
+}
+
+const featuresData: { title: string; description: string; items: FeatureItem[] } = {
   title: 'Unmatched Capabilities',
   description: 'Deep dive into the specialized features that set us apart from standard reporters.',
   items: [
     {
       title: 'Rich Metadata and Environment Info',
+      icon: SlidersHorizontal,
+      countLabel: '2 views',
       pointers: [
         'Capture OS, Browser, and Device information automatically',
         'Custom metadata fields for CI/CD pipeline details',
         'Environment-specific tags and labels',
         'Automated platform detection',
       ],
-      images: ['featureListMetadata', 'featureDetailMetadata'] as (keyof ImageLinks)[],
+      images: ['featureListMetadata', 'featureDetailMetadata'],
+      imageLabels: ['Metadata on the features overview', 'Metadata on the feature detail page'],
     },
     {
       title: 'Interactive Analytics Dashboards',
+      icon: BarChart3,
+      countLabel: '4 views',
       pointers: [
         'Detailed pass/fail distribution charts',
         'Test performance trend analysis',
         'Detailed charts for features, scenarios and scenario steps',
         'OS, Browser, and Device-specific charts',
         'Top tags and slow steps featured charts',
+        'Opt-in regex-based Error Bucketing donut charts on the dashboard and feature pages',
       ],
-      images: ['featureCharts1', 'featureCharts2', 'featureDetailChart'] as (keyof ImageLinks)[],
+      images: ['featureCharts1', 'featureCharts2', 'featureDetailChart1', 'featureDetailChart2'],
+      imageLabels: [
+        'Dashboard charts (1)',
+        'Dashboard charts (2)',
+        'Feature detail charts (1)',
+        'Feature detail charts (2)',
+      ],
     },
     {
       title: 'Advanced Diagnostics',
+      icon: Bug,
+      countLabel: '7 views',
       pointers: [
         'Clean, formatted stack traces with syntax highlighting',
         'Attached screenshots and video capture on failure',
         'Attached logs for better debugging',
         'Step-by-step execution logs',
+        'Error bucket badges on failed and ambiguous scenarios for faster failure triage',
+        'Supports both Cucumber JSON and Cucumber Messages (NDJSON) with media externalization',
       ],
       images: [
         'scenarioSuccess',
@@ -64,46 +100,65 @@ const accordionData = {
         'attachJson',
         'attachVideo',
         'legacyAttachment',
-      ] as (keyof ImageLinks)[],
+      ],
+      imageLabels: [
+        'Passed scenario with steps',
+        'Attached error details',
+        'Attached log',
+        'Attached screenshot',
+        'Attached JSON',
+        'Attached video',
+        'Inline attachments',
+      ],
     },
     {
       title: 'Rich and Detailed Feature and Scenario Tables',
+      icon: Table2,
+      countLabel: '2 views',
       pointers: [
-        'Detailed table for feature and scenario',
-        'Easy to understand stats for each features and scenarios',
-        'User friendly filtering of records',
+        'Detailed tables for features and scenarios',
+        'Easy-to-understand stats for every feature and scenario',
+        'User-friendly filtering and sorting of records',
         'Quick navigation between features and scenarios',
       ],
-      images: ['featureListTable', 'scenarioListTable'] as (keyof ImageLinks)[],
+      images: ['featureListTable', 'scenarioListTable'],
+      imageLabels: ['Features table', 'Scenarios table'],
     },
     {
       title: 'Customize report to your Brand',
+      icon: Palette,
+      countLabel: '2 views',
       pointers: [
-        'Customize the report title and sub title',
-        'Customize the report logo (Coming soon!)',
-        'Customize the report footer',
+        'Customize the report title, subtitle, and footer',
+        'Add your own brand logo alongside custom CSS and JavaScript',
+        'Configure via the mchr CLI, config files, or interactive Config Builder',
       ],
-      images: ['reportHeader', 'reportFooter'] as (keyof ImageLinks)[],
+      images: ['reportHeader', 'reportFooter'],
+      imageLabels: ['Custom report header', 'Custom report footer'],
     },
     {
       title: 'Email Report',
-      pointers: ['Generate Emailable Report', 'Send report to stakeholders directly'],
-      images: ['emailableReport'] as (keyof ImageLinks)[],
+      icon: Mail,
+      countLabel: '1 view',
+      pointers: [
+        'Generate a standalone email-able report to share with stakeholders directly',
+        'Includes feature and scenario summaries, slowest scenarios, and Error Buckets stat counters',
+        'Respects your configured report language and light/dark color scheme',
+      ],
+      images: ['emailableReport'],
+      imageLabels: ['Email-able report'],
     },
     {
       title: 'Localized Reports',
+      icon: Globe,
+      countLabel: '5 languages',
       pointers: [
         'Choose English (default), Spanish, French, Portuguese, or Arabic for report labels',
         'Arabic reports use a right-to-left layout',
         'The language setting applies to both the main report and the emailable report',
       ],
-      images: [
-        'featureListPage',
-        'featureListPageEs',
-        'featureListPageFr',
-        'featureListPageAr',
-      ] as (keyof ImageLinks)[],
-      imageLabels: ['English', 'Spanish', 'French', 'Arabic'],
+      images: ['featureListPage', 'featureListPageEs', 'featureListPagePt', 'featureListPageFr', 'featureListPageAr'],
+      imageLabels: ['English', 'Spanish', 'Portuguese', 'French', 'Arabic'],
     },
   ],
 };
@@ -114,8 +169,246 @@ const ctaData = {
   primaryLink: { label: 'Get Started', url: '/docs' },
 };
 
+const navButtonClass =
+  'inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-sm transition-colors hover:border-emerald-500/50 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-emerald-400';
+
+function FeaturePointers({ pointers, className }: { pointers: string[]; className?: string }) {
+  return (
+    <ul className={cn('space-y-2.5', className)}>
+      {pointers.map((pointer, idx) => (
+        <li key={idx} className='flex items-start gap-2.5 text-zinc-600 dark:text-zinc-400'>
+          <CheckCircle2 className='mt-0.5 h-4 w-4 shrink-0 text-emerald-500' />
+          <span className='text-sm leading-relaxed'>{pointer}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+interface PreviewStageProps {
+  feature: FeatureItem;
+  imageIndex: number;
+  images: ImageLinks;
+  onSelect: (index: number) => void;
+  onStep: (delta: number) => void;
+  onExpand: () => void;
+  onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
+}
+
+function PreviewStage({ feature, imageIndex, images, onSelect, onStep, onExpand, onKeyDown }: PreviewStageProps) {
+  const total = feature.images.length;
+  const hasMultiple = total > 1;
+  const label = feature.imageLabels[imageIndex] ?? `Screenshot ${imageIndex + 1}`;
+  const thumbStripRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active thumbnail visible inside the horizontally scrollable strip.
+  useEffect(() => {
+    const strip = thumbStripRef.current;
+    const active = strip?.querySelector<HTMLElement>(`[data-thumb-index="${imageIndex}"]`);
+    if (!strip || !active) return;
+    const left = active.offsetLeft - strip.offsetLeft;
+    const right = left + active.offsetWidth;
+    if (left < strip.scrollLeft) strip.scrollTo({ left: left - 8, behavior: 'smooth' });
+    else if (right > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollTo({ left: right - strip.clientWidth + 8, behavior: 'smooth' });
+    }
+  }, [imageIndex]);
+
+  return (
+    <section
+      aria-label={`${feature.title} screenshots`}
+      onKeyDown={onKeyDown}
+      className='overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl sm:rounded-3xl dark:border-zinc-800 dark:bg-zinc-950'
+    >
+      {/* Stage top bar: caption, counter, navigation and expand */}
+      <div className='flex items-center justify-between gap-2 border-b border-zinc-200 px-3 py-2.5 sm:gap-3 sm:px-4 dark:border-zinc-800'>
+        <div className='min-w-0'>
+          <p className='truncate text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400'>
+            {feature.title}
+          </p>
+          <p className='truncate text-sm font-medium text-zinc-800 dark:text-zinc-100' aria-live='polite'>
+            {label}
+          </p>
+        </div>
+        <div className='flex shrink-0 items-center gap-1.5 sm:gap-2'>
+          {hasMultiple && (
+            <>
+              <button
+                type='button'
+                onClick={() => onStep(-1)}
+                aria-label='Previous screenshot'
+                className={navButtonClass}
+              >
+                <ChevronLeft className='size-4' />
+              </button>
+              <span className='min-w-12 rounded-full bg-zinc-100 px-2 py-1 text-center text-xs font-semibold tabular-nums text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'>
+                {imageIndex + 1} / {total}
+              </span>
+              <button type='button' onClick={() => onStep(1)} aria-label='Next screenshot' className={navButtonClass}>
+                <ChevronRight className='size-4' />
+              </button>
+            </>
+          )}
+          <button type='button' onClick={onExpand} aria-label='View screenshot full size' className={navButtonClass}>
+            <Maximize2 className='size-4' />
+          </button>
+        </div>
+      </div>
+
+      {/* Uncropped screenshot canvas */}
+      <button
+        type='button'
+        onClick={onExpand}
+        aria-label={`Enlarge screenshot: ${label}`}
+        className='group relative block w-full cursor-zoom-in bg-zinc-100/80 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 sm:p-3 dark:bg-zinc-900/80'
+      >
+        <div className='relative aspect-16/10 w-full overflow-hidden rounded-lg border border-zinc-200 bg-white sm:rounded-xl dark:border-zinc-800 dark:bg-zinc-950'>
+          <AnimatePresence mode='wait' initial={false}>
+            <motion.div
+              key={`${feature.title}-${imageIndex}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className='absolute inset-0'
+            >
+              <Image
+                src={images[feature.images[imageIndex]]}
+                alt={`${feature.title} - ${label}`}
+                fill
+                sizes='(min-width: 1024px) 40rem, 100vw'
+                className='object-contain'
+              />
+            </motion.div>
+          </AnimatePresence>
+          <span className='pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-zinc-900/80 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'>
+            <Maximize2 className='size-3' /> Enlarge
+          </span>
+        </div>
+      </button>
+
+      {/* Clickable thumbnail strip */}
+      {hasMultiple && (
+        <div
+          ref={thumbStripRef}
+          className='relative flex gap-2 overflow-x-auto border-t border-zinc-200 px-3 py-3 sm:px-4 dark:border-zinc-800'
+        >
+          {feature.images.map((img, idx) => {
+            const isActive = idx === imageIndex;
+            const thumbLabel = feature.imageLabels[idx] ?? `Screenshot ${idx + 1}`;
+            return (
+              <button
+                key={img}
+                type='button'
+                data-thumb-index={idx}
+                onClick={() => onSelect(idx)}
+                aria-label={`Show screenshot ${idx + 1}: ${thumbLabel}`}
+                aria-current={isActive ? 'true' : undefined}
+                className={cn(
+                  'group/thumb flex w-24 shrink-0 flex-col gap-1 rounded-lg border p-1 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:w-28',
+                  isActive
+                    ? 'border-emerald-500 bg-emerald-50/60 ring-2 ring-emerald-500/40 dark:bg-emerald-950/30'
+                    : 'border-zinc-200 opacity-75 hover:border-emerald-500/40 hover:opacity-100 dark:border-zinc-800',
+                )}
+              >
+                <span className='relative block aspect-16/10 w-full overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-900'>
+                  <Image src={images[img]} alt='' fill sizes='7rem' className='object-contain' />
+                </span>
+                <span
+                  className={cn(
+                    'line-clamp-2 px-0.5 text-[10px] leading-tight font-medium sm:text-[11px]',
+                    isActive ? 'text-emerald-700 dark:text-emerald-300' : 'text-zinc-500 dark:text-zinc-400',
+                  )}
+                >
+                  {thumbLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
   const images = imagesDataJson as ImageLinks;
+  const items = featuresData.items;
+  const [activeFeature, setActiveFeature] = useState(0);
+  const [imageIndex, setImageIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const pillRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const feature = items[activeFeature];
+  const total = feature.images.length;
+  const label = feature.imageLabels[imageIndex] ?? `Screenshot ${imageIndex + 1}`;
+
+  const selectFeature = useCallback((index: number) => {
+    setActiveFeature(index);
+    setImageIndex(0);
+  }, []);
+
+  const selectImage = useCallback(
+    (index: number) => {
+      setImageIndex(((index % total) + total) % total);
+    },
+    [total],
+  );
+
+  const stepImage = useCallback(
+    (delta: number) => {
+      setImageIndex((current) => (current + delta + total) % total);
+    },
+    [total],
+  );
+
+  const handleArrowKeys = useCallback(
+    (event: KeyboardEvent<HTMLElement>) => {
+      if (total < 2) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepImage(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepImage(1);
+      }
+    },
+    [stepImage, total],
+  );
+
+  // Left/Right arrow keys browse screenshots while the lightbox is open.
+  useEffect(() => {
+    if (!lightboxOpen || total < 2) return;
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepImage(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepImage(1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen, stepImage, total]);
+
+  // Keep the active mobile pill in view inside its scrollable bar.
+  useEffect(() => {
+    const pill = pillRefs.current[activeFeature];
+    const bar = pill?.parentElement;
+    if (!pill || !bar) return;
+    bar.scrollTo({ left: pill.offsetLeft - bar.offsetLeft - 12, behavior: 'smooth' });
+  }, [activeFeature]);
+
+  const stageProps: PreviewStageProps = {
+    feature,
+    imageIndex,
+    images,
+    onSelect: selectImage,
+    onStep: stepImage,
+    onExpand: () => setLightboxOpen(true),
+    onKeyDown: handleArrowKeys,
+  };
 
   return (
     <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-hidden m-2 sm:m-4 md:m-8 lg:m-10'>
@@ -179,117 +472,242 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
 
       {stats}
 
-      {/* Detailed Features Accordion Section */}
-      <section className='container mx-auto px-3 sm:px-6 max-w-6xl py-8 sm:py-12'>
-        <div className='text-center mb-10 sm:mb-16'>
-          <h2 className='text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-6'>{accordionData.title}</h2>
+      {/* Interactive Feature Showcase */}
+      <section className='container mx-auto px-3 sm:px-6 max-w-7xl py-8 sm:py-12'>
+        <div className='text-center mb-8 sm:mb-12'>
+          <h2 className='text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-6'>{featuresData.title}</h2>
           <p className='text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto'>
-            {accordionData.description}
+            {featuresData.description}
           </p>
         </div>
 
-        <Accordion type='single' collapsible className='w-full space-y-3 sm:space-y-4' defaultValue='item-0'>
-          {accordionData.items.map((item, idx) => (
-            <AccordionItem
-              key={idx}
-              value={`item-${idx}`}
-              className='border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl overflow-hidden px-1 sm:px-2 data-[state=open]:bg-emerald-50/30 dark:data-[state=open]:bg-emerald-950/10 transition-all duration-300'
-            >
-              <AccordionTrigger className='hover:no-underline py-4 sm:py-6 px-3 sm:px-6 md:px-8 group'>
-                <div className='flex items-center gap-3 sm:gap-4 text-left'>
-                  <span className='flex size-7 sm:size-8 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold shrink-0'>
-                    {idx + 1}
+        {/* Mobile & tablet: scrollable feature pills, details, then the preview stage */}
+        <div className='flex flex-col gap-4 lg:hidden'>
+          <div
+            role='tablist'
+            aria-label='Features'
+            className='-mx-3 flex snap-x gap-2 overflow-x-auto px-3 pb-2 sm:-mx-6 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+          >
+            {items.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = idx === activeFeature;
+              return (
+                <button
+                  key={item.title}
+                  ref={(el) => {
+                    pillRefs.current[idx] = el;
+                  }}
+                  type='button'
+                  role='tab'
+                  aria-selected={isActive}
+                  onClick={() => selectFeature(idx)}
+                  className={cn(
+                    'flex shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
+                    isActive
+                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-md dark:border-emerald-500 dark:bg-emerald-500 dark:text-emerald-950'
+                      : 'border-zinc-200 bg-white text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300',
+                  )}
+                >
+                  <Icon className='size-4' />
+                  {item.title}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className='rounded-2xl border border-zinc-200 bg-zinc-50/60 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/40'>
+            <AnimatePresence mode='wait' initial={false}>
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
+              >
+                <div className='mb-3 flex items-center justify-between gap-3'>
+                  <h3 className='text-lg font-bold text-zinc-900 sm:text-xl dark:text-zinc-50'>{feature.title}</h3>
+                  <span className='shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'>
+                    {feature.countLabel}
                   </span>
-                  <h3 className='text-lg sm:text-xl md:text-2xl font-bold group-data-[state=open]:text-emerald-600 dark:group-data-[state=open]:text-emerald-400 transition-colors'>
-                    {item.title}
-                  </h3>
                 </div>
-              </AccordionTrigger>
-              <AccordionContent className='px-3 sm:px-6 md:px-8 pb-6 sm:pb-8'>
-                <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center'>
-                  <div className='flex flex-col gap-4 sm:gap-6'>
-                    <ul className='space-y-3 sm:space-y-4'>
-                      {item.pointers.map((pointer, pIdx) => (
-                        <motion.li
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          transition={{ delay: pIdx * 0.1 }}
-                          key={pIdx}
-                          className='flex items-start gap-3 text-zinc-600 dark:text-zinc-400'
-                        >
-                          <CheckCircle2 className='h-4 w-4 sm:h-5 sm:w-5 text-emerald-500 shrink-0 mt-0.5' />
-                          <span className='text-sm sm:text-base leading-relaxed'>{pointer}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className='relative group'>
-                    <Carousel className='w-full'>
-                      <CarouselContent>
-                        {item.images.map((img, imgIdx) => (
-                          <CarouselItem key={imgIdx}>
-                            <Dialog>
-                              <DialogTrigger asChild>
-                                <motion.div
-                                  initial={{ opacity: 0, scale: 0.95 }}
-                                  whileInView={{ opacity: 1, scale: 1 }}
-                                  className='relative rounded-xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-xl aspect-video cursor-zoom-in group/img'
-                                >
-                                  <Image
-                                    src={images[img]}
-                                    alt={`${item.title} - ${item.imageLabels?.[imgIdx] ?? imgIdx + 1}`}
-                                    fill
-                                    sizes='(min-width: 1024px) 36rem, 100vw'
-                                    className='object-cover transition-transform duration-500 group-hover/img:scale-105'
-                                  />
-                                  <div className='absolute inset-0 bg-black/0 group-hover/img:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover/img:opacity-100'>
-                                    <div className='bg-white/90 dark:bg-zinc-900/90 p-2 rounded-full shadow-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider scale-90 group-hover/img:scale-100 transition-transform'>
-                                      Click to enlarge
-                                    </div>
-                                  </div>
-                                </motion.div>
-                              </DialogTrigger>
-                              <DialogContent className='max-w-[95vw] sm:max-w-[95vw] h-[90vh] p-0 border-none bg-black/40 backdrop-blur-sm shadow-none focus:outline-none flex items-center justify-center'>
-                                <div className='relative w-full h-full p-2 sm:p-4 md:p-12'>
-                                  <Image
-                                    src={images[img]}
-                                    alt={item.title}
-                                    fill
-                                    sizes='95vw'
-                                    className='object-contain transition-all duration-300'
-                                    priority
-                                  />
-                                </div>
-                              </DialogContent>
-                            </Dialog>
-                            {item.imageLabels?.[imgIdx] && (
-                              <p className='mt-2 text-center text-xs font-medium text-zinc-500 dark:text-zinc-400'>
-                                {item.imageLabels[imgIdx]}
-                              </p>
-                            )}
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                      {item.images.length > 1 && (
-                        <>
-                          <CarouselPrevious
-                            className='left-1 sm:left-2 opacity-70 hover:opacity-100 transition-all bg-white/90 dark:bg-zinc-900/90 border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-md'
-                            size='icon'
-                          />
-                          <CarouselNext
-                            className='right-1 sm:right-2 opacity-70 hover:opacity-100 transition-all bg-white/90 dark:bg-zinc-900/90 border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-md'
-                            size='icon'
-                          />
-                        </>
+                <FeaturePointers pointers={feature.pointers} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <PreviewStage {...stageProps} />
+        </div>
+
+        {/* Desktop: feature list on the left, sticky preview stage on the right */}
+        <div className='hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-8'>
+          <div
+            role='tablist'
+            aria-orientation='vertical'
+            aria-label='Features'
+            className='flex flex-col gap-2.5 lg:col-span-5'
+          >
+            {items.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = idx === activeFeature;
+              return (
+                <div
+                  key={item.title}
+                  className={cn(
+                    'relative overflow-hidden rounded-2xl border transition-colors',
+                    isActive
+                      ? 'border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/20'
+                      : 'border-zinc-200 bg-white hover:border-emerald-500/30 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900/60',
+                  )}
+                >
+                  <span
+                    aria-hidden='true'
+                    className={cn(
+                      'absolute inset-y-0 left-0 w-1 bg-emerald-500 transition-opacity',
+                      isActive ? 'opacity-100' : 'opacity-0',
+                    )}
+                  />
+                  <button
+                    type='button'
+                    role='tab'
+                    aria-selected={isActive}
+                    onClick={() => selectFeature(idx)}
+                    className='flex w-full items-center gap-3 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500'
+                  >
+                    <span
+                      className={cn(
+                        'flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors',
+                        isActive
+                          ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950'
+                          : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400',
                       )}
-                    </Carousel>
-                  </div>
+                    >
+                      <Icon className='size-4.5' />
+                    </span>
+                    <span
+                      className={cn(
+                        'flex-1 text-base font-bold transition-colors',
+                        isActive ? 'text-emerald-700 dark:text-emerald-300' : 'text-zinc-800 dark:text-zinc-100',
+                      )}
+                    >
+                      {item.title}
+                    </span>
+                    <span
+                      className={cn(
+                        'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                        isActive
+                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                          : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400',
+                      )}
+                    >
+                      {item.countLabel}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        key='pointers'
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        className='overflow-hidden'
+                      >
+                        <FeaturePointers pointers={item.pointers} className='px-4 pt-0.5 pb-4 pl-16' />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+              );
+            })}
+          </div>
+
+          <div className='lg:sticky lg:top-24 lg:col-span-7'>
+            <PreviewStage {...stageProps} />
+          </div>
+        </div>
       </section>
+
+      {/* Screenshot lightbox with prev/next navigation */}
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent className='flex h-[92vh] max-w-[96vw] flex-col gap-0 overflow-hidden border-none bg-zinc-950/95 p-0 text-white shadow-2xl ring-0 sm:max-w-[96vw] [&_[data-slot=dialog-close]]:text-white [&_[data-slot=dialog-close]]:hover:bg-white/10'>
+          <div className='flex items-center gap-3 border-b border-white/10 py-3 pr-14 pl-4 sm:pl-6'>
+            <div className='min-w-0 flex-1'>
+              <DialogTitle className='truncate text-sm font-semibold text-white sm:text-base'>
+                {feature.title}
+              </DialogTitle>
+              <DialogDescription className='truncate text-xs text-zinc-300 sm:text-sm'>{label}</DialogDescription>
+            </div>
+            {total > 1 && (
+              <div className='flex shrink-0 items-center gap-2'>
+                <button
+                  type='button'
+                  onClick={() => stepImage(-1)}
+                  aria-label='Previous screenshot'
+                  className='inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+                >
+                  <ChevronLeft className='size-4' />
+                </button>
+                <span className='min-w-12 rounded-full bg-white/10 px-2 py-1 text-center text-xs font-semibold tabular-nums'>
+                  {imageIndex + 1} / {total}
+                </span>
+                <button
+                  type='button'
+                  onClick={() => stepImage(1)}
+                  aria-label='Next screenshot'
+                  className='inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+                >
+                  <ChevronRight className='size-4' />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className='relative min-h-0 flex-1 p-2 sm:p-6'>
+            <AnimatePresence mode='wait' initial={false}>
+              <motion.div
+                key={`lb-${feature.title}-${imageIndex}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className='absolute inset-2 sm:inset-6'
+              >
+                <Image
+                  src={images[feature.images[imageIndex]]}
+                  alt={`${feature.title} - ${label}`}
+                  fill
+                  sizes='96vw'
+                  className='object-contain'
+                  priority
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {total > 1 && (
+            <div className='flex flex-wrap items-center justify-center gap-1.5 border-t border-white/10 px-4 py-3'>
+              {feature.images.map((img, idx) => {
+                const isActive = idx === imageIndex;
+                return (
+                  <button
+                    key={img}
+                    type='button'
+                    onClick={() => selectImage(idx)}
+                    aria-label={`Show screenshot ${idx + 1}: ${feature.imageLabels[idx] ?? idx + 1}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={cn(
+                      'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400',
+                      isActive ? 'bg-emerald-500 text-emerald-950' : 'bg-white/10 text-zinc-300 hover:bg-white/20',
+                    )}
+                  >
+                    {feature.imageLabels[idx] ?? idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Ready to Upgrade CTA */}
       <section className='container mx-auto px-3 sm:px-6 max-w-5xl mb-8 sm:mb-12'>
