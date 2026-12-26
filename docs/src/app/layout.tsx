@@ -10,7 +10,7 @@ import { Suspense } from 'react';
 import analytics from '@/data/analytics.json';
 import { cn } from '@/lib/cn';
 import { baseUrl, createMetadata } from '@/lib/metadata';
-import { isProd } from '@/lib/shared';
+import { absoluteUrl, isProd } from '@/lib/shared';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -21,7 +21,7 @@ const inter = Inter({
 export const metadata: Metadata = createMetadata({
   title: {
     template: '%s | Multiple Cucumber HTML Reporter',
-    default: 'Cucumber HTML Reporter & Dashboard | Shareable Reports',
+    default: 'Multiple Cucumber HTML Reporter — Cucumber HTML Reports & Dashboard',
   },
   applicationName: 'Multiple Cucumber HTML Reporter',
   description:
@@ -43,7 +43,7 @@ export const metadata: Metadata = createMetadata({
   creator: 'Wasiq Bhamla',
   publisher: 'Wasiq Bhamla',
   alternates: {
-    canonical: new URL('/', baseUrl).toString(),
+    canonical: absoluteUrl('/'),
   },
   robots: {
     index: true,
@@ -63,9 +63,10 @@ export const metadata: Metadata = createMetadata({
   openGraph: {
     type: 'website',
     siteName: 'Multiple Cucumber HTML Reporter',
-    title: 'Cucumber HTML Reporter & Dashboard | Shareable Reports',
+    title: 'Multiple Cucumber HTML Reporter — Cucumber HTML Reports & Dashboard',
     description:
       'Generate beautiful, interactive HTML reports for Cucumber. Features include shareable email reports, multi-language support, and deep BDD insights.',
+    url: absoluteUrl('/'),
     images: [
       {
         url: '/images/logo.png',
@@ -79,7 +80,7 @@ export const metadata: Metadata = createMetadata({
   twitter: {
     card: 'summary_large_image',
     creator: 'Wasiq Bhamla',
-    title: 'Cucumber HTML Reporter & Dashboard | Shareable Reports',
+    title: 'Multiple Cucumber HTML Reporter — Cucumber HTML Reports & Dashboard',
     description:
       'Generate beautiful, interactive HTML reports for Cucumber. Features include shareable email reports, multi-language support, and deep BDD insights.',
     images: ['/images/logo.png'],

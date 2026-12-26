@@ -7,6 +7,7 @@ import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaGithub, FaGitlab, FaJenkins } from 'react-icons/fa6';
+import { CtaBand, PrimaryCta, SecondaryCta } from '@/components/marketing';
 import { buttonVariants } from '@/components/ui/button';
 import { Terminal } from '@/components/ui/terminal';
 import imageDataJson from '@/data/image-links.json';
@@ -24,7 +25,7 @@ const howItWorksData = {
     titleLine1: 'From Test Run to',
     titleLine2: 'Visual Insight.',
     description:
-      'Streamline your Cucumber testing workflow with our lightweight, high-performance reporting engine. Zero dependencies, maximum clarity.',
+      'Cucumber JSON or Cucumber Messages flow through mchr into an interactive HTML report and an optional Email-able Report.',
   },
   steps: [
     {
@@ -159,7 +160,7 @@ displayReportTime: true`,
       number: 3,
       title: 'Execute & Generate',
       description:
-        'Run your tests as you normally would. Then execute the Cucumber Reporter method, it will parse the Cucumber JSON output and transforms it into a beautiful interactive dashboard instantly.',
+        'Run your tests as you normally would. Then execute mchr. It parses Cucumber JSON or Cucumber Messages and writes an interactive HTML report, plus an Email-able Report when that option is enabled.',
       lang: 'bash',
       commands: [
         {
@@ -171,7 +172,7 @@ displayReportTime: true`,
 │
 └   Report ready:
   - Main Report:  /path/to/project/html-report/index.html
-  - Email Report: /path/to/project/html-report/email-report.html`,
+  - Email-able Report: /path/to/project/html-report/email-report.html`,
         },
       ],
     },
@@ -233,7 +234,7 @@ export default function HowItWorksPage() {
   const image = (imageDataJson as ImageLinks)[analysis.image];
 
   return (
-    <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-hidden m-2 sm:m-4 md:m-8 lg:m-10'>
+    <div className='flex flex-col gap-16 overflow-x-hidden pb-16 md:gap-20 md:pb-20'>
       {/* Header Section */}
       {hero && (
         <section className='pt-10 sm:pt-16 md:pt-28 lg:pt-32 pb-8 sm:pb-16 px-3 sm:px-6 text-center max-w-4xl mx-auto'>
@@ -250,6 +251,32 @@ export default function HowItWorksPage() {
           </motion.div>
         </section>
       )}
+
+      <section className='container mx-auto px-4 sm:px-6'>
+        <ol className='grid grid-cols-1 gap-3 md:grid-cols-4'>
+          {[
+            { step: '1', title: 'Cucumber JSON or Messages', detail: 'Your framework writes results after the run.' },
+            { step: '2', title: 'mchr reads the config', detail: 'CLI flags or a JSON, YAML, JS, or TS config file.' },
+            {
+              step: '3',
+              title: 'Interactive HTML report',
+              detail: 'Dashboard, features, scenarios, charts, and attachments.',
+            },
+            { step: '4', title: 'Email-able Report', detail: 'Optional standalone summary for stakeholders.' },
+          ].map((item) => (
+            <li
+              key={item.step}
+              className='rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950'
+            >
+              <span className='mb-2 inline-flex size-7 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white'>
+                {item.step}
+              </span>
+              <h2 className='font-bold'>{item.title}</h2>
+              <p className='mt-1 text-sm text-zinc-600 dark:text-zinc-400'>{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* Steps Content */}
       <div className='flex flex-col gap-16 md:gap-24 container mx-auto px-3 sm:px-6 max-w-5xl'>
@@ -445,7 +472,15 @@ export default function HowItWorksPage() {
           </section>
         )}
       </div>
-    </main>
+
+      <CtaBand
+        title='Generate your first report'
+        description='Follow the installation guide, or open Config Builder and run mchr against your Cucumber results.'
+      >
+        <PrimaryCta href='/docs/installation'>Install the reporter</PrimaryCta>
+        <SecondaryCta href='/config-builder'>Open Config Builder</SecondaryCta>
+      </CtaBand>
+    </div>
   );
 }
 

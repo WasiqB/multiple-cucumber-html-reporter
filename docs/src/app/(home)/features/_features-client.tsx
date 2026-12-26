@@ -18,6 +18,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { CtaBand, PrimaryCta, SecondaryCta, SectionHeading } from '@/components/marketing';
 import { buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import imagesDataJson from '@/data/image-links.json';
@@ -137,16 +138,16 @@ const featuresData: { title: string; description: string; items: FeatureItem[] }
       imageLabels: ['Custom report header', 'Custom report footer'],
     },
     {
-      title: 'Email Report',
+      title: 'Email-able Report',
       icon: Mail,
       countLabel: '1 view',
       pointers: [
-        'Generate a standalone email-able report to share with stakeholders directly',
+        'Generate a standalone Email-able Report to share with stakeholders directly',
         'Includes feature and scenario summaries, slowest scenarios, and Error Buckets stat counters',
         'Respects your configured report language and always uses a light theme',
       ],
       images: ['emailableReport'],
-      imageLabels: ['Email-able report'],
+      imageLabels: ['Email-able Report'],
     },
     {
       title: 'Localized Reports',
@@ -155,7 +156,7 @@ const featuresData: { title: string; description: string; items: FeatureItem[] }
       pointers: [
         'Choose English (default), Spanish, French, Portuguese, or Arabic for report labels',
         'Arabic reports use a right-to-left layout',
-        'The language setting applies to both the main report and the emailable report',
+        'The language setting applies to both the main report and the Email-able Report',
       ],
       images: ['featureListPage', 'featureListPageEs', 'featureListPagePt', 'featureListPageFr', 'featureListPageAr'],
       imageLabels: ['English', 'Spanish', 'Portuguese', 'French', 'Arabic'],
@@ -163,11 +164,43 @@ const featuresData: { title: string; description: string; items: FeatureItem[] }
   ],
 };
 
-const ctaData = {
-  title: 'Ready to upgrade your reports?',
-  description: 'Join over 6K+ engineers and teams delivering clearer BDD results every single day.',
-  primaryLink: { label: 'Get Started', url: '/docs' },
-};
+const overviewFeatures = [
+  {
+    title: 'Error Bucketing',
+    description: 'Opt-in regex buckets group related failures on the dashboard, feature pages, and Email-able Report.',
+  },
+  {
+    title: 'Cucumber Messages',
+    description: 'Ingest Cucumber Messages NDJSON or classic Cucumber JSON from any supported language binding.',
+  },
+  {
+    title: 'Email-able Report',
+    description:
+      'Generate a standalone Email-able Report with summaries that stakeholders can open without the full dashboard.',
+  },
+  {
+    title: 'mchr CLI',
+    description:
+      'Install the reporter globally and generate reports with mchr, including --messages and --email flags.',
+  },
+  {
+    title: 'i18n',
+    description:
+      'English, Spanish, French, Portuguese, and Arabic report labels, with right-to-left layout for Arabic.',
+  },
+  {
+    title: 'Custom metadata',
+    description: 'Show browser, device, platform, CI details, and custom run data on every report.',
+  },
+  {
+    title: 'Attachments',
+    description: 'Keep screenshots, videos, logs, JSON, and HTML embeddings next to the steps that produced them.',
+  },
+  {
+    title: 'Themes',
+    description: 'Light and dark report themes, plus custom logos, titles, footers, CSS, and JavaScript.',
+  },
+];
 
 const navButtonClass =
   'inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-sm transition-colors hover:border-emerald-500/50 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-emerald-400';
@@ -452,7 +485,7 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
   };
 
   return (
-    <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-clip m-2 sm:m-4 md:m-8 lg:m-10'>
+    <div className='flex flex-col gap-16 overflow-x-clip pb-16 md:gap-20 md:pb-20'>
       {/* Hero Section */}
       <section className='pt-10 sm:pt-16 md:pt-28 lg:pt-32 px-3 sm:px-6'>
         <div className='container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center'>
@@ -512,6 +545,25 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
       </section>
 
       {stats}
+
+      <section className='container mx-auto px-4 sm:px-6'>
+        <SectionHeading
+          eyebrow='At a glance'
+          title='The reporting features teams use every day'
+          description='Scan the core capabilities first, then open a feature below to inspect screenshots.'
+        />
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          {overviewFeatures.map((item) => (
+            <article
+              key={item.title}
+              className='rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950'
+            >
+              <h3 className='mb-2 font-bold'>{item.title}</h3>
+              <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Interactive Feature Showcase */}
       <section className='container mx-auto px-3 sm:px-6 max-w-7xl py-8 sm:py-12'>
@@ -760,39 +812,13 @@ export default function FeaturesPageClient({ stats }: { stats: ReactNode }) {
         </DialogContent>
       </Dialog>
 
-      {/* Ready to Upgrade CTA */}
-      <section className='container mx-auto px-3 sm:px-6 max-w-5xl mb-8 sm:mb-12'>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className='bg-emerald-900 rounded-2xl sm:rounded-[3rem] p-6 sm:p-10 md:p-16 text-center flex flex-col items-center shadow-2xl relative overflow-hidden'
-        >
-          {/* subtle decorative blur */}
-          <div className='absolute -top-32 -right-32 w-96 h-96 bg-emerald-500/20 blur-3xl rounded-full' />
-
-          <h2 className='text-2xl sm:text-3xl md:text-5xl font-extrabold text-white mb-4 sm:mb-6 relative z-10'>
-            {ctaData.title}
-          </h2>
-          <p className='text-emerald-100/90 text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-6 sm:mb-10 relative z-10'>
-            {ctaData.description}
-          </p>
-
-          <div className='flex flex-wrap justify-center gap-4 relative z-10 w-full sm:w-auto'>
-            {ctaData.primaryLink && (
-              <Link
-                href={ctaData.primaryLink.url}
-                className={cn(
-                  buttonVariants({ size: 'lg' }),
-                  'bg-emerald-400 hover:bg-emerald-300 text-emerald-950 hover:text-emerald-950 rounded-full font-bold px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base shadow-lg w-full sm:w-auto justify-center',
-                )}
-              >
-                {ctaData.primaryLink.label}
-              </Link>
-            )}
-          </div>
-        </motion.div>
-      </section>
-    </main>
+      <CtaBand
+        title='Ready to generate clearer reports?'
+        description='Start with the docs, or build a config file and run mchr against your Cucumber results.'
+      >
+        <PrimaryCta href='/docs'>Get Started</PrimaryCta>
+        <SecondaryCta href='/config-builder'>Open Config Builder</SecondaryCta>
+      </CtaBand>
+    </div>
   );
 }

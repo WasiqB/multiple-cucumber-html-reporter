@@ -197,7 +197,7 @@ export default function SponsorsPageClient({ curators }: { curators: ReactNode }
   const { hero, benefits, tiers, licenses, faq, cta } = sponsorsData;
 
   return (
-    <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-hidden m-2 sm:m-4 md:m-8 lg:m-10'>
+    <div className='flex flex-col gap-16 overflow-x-hidden pb-16 md:gap-20 md:pb-20'>
       {/* Hero Section */}
       {hero && (
         <section className='pt-10 sm:pt-16 md:pt-28 lg:pt-32 px-3 sm:px-6 flex flex-col items-center text-center'>
@@ -207,6 +207,9 @@ export default function SponsorsPageClient({ curators }: { curators: ReactNode }
             transition={{ duration: 0.6 }}
             className='max-w-3xl'
           >
+            <div className='mb-4 inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400'>
+              Keep the reporter maintained
+            </div>
             <h1 className='text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-4 sm:mb-6 text-balance'>
               {hero.titleLine1 || 'Support the future of'}{' '}
               {hero.titleLine2 && (
@@ -448,6 +451,6 @@ export default function SponsorsPageClient({ curators }: { curators: ReactNode }
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

@@ -194,6 +194,15 @@ Looking for advanced configurations, framework integrations (WebdriverIO, Cypres
 
 ---
 
+## ☁️ Cloud Reports waitlist & feedback
+
+Cloud Reports is in planning for hosted shareable links, run history, and team workflows. The open-source reporter stays MIT and free.
+
+- **Waitlist:** [Join on the Cloud page](https://www.multiple-cucumber-html-reporter.com/cloud#waitlist) or open the [Tally waitlist form](https://tally.so/r/DqeRPq).
+- **User survey:** [Take the 2-minute user survey](https://tally.so/r/o9O81e).
+
+---
+
 ## 🖼️ Feature Showcase
 
 ### Localized Reports

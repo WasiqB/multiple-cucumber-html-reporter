@@ -36,3 +36,11 @@ export const baseUrl = (() => {
   }
   return new URL('https://www.multiple-cucumber-html-reporter.com');
 })();
+
+/** Homepage URL without a trailing slash, matching Next.js metadata output. */
+export const siteUrl = baseUrl.origin;
+
+export function absoluteUrl(pathname = '/'): string {
+  if (pathname === '/' || pathname === '') return siteUrl;
+  return new URL(pathname, `${siteUrl}/`).toString().replace(/\/+$/, '');
+}

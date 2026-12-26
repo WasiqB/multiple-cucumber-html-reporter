@@ -1,20 +1,34 @@
 import type { Metadata } from 'next';
 import { ProjectStatsSection } from '@/components/project-stats-section';
-import { baseUrl, getReporterVersion } from '@/lib/shared';
+import { SponsorsSection } from '@/components/sponsors-section';
+import { absoluteUrl, baseUrl, getReporterVersion, siteUrl } from '@/lib/shared';
 import HomePageClient from './_home-client';
 
+const homeTitle = 'Multiple Cucumber HTML Reporter — Cucumber HTML Reports & Dashboard';
+const homeDescription =
+  'Generate beautiful, interactive HTML reports for Cucumber. Features include shareable email reports, multi-language support, and deep BDD insights.';
+
 export const metadata: Metadata = {
-  title: 'Cucumber HTML Reporter & Dashboard | Shareable Reports',
-  description:
-    'Generate beautiful, interactive HTML reports for Cucumber. Features include shareable email reports, multi-language support, and deep BDD insights.',
+  title: {
+    absolute: homeTitle,
+  },
+  description: homeDescription,
   alternates: {
-    canonical: new URL('/', baseUrl).toString(),
+    canonical: absoluteUrl('/'),
+  },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: absoluteUrl('/'),
+  },
+  twitter: {
+    title: homeTitle,
+    description: homeDescription,
   },
 };
 
 export default function HomePage() {
   const version = getReporterVersion();
-  const siteUrl = baseUrl.toString().replace(/\/+$/, '');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -25,8 +39,7 @@ export default function HomePage() {
         name: 'Multiple Cucumber HTML Reporter',
         alternateName: ['multiple-cucumber-html-reporter', 'MCHR'],
         url: siteUrl,
-        description:
-          'Generate beautiful, interactive HTML reports for Cucumber. Features include shareable email reports, multi-language support, and deep BDD insights.',
+        description: homeDescription,
       },
       {
         '@type': 'Organization',
@@ -34,6 +47,26 @@ export default function HomePage() {
         name: 'Multiple Cucumber HTML Reporter',
         url: siteUrl,
         logo: new URL('/images/logo.png', baseUrl).toString(),
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${siteUrl}#software`,
+        name: 'Multiple Cucumber HTML Reporter',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Cross-platform (Node.js)',
+        isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        codeRepository: 'https://github.com/WasiqB/multiple-cucumber-html-reporter',
+        url: 'https://www.multiple-cucumber-html-reporter.com/',
+        author: {
+          '@type': 'Person',
+          name: 'Wasiq Bhamla',
+          url: 'https://github.com/WasiqB',
+        },
       },
       {
         '@type': 'ItemList',
@@ -52,7 +85,7 @@ export default function HomePage() {
             '@type': 'SiteNavigationElement',
             position: 2,
             name: 'Features',
-            description: 'Rich metadata, visual analytics, charts, attachments, and email reporting.',
+            description: 'Rich metadata, visual analytics, charts, attachments, and Email-able Report.',
             url: new URL('/features', baseUrl).toString(),
           },
           {
@@ -98,6 +131,13 @@ export default function HomePage() {
             description: 'Connect on Discord, GitHub Discussions, and contribute.',
             url: new URL('/community', baseUrl).toString(),
           },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 9,
+            name: 'Cloud Reports',
+            description: 'Join the Cloud Reports waitlist and share feedback through the user survey.',
+            url: new URL('/cloud', baseUrl).toString(),
+          },
         ],
       },
     ],
@@ -106,7 +146,7 @@ export default function HomePage() {
   return (
     <>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HomePageClient version={version} stats={<ProjectStatsSection />} />
+      <HomePageClient version={version} stats={<ProjectStatsSection />} sponsors={<SponsorsSection />} />
     </>
   );
 }

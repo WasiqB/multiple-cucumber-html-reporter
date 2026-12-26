@@ -122,7 +122,7 @@ export default function ConfigBuilderPage() {
 
   return (
     <TooltipProvider delayDuration={150}>
-      <div className='min-h-screen bg-linear-to-b from-background via-muted/20 to-background'>
+      <div className='min-h-screen bg-linear-to-b from-background via-muted/20 to-background pt-4 md:pt-6'>
         {/* Header Hero Section */}
         <div className='relative overflow-hidden border-b border-border/40 bg-muted/30 py-8 sm:py-12 md:py-16'>
           <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-emerald-500/10 via-transparent to-transparent' />
