@@ -1,0 +1,561 @@
+[
+  {
+    "description": "  Feature description line one.\n  Feature description line two.",
+    "elements": [
+      {
+        "description": "    Scenario description text.",
+        "id": "parity-feature;tagged-scenario-with-description",
+        "keyword": "Scenario",
+        "line": 14,
+        "name": "Tagged scenario with description",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 1848530
+            },
+            "embeddings": [
+              {
+                "data": "YmVmb3JlLWhvb2stbG9n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "a background step",
+            "match": {
+              "location": "features/steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 621558
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "key",
+                      "value"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "env",
+                      "local"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "a background table:",
+            "match": {
+              "location": "features/steps.js:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 652119
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "name",
+                      "role"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Ada",
+                      "admin"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Linus",
+                      "user"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 16,
+            "name": "I use a data table:",
+            "match": {
+              "location": "features/steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 617539
+            }
+          },
+          {
+            "arguments": [
+              {
+                "content": "{ \"ok\": true }",
+                "line": 21
+              }
+            ],
+            "keyword": "Then ",
+            "line": 20,
+            "name": "I attach a doc string:",
+            "match": {
+              "location": "features/steps.js:21"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 611983
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "I attach a note",
+            "match": {
+              "location": "features/steps.js:24"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 504475
+            },
+            "embeddings": [
+              {
+                "data": "aGVsbG8tZnJvbS1zdGVw",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 199930
+            },
+            "embeddings": [
+              {
+                "data": "YWZ0ZXItaG9vay1sb2c=",
+                "mime_type": "text/plain"
+              }
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "name": "@feature-tag",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          },
+          {
+            "name": "@scenario-tag",
+            "line": 13
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "    Outline description",
+        "id": "parity-feature;outline-with-examples",
+        "keyword": "Scenario Outline",
+        "line": 35,
+        "name": "Outline with examples",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 131567
+            },
+            "embeddings": [
+              {
+                "data": "YmVmb3JlLWhvb2stbG9n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "a background step",
+            "match": {
+              "location": "features/steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 225433
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "key",
+                      "value"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "env",
+                      "local"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "a background table:",
+            "match": {
+              "location": "features/steps.js:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 230231
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 29,
+            "name": "I greet \"World\"",
+            "match": {
+              "location": "features/steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 509219
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 30,
+            "name": "the greeting is \"Hello\"",
+            "match": {
+              "location": "features/steps.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 308175
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 123796
+            },
+            "embeddings": [
+              {
+                "data": "YWZ0ZXItaG9vay1sb2c=",
+                "mime_type": "text/plain"
+              }
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "name": "@feature-tag",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          },
+          {
+            "name": "@outline-tag",
+            "line": 26
+          },
+          {
+            "name": "@example-tag",
+            "line": 32
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "    Outline description",
+        "id": "parity-feature;outline-with-examples",
+        "keyword": "Scenario Outline",
+        "line": 36,
+        "name": "Outline with examples",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 185288
+            },
+            "embeddings": [
+              {
+                "data": "YmVmb3JlLWhvb2stbG9n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "a background step",
+            "match": {
+              "location": "features/steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 227678
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "key",
+                      "value"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "env",
+                      "local"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "a background table:",
+            "match": {
+              "location": "features/steps.js:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 213673
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 29,
+            "name": "I greet \"Ada\"",
+            "match": {
+              "location": "features/steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 224851
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 30,
+            "name": "the greeting is \"Hi\"",
+            "match": {
+              "location": "features/steps.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 270072
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 119503
+            },
+            "embeddings": [
+              {
+                "data": "YWZ0ZXItaG9vay1sb2c=",
+                "mime_type": "text/plain"
+              }
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "name": "@feature-tag",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          },
+          {
+            "name": "@outline-tag",
+            "line": 26
+          },
+          {
+            "name": "@example-tag",
+            "line": 32
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "      Rule scenario description",
+        "id": "parity-feature;payments;rule-scenario",
+        "keyword": "Scenario",
+        "line": 45,
+        "name": "Rule scenario",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 147491
+            },
+            "embeddings": [
+              {
+                "data": "YmVmb3JlLWhvb2stbG9n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "a background step",
+            "match": {
+              "location": "features/steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 212841
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "key",
+                      "value"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "env",
+                      "local"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "a background table:",
+            "match": {
+              "location": "features/steps.js:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 253515
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 42,
+            "name": "a rule background step",
+            "match": {
+              "location": "features/steps.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 249113
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "the payment is accepted",
+            "match": {
+              "location": "features/steps.js:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 240513
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 210100
+            },
+            "embeddings": [
+              {
+                "data": "YWZ0ZXItaG9vay1sb2c=",
+                "mime_type": "text/plain"
+              }
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "name": "@feature-tag",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          },
+          {
+            "name": "@rule-scenario-tag",
+            "line": 44
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "parity-feature",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Parity feature",
+    "tags": [
+      {
+        "name": "@feature-tag",
+        "line": 1
+      },
+      {
+        "name": "@smoke",
+        "line": 1
+      }
+    ],
+    "uri": "features/parity.feature"
+  }
+]

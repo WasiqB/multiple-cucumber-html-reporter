@@ -84,7 +84,7 @@ Here are common queries, issues and solutions while setting up or using the repo
     Use the button in the report header. The choice is saved in `localStorage` under `theme`. With no saved choice, the report follows the operating system. Arabic reports are right-to-left as well.
   </Accordion>
   <Accordion title="Do Cucumber Messages reports include tags and data tables?">
-    Not today. The Messages reader copies steps, doc strings, attachments, errors, and start/end timestamps. It does not copy tags, scenario descriptions, data tables, or background steps. Use the legacy JSON files when you need those. See [Usage](/docs/usage#cucumber-messages).
+    Yes. The Messages reader copies tags, scenario descriptions, data tables, background steps on each scenario, doc strings, attachments, errors, and start/end timestamps. See [Usage](/docs/usage#cucumber-messages).
   </Accordion>
   <Accordion title="What do the numbers on the pie/donut charts mean?">
     The dashboard donut charts (Features, Scenarios, Steps) show the breakdown by status. The **legend shows the count** for each status (e.g. `Passed: 9`), the centre of the donut shows the **total**, and hovering a slice shows the count in the tooltip.
