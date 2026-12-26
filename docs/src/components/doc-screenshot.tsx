@@ -1,3 +1,4 @@
+import { DocScreenshotModal } from '@/components/doc-screenshot-modal';
 import imageLinksJson from '@/data/image-links.json';
 import type { ImageLinks } from '@/data/types';
 
@@ -43,20 +44,5 @@ export function getDocScreenshotUrl(name: DocScreenshotName): string {
 export function DocScreenshot({ name, alt, caption }: { name: DocScreenshotName; alt: string; caption?: string }) {
   const { width, height } = screenshotSize[name];
 
-  return (
-    <figure className='my-6 flex w-full flex-col items-center'>
-      <a
-        href={imageLinks[name]}
-        target='_blank'
-        rel='noreferrer'
-        className='block w-full overflow-hidden rounded-xl border border-fd-border bg-fd-card shadow-sm'
-      >
-        {/* Remote CDN screenshots bypass the Next.js optimizer, which cannot fetch this host here. */}
-        <img src={imageLinks[name]} alt={alt} width={width} height={height} className='h-auto w-full' />
-      </a>
-      {caption ? (
-        <figcaption className='mt-2 max-w-3xl text-center text-sm text-fd-muted-foreground'>{caption}</figcaption>
-      ) : null}
-    </figure>
-  );
+  return <DocScreenshotModal src={imageLinks[name]} alt={alt} width={width} height={height} caption={caption} />;
 }
