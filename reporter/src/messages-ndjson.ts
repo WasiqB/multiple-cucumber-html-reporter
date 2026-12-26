@@ -7,6 +7,14 @@ import type { Feature, Scenario, Step } from './types.js';
 
 type Message = Record<string, any>;
 
+type AstIndex = {
+  steps: Map<string, Message>;
+  scenarios: Map<string, Message>;
+  backgroundIdByStepId: Map<string, string>;
+  exampleRows: Map<string, Message>;
+  tagsById: Map<string, { name: string; line: number }>;
+};
+
 /**
  * Adapts Cucumber Messages to the legacy JSON shape consumed by the renderer.
  *
@@ -20,8 +28,10 @@ export async function* streamFeaturesFromMessagesFile(
   { keepEmbeddingData }: { keepEmbeddingData: boolean },
 ): AsyncGenerator<Feature> {
   const documents = new Map<string, Message>();
+  const astByUri = new Map<string, AstIndex>();
   const pickles = new Map<string, Message>();
   const hooks = new Map<string, Message>();
+  const stepDefinitions = new Map<string, Message>();
   const testCases = new Map<string, Message>();
   const started = new Map<string, Message>();
   const finishedSteps = new Map<string, Message>();
@@ -45,9 +55,14 @@ export async function* streamFeaturesFromMessagesFile(
         throw new Error(`Invalid Cucumber Messages NDJSON in '${filePath}'.`);
       }
 
-      if (envelope.gherkinDocument) documents.set(envelope.gherkinDocument.uri ?? '', envelope.gherkinDocument);
+      if (envelope.gherkinDocument) {
+        const uri = envelope.gherkinDocument.uri ?? '';
+        documents.set(uri, envelope.gherkinDocument);
+        if (envelope.gherkinDocument.feature) astByUri.set(uri, indexAst(envelope.gherkinDocument.feature));
+      }
       if (envelope.pickle) pickles.set(envelope.pickle.id, envelope.pickle);
       if (envelope.hook) hooks.set(envelope.hook.id, envelope.hook);
+      if (envelope.stepDefinition) stepDefinitions.set(envelope.stepDefinition.id, envelope.stepDefinition);
       if (envelope.testCase) testCases.set(envelope.testCase.id, envelope.testCase);
       if (envelope.testCaseStarted) started.set(envelope.testCaseStarted.id, envelope.testCaseStarted);
       if (envelope.testStepFinished) finishedSteps.set(envelope.testStepFinished.testStepId, envelope.testStepFinished);
@@ -96,6 +111,7 @@ export async function* streamFeaturesFromMessagesFile(
             line: featureDocument.location?.line ?? 0,
             keyword: featureDocument.keyword ?? 'Feature',
             uri: pickle.uri ?? '',
+            tags: toTags(featureDocument.tags, astByUri.get(pickle.uri ?? '')),
             elements: [],
             executionPlatform: 'local',
             metadata: {},
@@ -107,12 +123,22 @@ export async function* streamFeaturesFromMessagesFile(
           scenarioFile = path.join(tempDir, `${scenarioFiles.size}.ndjson`);
           scenarioFiles.set(key, scenarioFile);
         }
+        const ast = astByUri.get(pickle.uri ?? '') ?? indexAst(featureDocument);
         // Spill completed scenarios to disk. This makes the second (detail-page)
         // pass bounded by one scenario's attachments, not the whole run.
-        await appendFile(
-          scenarioFile,
-          `${JSON.stringify(toScenario(testCase, pickle, featureDocument, testCaseStarted, envelope.testCaseFinished, finishedSteps, attachments, hooks))}\n`,
-        );
+        for (const element of toElements(
+          testCase,
+          pickle,
+          ast,
+          testCaseStarted,
+          envelope.testCaseFinished,
+          finishedSteps,
+          attachments,
+          hooks,
+          stepDefinitions,
+        )) {
+          await appendFile(scenarioFile, `${JSON.stringify(element)}\n`);
+        }
         started.delete(testCaseStarted.id);
         attachments.delete(testCaseStarted.id);
       }
@@ -140,25 +166,28 @@ export async function* streamFeaturesFromMessagesFile(
   }
 }
 
-function toScenario(
+function toElements(
   testCase: Message,
   pickle: Message,
-  documentFeature: Message,
+  ast: AstIndex,
   testCaseStarted: Message,
   testCaseFinished: Message,
   finishedSteps: Map<string, Message>,
   attachmentsByStarted: Map<string, Message[]>,
   hooks: Map<string, Message>,
-): Scenario {
-  const astSteps = indexAstSteps(documentFeature);
+  stepDefinitions: Map<string, Message>,
+): Scenario[] {
   const pickleSteps = new Map<string, Message>((pickle.steps ?? []).map((step: Message) => [step.id, step]));
   const attachments = attachmentsByStarted.get(testCaseStarted.id) ?? [];
+  const astScenario = findAstScenario(pickle, ast);
   const scenario: Scenario = {
     id: pickle.id,
     name: pickle.name,
-    description: '',
-    line: pickle.location?.line ?? 0,
+    description: astScenario?.description ?? '',
+    line: scenarioLine(pickle, ast, astScenario),
+    keyword: astScenario?.keyword ?? 'Scenario',
     type: 'scenario',
+    tags: toTags(pickle.tags, ast),
     steps: [],
     before: [],
     after: [],
@@ -191,39 +220,176 @@ function toScenario(
       }));
     if (testStep.pickleStepId) {
       const pickleStep: Message | undefined = pickleSteps.get(testStep.pickleStepId);
-      const astStep = pickleStep?.astNodeIds?.map((id: string) => astSteps.get(id)).find(Boolean) as
+      const astStep = pickleStep?.astNodeIds?.map((id: string) => ast.steps.get(id)).find(Boolean) as
         | Message
         | undefined;
-      const step: Step = {
-        keyword: astStep?.keyword ?? '',
-        name: pickleStep?.text ?? '',
-        line: astStep?.location?.line ?? pickle.location?.line ?? 0,
+      const step = toStep(pickleStep, astStep, pickle, testStep, result, embeddings, stepDefinitions);
+      // Cucumber.js JSON keeps Background steps on the scenario. Pickle type
+      // "Context" is not enough: an `And`/`But` step inherits Context from a
+      // preceding Given, including a Background Given, and must stay on the
+      // scenario so an undefined step is counted with that scenario.
+      if (isBackgroundStep(pickleStep, astStep, ast)) step.isBackground = true;
+      scenario.steps.push(step);
+    } else {
+      const hookRecord = hooks.get(testStep.hookId);
+      const hook: Step = {
+        keyword: 'Hook',
+        name: hookRecord?.name ?? '',
+        line: hookRecord?.sourceReference?.location?.line ?? 0,
         result,
         embeddings,
       };
-      if (pickleStep?.argument?.docString) step.doc_string = { value: pickleStep.argument.docString.content };
-      scenario.steps.push(step);
-    } else {
-      const hook = { keyword: 'Hook', name: '', line: 0, result, embeddings };
-      const hookType = hooks.get(testStep.hookId)?.type;
-      (hookType?.startsWith('AFTER') ? scenario.after! : scenario.before!).push(hook);
+      const hookLocation = sourceLocation(hookRecord?.sourceReference);
+      if (hookLocation) hook.match = { location: hookLocation };
+      const hookType = String(hookRecord?.type ?? '');
+      (hookType.includes('AFTER') ? scenario.after! : scenario.before!).push(hook);
     }
   }
-  return scenario;
+  return [scenario];
 }
 
-function indexAstSteps(feature: Message): Map<string, Message> {
-  const steps = new Map<string, Message>();
-  const visit = (children: Message[]) => {
-    for (const child of children ?? []) {
-      const scenario = child.scenario;
-      if (scenario) for (const step of scenario.steps ?? []) steps.set(step.id, step);
-      if (child.background) for (const step of child.background.steps ?? []) steps.set(step.id, step);
-      if (child.rule) visit(child.rule.children);
+function toStep(
+  pickleStep: Message | undefined,
+  astStep: Message | undefined,
+  pickle: Message,
+  testStep: Message,
+  result: Step['result'],
+  embeddings: Step['embeddings'],
+  stepDefinitions: Map<string, Message>,
+): Step {
+  const step: Step = {
+    keyword: astStep?.keyword ?? '',
+    name: pickleStep?.text ?? '',
+    line: astStep?.location?.line ?? pickle.location?.line ?? 0,
+    result,
+    embeddings,
+    arguments: [],
+  };
+  const dataTable = pickleStep?.argument?.dataTable ?? astStep?.dataTable;
+  if (dataTable?.rows) {
+    step.arguments = [
+      {
+        rows: dataTable.rows.map((row: Message) => ({
+          cells: (row.cells ?? []).map((cell: Message | string) =>
+            typeof cell === 'string' ? cell : (cell.value ?? ''),
+          ),
+        })),
+      },
+    ];
+  }
+  const docString = pickleStep?.argument?.docString ?? astStep?.docString;
+  if (docString) {
+    const value = docString.content ?? '';
+    const line = astStep?.docString?.location?.line ?? astStep?.location?.line ?? step.line;
+    step.doc_string = {
+      value,
+      content_type: docString.mediaType ?? astStep?.docString?.mediaType ?? '',
+      line,
+    };
+    step.arguments = [{ content: value, line }];
+  }
+  const matchLocation = matchLocationForStep(testStep, stepDefinitions);
+  if (matchLocation) step.match = { location: matchLocation };
+  return step;
+}
+
+function isBackgroundStep(pickleStep: Message | undefined, astStep: Message | undefined, ast: AstIndex): boolean {
+  if (astStep?.id && ast.backgroundIdByStepId.has(astStep.id)) return true;
+  return Boolean(pickleStep?.astNodeIds?.some((id: string) => ast.backgroundIdByStepId.has(id)));
+}
+
+function findAstScenario(pickle: Message, ast: AstIndex): Message | undefined {
+  for (const id of pickle.astNodeIds ?? []) {
+    const scenario = ast.scenarios.get(id);
+    if (scenario) return scenario;
+  }
+  return undefined;
+}
+
+function scenarioLine(pickle: Message, ast: AstIndex, astScenario: Message | undefined): number {
+  if (pickle.location?.line) return pickle.location.line;
+  for (const id of pickle.astNodeIds ?? []) {
+    const row = ast.exampleRows.get(id);
+    if (row?.location?.line) return row.location.line;
+  }
+  return astScenario?.location?.line ?? 0;
+}
+
+function toTags(tags: Message[] | undefined, ast: AstIndex | undefined): Array<{ name: string; line: number }> {
+  return (tags ?? []).map((tag) => {
+    const astTag = tag.id || tag.astNodeId ? ast?.tagsById.get(tag.id ?? tag.astNodeId) : undefined;
+    return {
+      name: tag.name,
+      line: tag.location?.line ?? astTag?.line ?? 0,
+    };
+  });
+}
+
+function matchLocationForStep(testStep: Message, stepDefinitions: Map<string, Message>): string | undefined {
+  const definitionId = testStep.stepDefinitionIds?.[0] ?? testStep.stepDefinitionId;
+  if (!definitionId) return undefined;
+  return sourceLocation(stepDefinitions.get(definitionId)?.sourceReference);
+}
+
+function sourceLocation(reference: Message | undefined): string | undefined {
+  if (!reference) return undefined;
+  const uri = String(reference.uri ?? '').replace(/^file:\/\//, '');
+  const line = reference.location?.line;
+  if (uri && line) return `${uri}:${line}`;
+  if (uri) return uri;
+  const javaMethod = reference.javaMethod;
+  if (javaMethod?.className && javaMethod?.methodName) return `${javaMethod.className}.${javaMethod.methodName}`;
+  const javaStack = reference.javaStackTraceElement;
+  if (javaStack?.className && javaStack?.methodName) {
+    return javaStack.fileName
+      ? `${javaStack.className}.${javaStack.methodName}(${javaStack.fileName}${javaStack.lineNumber ? `:${javaStack.lineNumber}` : ''})`
+      : `${javaStack.className}.${javaStack.methodName}`;
+  }
+  return undefined;
+}
+
+function indexAst(feature: Message): AstIndex {
+  const ast: AstIndex = {
+    steps: new Map(),
+    scenarios: new Map(),
+    backgroundIdByStepId: new Map(),
+    exampleRows: new Map(),
+    tagsById: new Map(),
+  };
+
+  const rememberTags = (tags: Message[] | undefined) => {
+    for (const tag of tags ?? []) {
+      if (tag.id) ast.tagsById.set(tag.id, { name: tag.name, line: tag.location?.line ?? 0 });
     }
   };
+
+  const visit = (children: Message[]) => {
+    for (const child of children ?? []) {
+      if (child.background) {
+        for (const step of child.background.steps ?? []) {
+          ast.steps.set(step.id, step);
+          ast.backgroundIdByStepId.set(step.id, child.background.id);
+        }
+      }
+      if (child.scenario) {
+        rememberTags(child.scenario.tags);
+        ast.scenarios.set(child.scenario.id, child.scenario);
+        for (const step of child.scenario.steps ?? []) ast.steps.set(step.id, step);
+        for (const example of child.scenario.examples ?? []) {
+          rememberTags(example.tags);
+          for (const row of example.tableBody ?? []) ast.exampleRows.set(row.id, row);
+        }
+      }
+      if (child.rule) {
+        rememberTags(child.rule.tags);
+        visit(child.rule.children);
+      }
+    }
+  };
+
+  rememberTags(feature.tags);
   visit(feature.children);
-  return steps;
+  return ast;
 }
 
 function toResult(result: Message = {}): Step['result'] {

@@ -271,17 +271,23 @@ export interface Step {
   restWireData?: string;
   doc_string?: {
     value: string;
+    content_type?: string;
+    line?: number;
   };
   hidden?: boolean;
   time?: string;
+  /** Set when the step belongs to a Gherkin Background, matching older Cucumber JSON. */
+  isBackground?: boolean;
 }
 
 export interface Scenario {
   id?: string;
   name: string;
   description?: string;
+  keyword?: string;
   line: number;
   type: 'scenario' | 'background';
+  tags?: Array<{ name: string; line: number }>;
   steps: Step[];
   before?: any[];
   after?: any[];

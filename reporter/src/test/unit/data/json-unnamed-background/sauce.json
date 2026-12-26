@@ -1,0 +1,147 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "sauce-demo-web-application-testing;data-driven-login-test-with-different-user-types",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "Data-driven login test with different user types",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I am on the Sauce Demo login page",
+            "match": {
+              "location": "features/steps.js:2"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1207121
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 7,
+            "name": "I login",
+            "match": {
+              "location": "features/steps.js:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 137465
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 8,
+            "name": "I see inventory",
+            "match": {
+              "location": "features/steps.js:4"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 95501
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sauce-demo-web-application-testing;verify-undefined-status",
+        "keyword": "Scenario",
+        "line": 10,
+        "name": "Verify undefined status",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I am on the Sauce Demo login page",
+            "match": {
+              "location": "features/steps.js:2"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 98842
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "Here is a missing step",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sauce-demo-web-application-testing;verify-pending-status",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Verify pending status",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I am on the Sauce Demo login page",
+            "match": {
+              "location": "features/steps.js:2"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 174894
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "I login",
+            "match": {
+              "location": "features/steps.js:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 73351
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "pending step",
+            "match": {
+              "location": "features/steps.js:5"
+            },
+            "result": {
+              "status": "pending",
+              "duration": 96475
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "sauce-demo-web-application-testing",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Sauce Demo Web Application Testing",
+    "tags": [],
+    "uri": "features/sauce.feature"
+  }
+]
