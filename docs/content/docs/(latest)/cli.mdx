@@ -220,15 +220,19 @@ Refer the [Reporter options](/docs/options) to know more about the configuration
 
 ## Using environment variable in config file
 
-You can use environment variables in the config file to set the values of the configuration options. If you are having config file in JavaScript / Typescript format, then it is pretty straight forward of using the environment variable as shown below:
+You can read environment variables in a config file to set option values.
+
+In JavaScript and TypeScript configs, use `process.env` as shown below. The reporter loads these files as modules and does not expand `${...}` placeholders.
 
 ```typescript
 import type { Options } from 'multiple-cucumber-html-reporter';
 
 const config: Options = {
-  . . .
-  testCycle: process.env.GITHUB_RUN_ID || 'Cycle 1',
-  . . .
+  jsonDir: './reports/json/',
+  reportPath: './html-report/',
+  customData: {
+    testCycle: process.env.GITHUB_RUN_ID || 'Cycle 1',
+  },
 };
 
 export default config;
@@ -238,13 +242,28 @@ export default config;
 JavaScript and TypeScript configs are loaded with jiti (`export default`, or `module.exports`). `process.env` works without listing the file in `tsconfig.json`. Add it to `tsconfig.json` only when you want `tsc` to typecheck that file. Onboarding writes `export default`.
 </Callout>
 
-In case if you are having config file in JSON / YAML format, then you can use the following syntax to set the values of the configuration options:
+JSON, YAML, and `.multiple-cucumber-html-reporterrc` files support `${VAR}` and `${VAR:'fallback'}` placeholders. The reporter expands them when it loads the file. The value after the colon is the fallback used when the variable is unset.
 
 ```json
 {
-  "testCycle": "${GITHUB_RUN_ID:'Cycle 1'}",
+  "jsonDir": "./reports/json/",
+  "reportPath": "./html-report/",
+  "customData": {
+    "testCycle": "${GITHUB_RUN_ID:'Cycle 1'}"
+  }
 }
 ```
+
+```yaml
+jsonDir: './reports/json/'
+reportPath: './html-report/'
+customData:
+  testCycle: "${GITHUB_RUN_ID:'Cycle 1'}"
+```
+
+If `GITHUB_RUN_ID` is set, `testCycle` becomes that value. If it is unset, `testCycle` becomes `Cycle 1`. If a variable is unset and the placeholder has no fallback, such as `${GITHUB_RUN_ID}`, the placeholder is left unchanged.
+
+In JSON, an expanded value stays a string, so this syntax suits text options such as names, paths, and labels.
 
 ## Generate Emailable Report
 
