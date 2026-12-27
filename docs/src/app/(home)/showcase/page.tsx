@@ -46,7 +46,7 @@ export default function ShowcasePage() {
   const googleFormUrl = applyLink?.url || hero?.primaryLink?.url || 'https://forms.gle/cK13ZycS5wMSU6Hz5';
 
   return (
-    <main className='flex flex-col gap-12 sm:gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-hidden m-2 sm:m-4 md:m-8 lg:m-10'>
+    <div className='flex flex-col gap-12 overflow-x-hidden pb-16 sm:gap-16 md:pb-20'>
       {/* Hero Section */}
       {hero && (
         <section className='pt-8 sm:pt-16 md:pt-24 lg:pt-28 px-3 sm:px-6 flex flex-col items-center text-center'>
@@ -104,6 +104,66 @@ export default function ShowcasePage() {
               )}
             </div>
           </motion.div>
+        </section>
+      )}
+
+      <section className='container mx-auto px-4 sm:px-6'>
+        <div className='mb-8 text-center'>
+          <h2 className='text-2xl font-bold sm:text-3xl'>Works with the frameworks you already run</h2>
+          <p className='mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400'>
+            Generate reports from Cucumber JSON or Cucumber Messages produced by these documented integrations.
+          </p>
+        </div>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          {[
+            { name: 'WebdriverIO', href: '/docs/frameworks/webdriverio', detail: 'WDIO Cucumber runs' },
+            { name: 'Playwright', href: '/docs/frameworks/playwright', detail: 'Playwright + Cucumber' },
+            { name: 'Cypress', href: '/docs/frameworks/cypress', detail: 'Cypress Cucumber preprocessor' },
+            { name: 'Selenium', href: '/docs/frameworks/selenium', detail: 'Selenium WebDriver and Java' },
+          ].map((framework) => (
+            <Link
+              key={framework.name}
+              href={framework.href}
+              className='rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-950'
+            >
+              <h3 className='font-bold'>{framework.name}</h3>
+              <p className='mt-1 text-sm text-zinc-600 dark:text-zinc-400'>{framework.detail}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {!hasEntities && (
+        <section className='container mx-auto px-4 sm:px-6'>
+          <div className='rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-12 text-center dark:border-zinc-700 dark:bg-zinc-900/40'>
+            <h2 className='text-2xl font-bold'>Be the first team on this page</h2>
+            <p className='mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
+              Share a report from your pipeline and we will feature your team here. Example reports and framework
+              integrations are already documented if you want to explore first.
+            </p>
+            <div className='mt-6 flex flex-col justify-center gap-3 sm:flex-row'>
+              <Link
+                href={googleFormUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className={cn(
+                  buttonVariants({ size: 'lg' }),
+                  'h-11 justify-center rounded-full bg-emerald-700 px-6 font-bold text-white hover:bg-emerald-800',
+                )}
+              >
+                Submit your report
+              </Link>
+              <Link
+                href='/docs/frameworks'
+                className={cn(
+                  buttonVariants({ size: 'lg', variant: 'outline' }),
+                  'h-11 justify-center rounded-full px-6',
+                )}
+              >
+                Browse framework guides
+              </Link>
+            </div>
+          </div>
         </section>
       )}
 
@@ -256,7 +316,7 @@ export default function ShowcasePage() {
               <PlusCircle className='h-3.5 w-3.5' /> Join the Showcase
             </div>
             <h2 className='text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2 sm:mb-3'>
-              Are you or your company using Multiple CucumberHTML Reporter?
+              Are you or your company using Multiple Cucumber HTML Reporter?
             </h2>
             <p className='text-zinc-400 text-xs sm:text-sm md:text-base leading-relaxed'>
               We would love to feature your team on this showcase! Fill out our brief Google Form application to get
@@ -274,13 +334,13 @@ export default function ShowcasePage() {
                 'bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold rounded-full px-6 sm:px-8 h-11 sm:h-12 text-xs sm:text-base shadow-xl w-full sm:w-auto justify-center group',
               )}
             >
-              Submit Application
+              Submit your report
               <ExternalLink className='ml-2 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
             </Link>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

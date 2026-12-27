@@ -17,7 +17,7 @@ const communityData = {
     titleLine2: 'Multiple CucumberHTML Reporter',
     titleLine3: 'Community',
     description:
-      'We believe in the power of precision and collaboration. Join thousands of developers building the future of clean, automated HTML scaffolding. Every line of code counts.',
+      'Get help, contribute a fix, join GitHub Discussions, follow the docs, and tell us what your team needs next.',
     primaryLink: { label: 'Become a Contributor', url: '/docs/contributing' },
     secondaryLink: {
       label: 'View Roadmap',
@@ -166,7 +166,7 @@ export default function CommunityPage() {
   const { hero, supportChannels, contributing, spotlight, alumni, eventsAndUpdates } = communityData;
 
   return (
-    <main className='flex flex-col gap-16 md:gap-24 pb-16 md:pb-20 overflow-x-hidden m-2 sm:m-4 md:m-8 lg:m-10'>
+    <div className='flex flex-col gap-16 overflow-x-hidden pb-16 md:gap-20 md:pb-20'>
       {/* Hero Section */}
       {hero && (
         <section className='pt-10 sm:pt-16 md:pt-28 lg:pt-32 px-3 sm:px-6 flex flex-col items-center text-center'>
@@ -226,9 +226,29 @@ export default function CommunityPage() {
         </section>
       )}
 
+      <section className='container mx-auto px-4 sm:px-6'>
+        <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4'>
+          {[
+            { title: 'Get help', detail: 'Discord, Issues, and Discussions', href: '#support' },
+            { title: 'Contribute', detail: 'Good first issues and the contributing guide', href: '/docs/contributing' },
+            { title: 'Watch tutorials', detail: 'Start with How it works and the docs', href: '/how-it-works' },
+            { title: 'User survey', detail: 'Share framework, CI, and reporting feedback', href: '/cloud#survey' },
+          ].map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className='rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-950'
+            >
+              <h2 className='font-bold'>{item.title}</h2>
+              <p className='mt-1 text-sm text-zinc-600 dark:text-zinc-400'>{item.detail}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Support Channels Section */}
       {supportChannels && (
-        <section className='container mx-auto px-3 sm:px-6 max-w-5xl'>
+        <section id='support' className='container mx-auto max-w-5xl scroll-mt-24 px-3 sm:px-6'>
           <div className='mb-8 sm:mb-12 text-center sm:text-left'>
             <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4'>{supportChannels.title}</h2>
             <p className='text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed'>
@@ -252,6 +272,36 @@ export default function CommunityPage() {
           )}
         </section>
       )}
+
+      <section className='container mx-auto max-w-5xl px-4 sm:px-6'>
+        <div className='rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-6 sm:p-8'>
+          <h2 className='text-2xl font-bold'>Help shape what comes next</h2>
+          <p className='mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
+            Take the 2-minute user survey or join the Cloud Reports waitlist. The open-source reporter stays MIT and
+            free.
+          </p>
+          <div className='mt-5 flex flex-col gap-3 sm:flex-row'>
+            <Link
+              href='/cloud#survey'
+              className={cn(
+                buttonVariants({ size: 'default' }),
+                'h-11 justify-center rounded-full bg-emerald-600 px-6 font-bold text-white hover:bg-emerald-700 hover:text-white',
+              )}
+            >
+              Take the user survey
+            </Link>
+            <Link
+              href='/cloud'
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'h-11 justify-center rounded-full px-6 font-semibold',
+              )}
+            >
+              Cloud Reports waitlist
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Start Contributing Block */}
       {contributing && (
@@ -466,7 +516,7 @@ export default function CommunityPage() {
           )}
         </section>
       )}
-    </main>
+    </div>
   );
 }
 

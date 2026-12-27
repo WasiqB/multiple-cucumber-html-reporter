@@ -7,7 +7,7 @@ export function createMetadata(override: Metadata): Metadata {
     openGraph: {
       title: override.title ?? undefined,
       description: override.description ?? undefined,
-      url: baseUrl.toString(),
+      url: baseUrl.origin,
       images: '/images/multiple-cucumber-html-reporter-banner.png',
       siteName: 'Multiple Cucumber HTML Reporter',
       ...override.openGraph,

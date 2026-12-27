@@ -12,8 +12,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { getMDXComponents } from '@/components/mdx';
+import { faqPageSchema } from '@/lib/faq-schema';
 import { createMetadata } from '@/lib/metadata';
-import { baseUrl, gitConfig } from '@/lib/shared';
+import { absoluteUrl, gitConfig, siteUrl } from '@/lib/shared';
 import { getPageImage, getPageMarkdownUrl, source } from '@/lib/source';
 
 export default function Page(props: PageProps<'/docs/[[...slug]]'>) {
@@ -33,18 +34,19 @@ async function DocsArticle({ params }: { params: PageProps<'/docs/[[...slug]]'>[
   const { lastModified } = page.data;
   const markdownUrl = getPageMarkdownUrl(page).url;
 
+  const pageUrl = absoluteUrl(page.url);
   const breadcrumbItems = [
     {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: baseUrl.toString(),
+      item: siteUrl,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Documentation',
-      item: new URL('/docs', baseUrl).toString(),
+      item: absoluteUrl('/docs'),
     },
     ...(page.slugs.length > 0
       ? [
@@ -52,21 +54,43 @@ async function DocsArticle({ params }: { params: PageProps<'/docs/[[...slug]]'>[
             '@type': 'ListItem',
             position: 3,
             name: page.data.title,
-            item: new URL(page.url, baseUrl).toString(),
+            item: pageUrl,
           },
         ]
       : []),
   ];
 
-  const breadcrumbSchema = {
+  const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbItems,
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      },
+      {
+        '@type': 'TechArticle',
+        headline: page.data.title,
+        description: page.data.description,
+        url: pageUrl,
+        author: {
+          '@type': 'Person',
+          name: 'Wasiq Bhamla',
+          url: 'https://github.com/WasiqB',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Multiple Cucumber HTML Reporter',
+          url: siteUrl,
+        },
+        ...(lastModified ? { dateModified: new Date(lastModified).toISOString() } : {}),
+      },
+      ...(page.url === '/docs/faq' ? [faqPageSchema(pageUrl)] : []),
+    ],
   };
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
-      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className='mb-0'>{page.data.description}</DocsDescription>
       <div className='flex flex-row gap-2 items-center border-b pb-6'>
@@ -112,11 +136,17 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   const page = source.getPage(slug);
   if (!page) {
     return createMetadata({
-      title: 'Not Found',
+      title: {
+        absolute: 'Page Not Found',
+      },
+      robots: {
+        index: false,
+        follow: false,
+      },
     });
   }
 
-  const canonicalUrl = new URL(page.url, baseUrl).toString();
+  const canonicalUrl = absoluteUrl(page.url);
   const image = {
     url: getPageImage(page).url,
     width: 1200,

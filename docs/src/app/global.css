@@ -160,6 +160,6 @@ html:has(body[data-scroll-locked]) {
 }
 
 /* Custom Nav Active Style */
-header nav a[data-active="true"] {
+header nav a[data-active="true"]:not([href="/cloud"]) {
   @apply text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 rounded-none pb-[2px];
 }

@@ -75,6 +75,38 @@ describe('Emailable Report', () => {
 
     // Should NOT contain links back to index.html
     expect(content).not.toContain('index.html');
+
+    expect(content).toContain('https://www.multiple-cucumber-html-reporter.com/cloud');
+    expect(content).toContain('Cloud Reports waitlist');
+  });
+
+  it('should include the Cloud Reports link in the default HTML report footer', async () => {
+    await generate({
+      jsonDir: './src/test/unit/data/json/',
+      reportPath: tempDir,
+      logging: 'silent',
+    });
+
+    const mainReport = await fs.readFile(path.join(tempDir, 'index.html'), 'utf-8');
+    expect(mainReport).toContain('https://www.multiple-cucumber-html-reporter.com/cloud');
+    expect(mainReport).toContain('Cloud Reports waitlist');
+  });
+
+  it('should not inject the Cloud Reports link when a custom pageFooter is set', async () => {
+    await generate({
+      jsonDir: './src/test/unit/data/json/',
+      reportPath: tempDir,
+      emailReport: true,
+      logging: 'silent',
+      pageFooter: '<div><p>Custom footer only</p></div>',
+    });
+
+    const mainReport = await fs.readFile(path.join(tempDir, 'index.html'), 'utf-8');
+    const emailReport = await fs.readFile(path.join(tempDir, 'email-report.html'), 'utf-8');
+    expect(mainReport).toContain('Custom footer only');
+    expect(emailReport).toContain('Custom footer only');
+    expect(mainReport).not.toContain('https://www.multiple-cucumber-html-reporter.com/cloud');
+    expect(emailReport).not.toContain('https://www.multiple-cucumber-html-reporter.com/cloud');
   });
 
   it('should localize the main and emailable reports', async () => {

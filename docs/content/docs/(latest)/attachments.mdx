@@ -90,6 +90,10 @@ Rendered as video:
 
 `image/gif`, `image/bmp`, `image/svg+xml`, `video/mp4`, `text/css`, `text/uri-list`, and `application/xml` are not given their own player. They are listed as downloadable attachments. `externalizeMedia` writes only the image and `video/webm` types above to `assets/media/`.
 
+Failed steps also open an error details modal with the message and stack trace.
+
+<DocScreenshot name="attachErrorLog" alt="Error details modal" caption="Error details and stack trace for a failed step." />
+
 ## Attaching Screenshots
 
 Screenshots can be added at any time to your Cucumber JSON report. The best way is to use a `scenario`-hook that automatically captures a screenshot upon failure.
@@ -142,6 +146,8 @@ However, you can use the `attach` method to attach other types of data to the Cu
   </Tab>
 </Tabs>
 
+<DocScreenshot name="attachScreenshot" alt="Screenshot attachment modal" caption="A screenshot attachment opened from a scenario step." />
+
 ## Attaching Plain Text
 
 Attach logs or plain-text / data at any time to help you better understand the failure.
@@ -183,6 +189,8 @@ After((scenario) => {
 When attaching data, ensure non-readable binary data is properly encoded (e.g., via Base64).
 </Callout>
 
+<DocScreenshot name="attachLog" alt="Plain text log attachment modal" caption="A plain-text log attachment with a copy action." />
+
 ## Attaching Pretty JSON
 
 You can also attach JSON-formatted data for API or configuration tests. This will be formatted for better readability.
@@ -196,6 +204,8 @@ When('I enter username {string} and password {string}', async function (username
 ```
 
 Check the specific framework you are using to attach these results directly to the Cucumber JSON file.
+
+<DocScreenshot name="attachJson" alt="Pretty JSON attachment modal" caption="A JSON attachment pretty-printed in the report." />
 
 ## Custom Attachment Names
 
@@ -253,9 +263,13 @@ After(async function ({ pickle, result }) {
   Some tooling attaches a video wrapped in an HTML `<video>` tag as `text/html` instead of a native `video/webm` embedding. The reporter detects a `<video` tag in an HTML attachment and renders it as a video, so it still plays correctly either way.
 </Callout>
 
+<DocScreenshot name="attachVideo" alt="Video attachment modal" caption="A video attachment played from the report." />
+
 ## Attachment Display Layout
 
 By default (`attachmentLayout: 'modal'`), attachments are listed under each step and open in a popup when clicked. Set `attachmentLayout: 'inline'` for the classic layout: one link per attachment type ("+ Show Info", "+ Screenshot", etc.) next to the step text, expanding directly below the step.
+
+<DocScreenshot name="legacyAttachment" alt="Inline attachment layout" caption="Inline layout with Show Info and Screenshot expanded under the step." />
 
 The popup used by `modal` layout has its own behavior options — backdrop, drag, resize, and a step/scenario context caption. See [Attachment Display Options](/docs/options#attachment-display-options) for the full list.
 

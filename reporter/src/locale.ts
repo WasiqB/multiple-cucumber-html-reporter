@@ -141,6 +141,7 @@ export interface LocaleEmail {
 export interface LocaleFooter {
   generatedBy: string;
   builtWith: string;
+  cloudReports: string;
 }
 
 export interface LocaleTranslations {

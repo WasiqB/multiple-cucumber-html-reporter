@@ -20,6 +20,7 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -47,6 +48,12 @@ const FORMAT_CONFIGS: { format: ConfigFormat; label: string; ext: string; badge:
   { format: 'ts', label: 'TypeScript (.ts)', ext: '.multiple-cucumber-html-reporter.ts', badge: 'Type-safe' },
   { format: 'rc', label: 'RC File (.rc)', ext: '.multiple-cucumber-html-reporterrc', badge: 'Dotfile' },
 ];
+
+const ENV_VAR_DOCS_HREF = '/docs/cli#using-environment-variable-in-config-file';
+
+function isPlaceholderConfigFormat(format: ConfigFormat) {
+  return format === 'json' || format === 'yaml' || format === 'rc';
+}
 
 export default function ConfigBuilderPage() {
   const [state, setState] = useState<ConfigFormState>(DEFAULT_CONFIG_STATE);
@@ -122,7 +129,7 @@ export default function ConfigBuilderPage() {
 
   return (
     <TooltipProvider delayDuration={150}>
-      <div className='min-h-screen bg-linear-to-b from-background via-muted/20 to-background'>
+      <div className='min-h-screen bg-linear-to-b from-background via-muted/20 to-background pt-4 md:pt-6'>
         {/* Header Hero Section */}
         <div className='relative overflow-hidden border-b border-border/40 bg-muted/30 py-8 sm:py-12 md:py-16'>
           <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-emerald-500/10 via-transparent to-transparent' />
@@ -1324,6 +1331,35 @@ export default function ConfigBuilderPage() {
                   <span className='text-[10px] text-muted-foreground'>single-command report</span>
                 </div>
               </div>
+
+              <p className='px-1 text-[11px] leading-relaxed text-muted-foreground'>
+                {isPlaceholderConfigFormat(selectedFormat) ? (
+                  <>
+                    To use an environment variable, type{' '}
+                    <code className='rounded bg-muted px-1 py-0.5 font-mono text-[10px] text-foreground'>
+                      {'$' + "{VAR:'fallback'}"}
+                    </code>{' '}
+                    into a text field. The reporter expands these placeholders in JSON, YAML, and .rc configs. See{' '}
+                  </>
+                ) : (
+                  <>
+                    This builder writes values as plain strings. After you generate the file, edit it to use{' '}
+                    <code className='rounded bg-muted px-1 py-0.5 font-mono text-[10px] text-foreground'>
+                      {"process.env.VAR || 'fallback'"}
+                    </code>
+                    . The reporter does not expand{' '}
+                    <code className='font-mono text-[10px] text-foreground'>{'$' + '{...}'}</code> placeholders in
+                    JavaScript or TypeScript configs. See{' '}
+                  </>
+                )}
+                <Link
+                  href={ENV_VAR_DOCS_HREF}
+                  className='font-medium text-emerald-600 underline-offset-2 hover:underline dark:text-emerald-400'
+                >
+                  environment variables
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </div>

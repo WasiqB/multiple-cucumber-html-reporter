@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: Multiple Cucumber HTML Reporter is a reporting module for Cucumber to parse the JSON output to a beautiful report.
+description: Multiple Cucumber HTML Reporter generates Cucumber HTML reports from Messages NDJSON and legacy JSON, with the mchr CLI, Error Bucketing, an Email-able Report, and a Cloud Reports waitlist.
 icon: Compass
 ---
 
@@ -30,33 +30,31 @@ Choose the language for static labels in both the main report and the email-able
 
 ### Features List Page
 
-#### English
-
-![English Features Overview](/images/feature-list-page.jpeg)
-
-#### Spanish
-
-![Spanish Features Overview](/images/feature-list-page-es.jpeg)
-
-#### French
-
-![French Features Overview](/images/feature-list-page-fr.jpeg)
-
-#### Portuguese
-
-![Portuguese Features Overview](/images/feature-list-page-pt.jpeg)
-
-#### Arabic
-
-![Arabic Features Overview](/images/feature-list-page-ar.jpeg)
+<Tabs items={['English', 'Spanish', 'French', 'Portuguese', 'Arabic']}>
+  <Tab value="English">
+    <DocScreenshot name="featureListPage" alt="English features overview dashboard" caption="English features dashboard with charts, Error Buckets, and the features table." />
+  </Tab>
+  <Tab value="Spanish">
+    <DocScreenshot name="featureListPageEs" alt="Spanish features overview dashboard" caption="Spanish features dashboard." />
+  </Tab>
+  <Tab value="French">
+    <DocScreenshot name="featureListPageFr" alt="French features overview dashboard" caption="French features dashboard." />
+  </Tab>
+  <Tab value="Portuguese">
+    <DocScreenshot name="featureListPagePt" alt="Portuguese features overview dashboard" caption="Portuguese features dashboard." />
+  </Tab>
+  <Tab value="Arabic">
+    <DocScreenshot name="featureListPageAr" alt="Arabic features overview dashboard" caption="Arabic features dashboard with a right-to-left layout." />
+  </Tab>
+</Tabs>
 
 ### Feature Details Page
 
-![Feature Details](/images/feature-detail-page.jpeg)
+<DocScreenshot name="featureDetailPage" alt="Feature details page" caption="Feature page with metadata, charts, Error Buckets, and the scenario list." />
 
-### Emailable Report
+### Email-able Report
 
-![Emailable Report](/images/emailable-report.png)
+<DocScreenshot name="emailableReport" alt="Email-able Report" caption="Standalone Email-able Report with summaries, Error Buckets counters, and the slowest scenarios." />
 
 ### Why choose this reporter?
 
