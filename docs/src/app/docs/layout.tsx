@@ -11,7 +11,16 @@ async function CachedGithubInfo() {
   cacheLife('days');
   cacheTag('github-repo');
 
-  return <GithubInfo owner={gitConfig.user} repo={gitConfig.repo} fetchOptions={{ cache: 'no-store' }} />;
+  return (
+    <div className='w-0 min-w-full overflow-hidden'>
+      <GithubInfo
+        owner={gitConfig.user}
+        repo={gitConfig.repo}
+        fetchOptions={{ cache: 'no-store' }}
+        className='min-w-0 max-w-full [&_p]:block [&_p]:truncate [&_p_svg]:me-2 [&_p_svg]:inline [&_p_svg]:align-[-2px]'
+      />
+    </div>
+  );
 }
 
 function GithubInfoFallback() {

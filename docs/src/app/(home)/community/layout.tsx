@@ -5,14 +5,14 @@ import { baseUrl } from '@/lib/shared';
 export const metadata: Metadata = {
   title: 'Community',
   description:
-    'Join thousands of developers and teams using Multiple Cucumber HTML Reporter. Connect on Discord, GitHub Discussions, and contribute to open source testing tools.',
+    'Get help, contribute, join GitHub Discussions, follow the docs, and share feedback on Multiple Cucumber HTML Reporter.',
   alternates: {
     canonical: new URL('/community', baseUrl).toString(),
   },
   openGraph: {
     title: 'Community | Multiple Cucumber HTML Reporter',
     description:
-      'Join thousands of developers and teams using Multiple Cucumber HTML Reporter. Connect on Discord, GitHub Discussions, and contribute to open source testing tools.',
+      'Get help, contribute, join GitHub Discussions, follow the docs, and share feedback on Multiple Cucumber HTML Reporter.',
     url: new URL('/community', baseUrl).toString(),
   },
 };

@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next';
-import { baseUrl } from '@/lib/shared';
+import { absoluteUrl } from '@/lib/shared';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/_next/'],
+      disallow: ['/api/'],
     },
-    sitemap: new URL('/sitemap.xml', baseUrl).toString(),
+    sitemap: absoluteUrl('/sitemap.xml'),
   };
 }

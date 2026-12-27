@@ -28,6 +28,8 @@ An empty `jsonDir` still produces `index.html`. The reporter logs a warning, whi
 
 `index.html` opens with the run information card, then charts, then the features table.
 
+<DocScreenshot name="featureListPage" alt="Features dashboard" caption="Features dashboard with the run card, charts, Error Buckets, and features table." />
+
 The run card shows `customData` fields you set (`projectName`, `release`, `testCycle`, `buildNumber`, `environment`, `ciPipeline`) and any extra keys as additional items. Username, Node.js version, reporter version, and CPU architecture are filled from the machine that generated the report unless `customData` overrides them. Hostname on this card is shown only when `customData.hostname` is set. The execution period and total duration are always shown. See [Time](#time).
 
 Charts:
@@ -40,6 +42,15 @@ Charts:
 
 Donut slices show counts. Set `displayChartPercentages: true` to add a percentage on each slice and in the tooltip. The centre of each donut is the total. A slice under 1% is labelled `<1%` when percentages are on.
 
+<Tabs items={['Status and environment', 'Trend and Error Buckets']}>
+  <Tab value="Status and environment">
+    <DocScreenshot name="featureCharts1" alt="Dashboard status, device, browser, and tag charts" caption="Features, scenarios, and steps by status, plus device, browser, and tag charts." />
+  </Tab>
+  <Tab value="Trend and Error Buckets">
+    <DocScreenshot name="featureCharts2" alt="Features status trend and Error Buckets charts" caption="Features Status Trend beside the Error Buckets donut." />
+  </Tab>
+</Tabs>
+
 The features table supports:
 
 - Search across feature name, device, OS, browser, and tags.
@@ -49,13 +60,28 @@ The features table supports:
 
 Each row shows the feature name and tags, environment icons, scenario counts (passed, failed, and any other status), pass percentage, and, when `displayDuration: true`, duration. When a scenario `start_timestamp` is present, the duration cell also shows the feature start and end time.
 
+<DocScreenshot name="featureListTable" alt="Features overview table" caption="Features table with search, tag filter, environment icons, step status, and pass percentage." />
+
 ## Feature page
 
 Each feature page has a metadata bar (device, OS, browser, app, execution platform, username, Node and reporter versions, architecture, feature URI, and start/end time when timestamps exist), then:
 
+<DocScreenshot name="featureDetailPage" alt="Feature details page" caption="Feature page with metadata, charts, Error Buckets, and scenarios." />
+
 - Scenario distribution, top 10 slowest scenarios, top 10 slowest steps, step status, steps per scenario, and top 10 tags.
 - Error buckets for this feature (donut, side by side with scenario distribution), when `displayErrorBuckets: true` and the feature has failed or ambiguous scenarios. Those scenario cards also show a badge with their bucket name, before the duration.
 - A scenario list with search, a tag filter, and status filters: all, passed, failed, ambiguous, undefined, pending, skipped.
+
+<Tabs items={['Scenario and Error Buckets', 'Steps and tags']}>
+  <Tab value="Scenario and Error Buckets">
+    <DocScreenshot name="featureDetailChart1" alt="Feature scenario distribution and Error Buckets charts" caption="Scenario distribution, Error Buckets, and the slowest scenarios and steps." />
+  </Tab>
+  <Tab value="Steps and tags">
+    <DocScreenshot name="featureDetailChart2" alt="Feature step status, steps per scenario, and tag charts" caption="Step status breakdown, steps per scenario, and top tags." />
+  </Tab>
+</Tabs>
+
+<DocScreenshot name="scenarioListTable" alt="Scenario list on a feature page" caption="Scenario list with search, tag filter, and status filters." />
 
 Open a scenario to see its steps. Before and after hooks are listed as steps named `Hook`. A step can include:
 
@@ -71,6 +97,24 @@ A feature's status follows its scenarios, in this order: failed, ambiguous, unde
 ## Statuses
 
 The report uses the Cucumber step statuses `passed`, `failed`, `ambiguous`, `undefined`, `pending`, and `skipped`. Cucumber Messages status `UNKNOWN` is stored as `failed`.
+
+<Tabs items={['Passed', 'Failed', 'Pending', 'Undefined', 'Ambiguous']}>
+  <Tab value="Passed">
+    <DocScreenshot name="scenarioSuccess" alt="Passed scenario with steps" caption="A passed scenario with hooks, steps, and an attachment." />
+  </Tab>
+  <Tab value="Failed">
+    <DocScreenshot name="scenarioFailed" alt="Failed scenario with error details" caption="A failed scenario with an Error Buckets badge, attachments, and the step error." />
+  </Tab>
+  <Tab value="Pending">
+    <DocScreenshot name="scenarioPending" alt="Pending scenario" caption="A pending scenario and its pending step." />
+  </Tab>
+  <Tab value="Undefined">
+    <DocScreenshot name="scenarioUndefined" alt="Undefined scenario" caption="An undefined scenario with a missing step definition." />
+  </Tab>
+  <Tab value="Ambiguous">
+    <DocScreenshot name="scenarioAmbiguous" alt="Ambiguous scenario" caption="An ambiguous scenario with an Error Buckets badge and a screenshot attachment." />
+  </Tab>
+</Tabs>
 
 ## Time
 
@@ -98,9 +142,15 @@ Cucumber JSON durations are nanoseconds unless `durationInMS: true`. With that f
 
 The header button switches light and dark. The choice is stored in `localStorage` under `theme` (`light` or `dark`). With no saved choice, the report follows `prefers-color-scheme`. Charts are redrawn in the new theme. Arabic (`language: 'ar'`) sets `dir="rtl"` on the main report and the email report.
 
+<DocScreenshot name="reportHeader" alt="Report header with theme toggle" caption="Report header with brand logo, title, subtitle, and the light/dark theme button." />
+
+<DocScreenshot name="reportFooter" alt="Report footer" caption="Default report footer." />
+
 ## Email report
 
 `email-report.html` is a single file you can send on its own. It does not embed screenshots or step logs. If `brandLogo` is set, the header logo is the one exception: the page links to `./assets/images/<logo file name>` instead of embedding it, so send the `assets/images/` folder with the file if the logo should appear. It includes:
+
+<DocScreenshot name="emailableReport" alt="Email-able Report" caption="Email-able Report with feature and scenario summaries, Error Buckets counters, and the slowest scenarios." />
 
 - The same run fields as the dashboard card, the execution period, and the total duration.
 - Feature and scenario totals, pass percentage, and a status bar.

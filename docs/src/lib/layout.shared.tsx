@@ -1,6 +1,7 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { BookOpen, Heart, MonitorPlay, Sparkles, Users, Workflow, Wrench } from 'lucide-react';
+import { CloudNavCta } from '@/components/cloud-nav-cta';
 import { gitConfig } from './shared';
+import { PRIMARY_NAV_LINKS } from './site-nav';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -20,68 +21,18 @@ export function baseOptions(): BaseLayoutProps {
       ),
       transparentMode: 'top',
     },
-    links: [
-      {
-        type: 'menu',
-        text: 'Explore',
-        items: [
-          {
-            text: 'Features',
-            description: 'Explore what the reporter can do',
-            url: '/features',
-            icon: <Sparkles />,
+    links: PRIMARY_NAV_LINKS.map((link) =>
+      link.href === '/cloud'
+        ? {
+            type: 'custom' as const,
+            children: <CloudNavCta />,
+          }
+        : {
+            text: link.label,
+            url: link.href,
+            active: link.href === '/docs' ? ('nested-url' as const) : ('url' as const),
           },
-          {
-            text: 'How it Works',
-            description: 'Understand the basic usage step by step',
-            url: '/how-it-works',
-            icon: <Workflow />,
-          },
-          {
-            text: 'Showcase',
-            description: 'See real-world report users',
-            url: '/showcase',
-            icon: <MonitorPlay />,
-          },
-        ],
-      },
-      {
-        type: 'menu',
-        text: 'Build',
-        items: [
-          {
-            text: 'Get Started',
-            description: 'Full reporter documentation guides',
-            url: '/docs',
-            icon: <BookOpen />,
-          },
-          {
-            text: 'Config Builder',
-            description: 'Visually build your config file',
-            url: '/config-builder',
-            icon: <Wrench />,
-          },
-        ],
-      },
-      {
-        type: 'menu',
-        text: 'Connect',
-        items: [
-          {
-            text: 'Sponsors',
-            description: 'Support the project',
-            url: '/sponsors',
-            icon: <Heart />,
-          },
-          {
-            text: 'Community',
-            description: 'Join the conversation',
-            url: '/community',
-            icon: <Users />,
-          },
-        ],
-      },
-    ],
+    ),
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

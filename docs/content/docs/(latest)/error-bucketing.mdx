@@ -118,6 +118,18 @@ Each entry in `errorBuckets` has the following fields:
 - **Feature pages (`features/<id>.html`)**: Each feature with bucketed failures gets its own **Error Buckets** donut chart, showing only that feature's failures, placed side by side with **Scenario Distribution**. Each failed or ambiguous scenario card also shows a small badge with its bucket name in the scenario header. Features without bucketed failures keep the original chart layout and show no badges.
 - **Email-able Report (`email-report.html`)**: Renders an email-safe **Error Buckets** card in the same stat-counter style as the Features Summary and Scenarios Summary cards. Each bucket is a counter tile with its failure count, bucket name, and share percentage, and the card header shows the total error count. No JavaScript is required. It always uses a light theme and respects right-to-left (`ar`) layouts.
 
+<Tabs items={['Dashboard', 'Feature page', 'Email-able Report']}>
+  <Tab value="Dashboard">
+    <DocScreenshot name="featureCharts2" alt="Dashboard Error Buckets chart" caption="Error Buckets donut beside Features Status Trend on the dashboard." />
+  </Tab>
+  <Tab value="Feature page">
+    <DocScreenshot name="featureDetailChart1" alt="Feature page Error Buckets chart" caption="Feature-level Error Buckets beside Scenario Distribution." />
+  </Tab>
+  <Tab value="Email-able Report">
+    <DocScreenshot name="emailableReport" alt="Email-able Report Error Buckets counters" caption="Email-able Report Error Buckets counter tiles." />
+  </Tab>
+</Tabs>
+
 ## Multi-Language Support
 
 All static labels — including the **Error Buckets** heading, center total label, the email **Errors** total label, and the unmatched fallback bucket — automatically adapt to the configured `language` (`en`, `es`, `fr`, `pt`, `ar`).
