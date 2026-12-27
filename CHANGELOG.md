@@ -3,6 +3,39 @@
 > [!NOTE]
 > Find all the changes on the [releases page.](https://github.com/WasiqB/multiple-cucumber-html-reporter/releases)
 
+## 4.8.0 (2026-12-27)
+
+#### :rocket: New Feature
+
+- [#693](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/693) feat: :sparkles: enhanced cucumber messages to capture tags, data tables, etc ([@WasiqB](https://github.com/WasiqB))
+- [#687](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/687) feat: :sparkles: adding error bucketing feature ([@WasiqB](https://github.com/WasiqB))
+- [#679](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/679) feat: :sparkles: added golden html snapshot tests to avoid unintentional html changes ([@WasiqB](https://github.com/WasiqB))
+
+#### :bug: Bug Fix
+
+- [#674](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/674) fix: :bug: fixed code scanning issues ([@WasiqB](https://github.com/WasiqB))
+
+#### :memo: Documentation
+
+- [#694](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/694) feat: :sparkles: redesigned the docs site ([@WasiqB](https://github.com/WasiqB))
+- [#682](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/682) docs: :memo: updated docs with missing info ([@WasiqB](https://github.com/WasiqB))
+
+#### :house: Internal
+
+- [#691](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/691) chore(deps-dev): bump org.testng:testng from 7.12.0 to 7.13.0 in /examples/selenium ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#692](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/692) chore(deps): bump the dependencies group with 9 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#684](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/684) chore(deps): bump the dependencies group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#686](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/686) chore(deps): bump the dependencies group with 10 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#683](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/683) chore(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.7 in the dependencies group ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#685](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/685) chore(deps-dev): bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.1 to 3.7.0 in /examples/selenium ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#678](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/678) chore(deps): bump the dependencies group across 1 directory with 16 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+- [#676](https://github.com/WasiqB/multiple-cucumber-html-reporter/pull/676) chore(deps): bump crazy-max/ghaction-import-gpg from 7.0.0 to 7.1.0 in the dependencies group ([@dependabot[bot]](https://github.com/apps/dependabot))
+
+#### Committers: 1
+
+- Wasiq Bhamla ([@WasiqB](https://github.com/WasiqB))
+
+
 ## 4.7.1 (2026-12-05)
 
 #### :rocket: New Feature
