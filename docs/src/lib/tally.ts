@@ -17,9 +17,9 @@ const CLOUD_WAITLIST_URL_FALLBACK = 'https://tally.so/r/DqeRPq';
 const USER_SURVEY_URL_FALLBACK = 'https://tally.so/r/o9O81e';
 
 function readPublicUrl(envValue: string | undefined, fallback: string): string {
-  const fromEnv = envValue?.trim();
-  if (fromEnv) return fromEnv;
-  return fallback.trim();
+  // An explicit empty override pauses the form. Unset still uses the bundled URL.
+  if (envValue === undefined) return fallback.trim();
+  return envValue.trim();
 }
 
 /** Cloud Reports waitlist form. */
@@ -44,7 +44,14 @@ export function toTallyEmbedUrl(url: string): string {
       if (match?.[1]) {
         // Keep Tally's own light form surface. A transparent embed inherits the
         // host page theme and becomes unreadable in dark mode.
-        return `https://tally.so/embed/${match[1]}?alignLeft=1&hideTitle=1&dynamicHeight=1`;
+        const embed = new URL(`https://tally.so/embed/${match[1]}`);
+        parsed.searchParams.forEach((value, key) => {
+          embed.searchParams.set(key, value);
+        });
+        embed.searchParams.set('alignLeft', '1');
+        embed.searchParams.set('hideTitle', '1');
+        embed.searchParams.set('dynamicHeight', '1');
+        return embed.toString();
       }
     }
   } catch {

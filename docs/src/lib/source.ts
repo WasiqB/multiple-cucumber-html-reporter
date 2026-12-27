@@ -54,6 +54,9 @@ export function getPageMarkdownUrl(page: InferPageType<typeof source>) {
 }
 
 export const docsLlms = llms(source, {
+  // Root folders are sections by default, which would emit /docs/llms-full.txt
+  // and /docs/v3/llms-full.txt. Those section files are not served.
+  section: () => false,
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 ${screenshotsToMarkdown(await page.data.getText('processed'))}`,
 });

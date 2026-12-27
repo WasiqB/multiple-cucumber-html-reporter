@@ -56,7 +56,7 @@ export const faqItems = [
   {
     question: 'Do Cucumber Messages reports include tags and data tables?',
     answer:
-      'Not today. The Messages reader copies steps, doc strings, attachments, errors, and start/end timestamps. It does not copy tags, scenario descriptions, data tables, or background steps. Use the legacy JSON files when you need those. See Usage.',
+      'Yes. The Messages reader copies tags, scenario descriptions, data tables, background steps on each scenario, doc strings, attachments, errors, and start/end timestamps. See Usage.',
   },
   {
     question: 'What do the numbers on the pie/donut charts mean?',

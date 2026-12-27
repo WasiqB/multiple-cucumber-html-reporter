@@ -73,9 +73,7 @@ const marketingPages: Array<{
   },
 ];
 
-const workingTreeLastModified = new Date('2026-12-26T13:23:16.000Z');
-
-function lastModifiedFor(files: string[]): Date {
+function lastModifiedFor(files: string[]): Date | undefined {
   let latest: Date | undefined;
 
   for (const file of files) {
@@ -92,7 +90,6 @@ function lastModifiedFor(files: string[]): Date {
     }
   }
 
-  if (!latest || workingTreeLastModified > latest) return workingTreeLastModified;
   return latest;
 }
 

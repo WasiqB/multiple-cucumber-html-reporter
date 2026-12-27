@@ -136,7 +136,13 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   const page = source.getPage(slug);
   if (!page) {
     return createMetadata({
-      title: 'Not Found',
+      title: {
+        absolute: 'Page Not Found',
+      },
+      robots: {
+        index: false,
+        follow: false,
+      },
     });
   }
 
